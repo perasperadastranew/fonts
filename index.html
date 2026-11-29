@@ -92,6 +92,9 @@ input[type=range]{accent-color:var(--ink)}
 .fmo{display:flex;flex-wrap:wrap;gap:6px}.fmo a{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid rgba(241,239,234,.25);color:var(--pap);text-decoration:none;transition:background .2s}.fmo a:hover{background:rgba(241,239,234,.12)}
 .side .box{background:var(--ink);color:var(--pap);border-radius:calc(var(--rk,1)*22px);padding:20px;display:flex;flex-direction:column;gap:12px}
 .side .box .n{font-size:26px;line-height:1.05;letter-spacing:-.5px}
+.fsw{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(241,239,234,.14);padding-top:12px}.fsw .mono{font-size:10px;letter-spacing:.06em;color:#A5A09B}
+.fsw>div{display:flex;flex-wrap:wrap;gap:4px}.fsw button{border:0;background:rgba(241,239,234,.1);color:var(--pap);border-radius:999px;padding:6px 11px;font-size:14px;cursor:pointer;line-height:1.1}.fsw button.on{background:var(--pap);color:var(--ink)}.fsw button:hover:not(.on){background:rgba(241,239,234,.2)}
+.cwr{margin:2px 0 -4px}.cws{display:flex;flex-wrap:wrap;gap:3px}.cws button{font:500 11px 'JetBrains Mono',monospace!important;letter-spacing:.02em}.cws button{border:0;background:transparent;color:inherit;font:inherit;padding:2px 6px;border-radius:999px;cursor:pointer;opacity:.6}.cws button:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}.cws button.on{opacity:1;background:var(--ink);color:var(--pap)}
 .side .box small{color:#A5A09B;font-size:12px}
 .side .box .lic{color:#9FE0B0;font-size:12px}
 .side .box .pill{text-align:center}
@@ -742,20 +745,20 @@ const R=a=>a[Math.floor(Math.random()*a.length)];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const loaded={};
-function wq(f){return f[2]&&f[3]<f[4]?`:wght@${f[3]}..${f[4]}`:(f[3]>400?`:wght@${f[3]}`:'')}
+function wq(f){return isVF(f)?`:wght@${f[3]}..${f[4]}`:(f[3]>400?`:wght@${f[3]}`:'')}
 const REPO=location.hostname==='fonts.perasperadastra.ru'?location.origin+'/':location.hostname==='perasperadastranew.github.io'?location.origin+'/fonts/':'https://fonts.perasperadastra.ru/';
 /* only — вес одного нужного начертания (шапка, отсеки): грузим один файл вместо двух */
 function loadFont(f,only){
  if(loaded[f[0]])return loaded[f[0]];
- if(f[7]){const full=/^#\/(font|compare)/.test(location.hash);const hv=SET==='druk';const K=f[0]+(full?'':only?'@'+only:hv?'~h':'~');if(loaded[K])return loaded[K];if(!full&&(loaded[f[0]+'~']||loaded[f[0]+'~h']))return loaded[f[0]+'~']||loaded[f[0]+'~h'];
+ if(f[7]){const full=/^#\/(font|compare)/.test(location.hash);const hv=SET==='druk';const K=f[0]+(full?'':only?'@'+only:hv?'~h':'~');if(loaded[K])return loaded[K];if(!full&&!only&&(loaded[f[0]+'~']||loaded[f[0]+'~h']))return loaded[f[0]+'~']||loaded[f[0]+'~h'];
  const up=f[8].filter(x=>!x[3]);const near=w=>(up.length?up:f[8]).slice().sort((a,b)=>Math.abs((a[1]+a[2])/2-w)-Math.abs((b[1]+b[2])/2-w))[0];/* вне страницы шрифта курсив не нужен — только прямые */const nearI=()=>f[8].filter(x=>x[3]).sort((a,b)=>Math.abs((a[1]+a[2])/2-400)-Math.abs((b[1]+b[2])/2-400))[0];const pick=full?f[8]:only==='i'?[near(400),nearI()].filter(Boolean):only?[near(only)]:[...new Set([near(400),near(hv?950:700)].filter(Boolean))];const faces=pick.length?pick:f[8].slice(0,1);
  loaded[K]=Promise.all(faces.map(x=>{const fc=new FontFace(f[0],(x[4]?`url("${REPO}web/${f[7]}/${encodeURIComponent(x[0].replace(/\.(ttf|otf)$/i,".woff2"))}") format("woff2")`:`url("${REPO}fonts/${f[7]}/${encodeURIComponent(x[0])}")`),{weight:x[1]===x[2]?String(x[1]):`${x[1]} ${x[2]}`,style:x[3]?'italic':'normal'});return fc.load().then(r=>{document.fonts.add(r);return r}).catch(()=>null)})).then(r=>r.some(Boolean)?true:Promise.reject());return loaded[K]}
  const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f[0]).replace(/%20/g,'+')+wq(f)+'&display=block';
  loaded[f[0]]=new Promise((ok,no)=>{l.onload=()=>Promise.all([document.fonts.load(`${heavyW(f)} 40px "${f[0]}"`,'ЖжДдAa'),document.fonts.load(`${baseW(f)} 40px "${f[0]}"`,'ЖжДдAa')]).then(r=>r[1].length?ok():no()).catch(no);l.onerror=no});
  document.head.appendChild(l);return loaded[f[0]]}
 function baseW(f){return f[3]<=400&&f[4]>=400?400:f[3]}
-function heavyW(f){return f[2]&&f[3]<f[4]?Math.min(f[4],800):baseW(f)}
-function lightW(f){return f[2]&&f[3]<f[4]?Math.max(f[3],200):baseW(f)}
+function heavyW(f){return isVF(f)?Math.min(f[4],800):baseW(f)}
+function lightW(f){return isVF(f)?Math.max(f[3],200):baseW(f)}
 const ff=()=>`'${F[0]}', serif`;
 function words(){return ((typeof TPH!=='undefined'&&TPH)||PHRASE.trim()||DEF).split(/\s+/)}
 function phrase(){const p=(typeof TPH!=='undefined'&&TPH)||PHRASE.trim()||DEF;return typeof nb==='function'?nb(p):p}
@@ -763,7 +766,12 @@ function plural(n){return n==1?'начертание':n<5?'начертания'
 function star(fill,txt,col){let p=[];for(let i=0;i<28;i++){const a=i/28*Math.PI*2,r=i%2?38:50;p.push((50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1))}return `<svg viewBox="0 0 100 100" style="width:100%;height:100%"><polygon points="${p.join(' ')}" fill="${fill}"></polygon><text x="50" y="54" text-anchor="middle" font-family="${esc(F[0])}" font-size="13" fill="${col}">${esc(txt)}</text></svg>`}
 function reg(c){return `<svg width="18" height="18" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="6" fill="none" stroke="${c}" stroke-width="1.2"></circle><circle cx="11" cy="11" r="3" fill="${c}"></circle><line x1="0" y1="11" x2="22" y2="11" stroke="${c}"></line><line x1="11" y1="0" x2="11" y2="22" stroke="${c}"></line></svg>`}
 const WN=[[100,'Сверхтонкий'],[200,'Тонкий'],[300,'Лёгкий'],[400,'Обычный'],[500,'Средний'],[600,'Полужирный'],[700,'Жирный'],[800,'Сверхжирный'],[900,'Чёрный']];
-function weightsOf(f){return f[2]&&f[3]<f[4]?WN.filter(w=>w[0]>=f[3]&&w[0]<=f[4]):[[baseW(f),'Обычный']]}
+/* все прямые веса семейства (раньше у обычных, не вариативных семейств возвращался один базовый — отсюда «шрифт в одном начертании») */
+function weightsOf(f){if(isVF(f))return WN.filter(w=>w[0]>=f[3]&&w[0]<=f[4]);const up=(f[8]||[]).filter(x=>!x[3]).map(x=>x[1]);const ws=[...new Set(up.length?up:[baseW(f)])].sort((a,b)=>a-b);return ws.map(w=>[w,(WN.find(x=>x[0]===w)||WN.slice().sort((a,b)=>Math.abs(a[0]-w)-Math.abs(b[0]-w))[0])[1]])}
+/* настоящий вариативный — файл с диапазоном весов. Флаг f[2] значит лишь «несколько весов» (у PT Sans это Regular + Bold) */
+function isVF(f){return (f[8]||[]).some(x=>x[1]<x[2])}
+function hasItalic(f){return !!f[6]||(f[8]||[]).some(x=>x[3])}
+function shortW(w){return {100:'Тонк',200:'Тонк',300:'Лёгк',400:'Обыч',500:'Сред',600:'Полуж',700:'Жирн',800:'Сверхж',900:'Чёрн'}[Math.round(w/100)*100]||w}
 
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}})();
 function zipBlob(files){const enc=new TextEncoder();const parts=[],cd=[];let off=0;
@@ -1182,13 +1190,13 @@ note(p){const ph=phrase();const w=heavyW(F);const cov=window.COVER;const ink=['#
 });
 Object.assign(TPL_NAME,{editorial:'Журнальная полоса',terminal:'Терминал',note:'Записка'});
 // ---------- шаблоны, которые показывают шрифт целиком (а не трюк вокруг одной буквы)
-function famWeights(f){const up=f[8]?f[8].filter(x=>!x[3]):[];let ws=[];if(f[2]&&f[3]<f[4])ws=WN.filter(w=>w[0]>=f[3]&&w[0]<=f[4]).map(w=>w[0]);else ws=[...new Set(up.map(x=>x[1]))].sort((a,b)=>a-b);if(!ws.length)ws=[baseW(f)];return ws}
+function famWeights(f){const up=f[8]?f[8].filter(x=>!x[3]):[];let ws=[];if(isVF(f))ws=WN.filter(w=>w[0]>=f[3]&&w[0]<=f[4]).map(w=>w[0]);else ws=[...new Set(up.map(x=>x[1]))].sort((a,b)=>a-b);if(!ws.length)ws=[baseW(f)];return ws}
 const wName=w=>(WN.find(x=>x[0]===w)||WN.slice().sort((a,b)=>Math.abs(a[0]-w)-Math.abs(b[0]-w))[0])[1];
 const MONO="'JetBrains Mono',monospace";
 // ширина текста при кегле 100px этим шрифтом — чтобы строку уместить в формат, а не обрезать
 const _tw=document.createElement('canvas').getContext('2d');function tw100(t,w,f){_tw.font=`${w} 100px ${fam(f||F)}`;const m=_tw.measureText(t);/* по реальным краям букв: росчерки рукописных выходят за ширину знака */return Math.max(1,m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))*1.04}
 /* сколько слов фразы влезает строкой в полном кегле (px), чтобы широкие шрифты не ужимались до нечитаемого */
-function fitWords(ph,w,fontPx,availPx){const ws=ph.split(/\s+/);for(let n=ws.length;n>1;n--){const t=ws.slice(0,n).join(' ');if(tw100(t,w)*fontPx/100<=availPx)return t}return ws[0]}
+function fitWords(ph,w,fontPx,availPx){const ws=ph.split(/\s+/);const clean=a=>{while(a.length>1&&a[a.length-1].replace(/[^а-яёa-z]/gi,'').length<=2)a=a.slice(0,-1);return a.join(' ')};/* без висячего предлога в конце */for(let n=ws.length;n>1;n--){const t=clean(ws.slice(0,n));if(tw100(t,w)*fontPx/100<=availPx)return t}return ws[0]}
 /* кегль заголовка с переносами: самое длинное слово должно влезть в ширину (CSS-выражение) */
 function hSize(text,w,maxCq,availExpr,upper){const lw=Math.max(...text.split(/\s+/).map(x=>tw100(upper?x.toUpperCase():x,w)));return `min(${maxCq}cqmin,calc((${availExpr}) * ${(100/lw).toFixed(4)}))`}
 Object.assign(T,{
@@ -1240,13 +1248,13 @@ function nb(t){return String(t||'').replace(/(^|[\s\u00A0])([а-яёa-z]{1,2})\s
 let PUR='',SCV=true,CATY=null,LASTH=location.hash||'#/';
 const PURS=[['text','Текст','статьи, книги, длинное чтение'],['head','Заголовок','крупно, афиши, обложки'],['ui','Интерфейс','сайты, приложения, кнопки'],['logo','Логотип','знаки, бренды, вывески'],['code','Код и цифры','таблицы, код, данные']];
 function pq(f,k){const m=MET[f[0]];return m?PCT[k](m[k]):50}
-function purOk(f,p){if(!p)return true;const vf=f[2]&&f[3]<f[4],n=f[5];
+function purOk(f,p){if(!p)return true;const vf=isVF(f),n=f[5];
  if(p==='text')return (f[1]==='Антиква'||f[1]==='Гротеск')&&(vf||n>=3)&&pq(f,'con')<85;
- if(p==='head')return (f[1]==='Акцидентный'&&pq(f,'dens')>=40)||((f[1]==='Гротеск'||f[1]==='Антиква')&&f[4]>=800&&(f[2]&&f[3]<f[4]||f[5]>=6));
+ if(p==='head')return (f[1]==='Акцидентный'&&pq(f,'dens')>=40)||((f[1]==='Гротеск'||f[1]==='Антиква')&&f[4]>=800&&(isVF(f)||f[5]>=6));
  if(p==='ui')return f[1]==='Гротеск'&&(vf||n>=4)&&pq(f,'con')<60&&pq(f,'xH')>=35;
  if(p==='logo')return f[1]==='Рукописный'||(f[1]==='Акцидентный'&&f[5]<=2&&pq(f,'wid')>=30)||(f[1]==='Антиква'&&pq(f,'con')>75);
  if(p==='code')return f[1]==='Моно';return true}
-function catFilter(f){return (CATSEL==='all'||f[1]===CATSEL)&&(!FLT.vf||(f[2]&&f[3]<f[4]))&&(!FLT.it||f[6])&&purOk(f,PUR)&&(!Q||f[0].toLowerCase().includes(Q.toLowerCase()))}
+function catFilter(f){return (CATSEL==='all'||f[1]===CATSEL)&&(!FLT.vf||(isVF(f)))&&(!FLT.it||f[6])&&purOk(f,PUR)&&(!Q||f[0].toLowerCase().includes(Q.toLowerCase()))}
 function catHash(){const p=new URLSearchParams();if(CATSEL!=='all')p.set('c',CATSEL);if(FLT.vf)p.set('vf','1');if(FLT.it)p.set('it','1');if(PUR)p.set('p',PUR);if(Q)p.set('q',Q);if(SORT!=='best')p.set('s',SORT);const q=p.toString();return '#/'+(q?'?'+q:'')}
 function catSync(){const h=catHash();if(location.hash!==h)history.replaceState(null,'',h);LASTH=h}
 function catRead(h){const i=h.indexOf('?');const p=new URLSearchParams(i>=0?h.slice(i+1):'');CATSEL=p.get('c')||'all';FLT={vf:p.get('vf')==='1',it:p.get('it')==='1'};PUR=p.get('p')||'';Q=p.get('q')||'';SORT=p.get('s')||'best'}
@@ -1265,7 +1273,7 @@ function compare(){const fs=CMP.map(n=>FONTS.find(x=>x[0]===n)).filter(Boolean);
  const st=(()=>{try{return JSON.parse(localStorage.getItem('pada_cmpst')||'{}')}catch(e){return {}}})();let sz=st.sz||56,mode=st.mode||'phrase';
  app.innerHTML=`<div class="wrap cmpw"><div class="cmph"><div><a href="${LASTH}" class="mono" style="color:var(--mut)">← КАТАЛОГ</a><h1>Сравнение</h1></div>
  <div class="cmpc"><input id="cmpt" type="text" value="${esc(PHRASE||DEF)}" aria-label="Текст для сравнения"><div class="seg" id="cmpm">${[['phrase','Фраза'],['para','Абзац'],['abc','Алфавит'],['hard','Трудные']].map(([k,n])=>`<button type="button" data-m="${k}" class="${k===mode?'on':''}">${n}</button>`).join('')}</div><label class="mono">РАЗМЕР <input id="cmps" type="range" min="16" max="140" value="${sz}"></label></div></div>
- <div class="cmpg" style="--n:${fs.length}">${fs.map(f=>{const ws=weightsOf(f);const vf=f[2]&&f[3]<f[4];return `<div class="cmpcol" data-n="${esc(f[0])}">
+ <div class="cmpg" style="--n:${fs.length}">${fs.map(f=>{const ws=weightsOf(f);const vf=isVF(f);return `<div class="cmpcol" data-n="${esc(f[0])}">
   <div class="cmpt"><a href="#/font/${slug(f[0])}">${esc(f[0])} →</a><button type="button" class="x" data-x="${esc(f[0])}" aria-label="Убрать из сравнения">×</button></div>
   <div class="mono cmpi">${CAT[f[1]]} · ${f[5]} ${plural(f[5])}${vf?' · вариативный':''}</div>
   ${vf?`<label class="mono cmpw2">ВЕС <b>${baseW(f)}</b><input type="range" min="${f[3]}" max="${f[4]}" value="${baseW(f)}" data-w></label>`:ws.length>1?`<select data-ws class="sel">${ws.map(w=>`<option value="${w[0]}">${w[1]}</option>`).join('')}</select>`:'<div class="cmpw2 mono" style="opacity:.5">одно начертание</div>'}
@@ -1284,7 +1292,7 @@ function compare(){const fs=CMP.map(n=>FONTS.find(x=>x[0]===n)).filter(Boolean);
 // быстрый просмотр: панель сбоку, не уходя из каталога
 function dlFont(f,btn){if(f[7]&&typeof dlRepo==='function')return dlRepo(f,btn);window.open(`https://fonts.google.com/specimen/${f[0].replace(/ /g,'+')}`,'_blank','noopener')}
 function quick(f){pageData().then(()=>{const q=document.querySelector('#qv .qhist');if(q&&!q.innerHTML.trim())q.innerHTML=histHTML(f)});let d=document.getElementById('qv');if(!d){d=document.createElement('div');d.id='qv';document.body.appendChild(d)}
- const vf=f[2]&&f[3]<f[4],ws=weightsOf(f),bb=BAYS.find(b=>b.k===f[1])||BAYS[0];const lic=f[10]||'SIL OFL 1.1';
+ const vf=isVF(f),ws=weightsOf(f),bb=BAYS.find(b=>b.k===f[1])||BAYS[0];const lic=f[10]||'SIL OFL 1.1';
  d.innerHTML=`<div class="qbg" data-close></div><aside class="qp" role="dialog" aria-label="${esc(f[0])}" style="--cbg:${bb.bg};--cfg:${bb.fg}">
   <div class="qh"><div><div class="mono">${f[1].toUpperCase()} · ${f[5]} ${plural(f[5]).toUpperCase()}${vf?' · VF':''}</div><div class="qn" style="font-family:${fam(f)};font-weight:${heavyW(f)}">${esc(f[0])}</div></div><button type="button" class="qx" data-close aria-label="Закрыть">×</button></div>
   <div class="qa"><button type="button" class="pill dark" id="qdl">Скачать</button><button type="button" class="pill soft ${CMP.includes(f[0])?'on':''}" data-cmp="${esc(f[0])}" id="qcmp">⇆ Сравнить</button><button type="button" class="pill soft" id="qfav">${isFav(f[0])?'★ В журнале':'☆ В журнал'}</button></div>
@@ -1341,13 +1349,14 @@ const VIEWS=[['phrase','Фраза'],['glyph','Буква'],['alpha','Алфав
 // у Roboto Flex самая узкая форма — только на крупном оптическом размере
 const DRUKX={'Roboto Flex':", 'opsz' 144"};
 const DRUKW={'Roboto Flex':25,'Science Gothic':200,'TikTok Sans':150,'Nunito Sans':125,'Noto Sans Display':62.5};
-function setStyle(f){if(SET!=='druk')return `font-weight:${baseW(f)}`;const vf=f[2]&&f[3]<f[4];const w=vf?f[4]:Math.max(...f[8].filter(x=>!x[3]).map(x=>x[2]));const d=DRUKW[f[0]];return `font-weight:${w}`+(vf?`;font-variation-settings:'wght' ${w}${d?`, 'wdth' ${d}`:''}${DRUKX[f[0]]||''}`:'')}
-function cardHTML(f){const bb=BAYS.find(b=>b.k===f[1])||BAYS[0];const vf=f[2]&&f[3]<f[4];const P=esc(nb3(PHRASE||DEF));const no=String(FONTS.indexOf(f)+1).padStart(3,'0');
+function setStyle(f){if(SET!=='druk')return `font-weight:${baseW(f)}`;const vf=isVF(f);const w=vf?f[4]:Math.max(...f[8].filter(x=>!x[3]).map(x=>x[2]));const d=DRUKW[f[0]];return `font-weight:${w}`+(vf?`;font-variation-settings:'wght' ${w}${d?`, 'wdth' ${d}`:''}${DRUKX[f[0]]||''}`:'')}
+function cardHTML(f){const bb=BAYS.find(b=>b.k===f[1])||BAYS[0];const vf=isVF(f);const P=esc(nb3(PHRASE||DEF));const no=String(FONTS.indexOf(f)+1).padStart(3,'0');
+ const cw=(()=>{let w=weightsOf(f).map(x=>x[0]);if(w.length>4){const k=w.length;w=[0,1,2,3].map(i=>w[Math.round(i*(k-1)/3)])}w=[...new Set(w)];if(w.length<2&&!hasItalic(f))return '';const bw=+(setStyle(f).match(/font-weight:\s*(\d+)/)||[0,baseW(f)])[1];return `<span class="cws" aria-label="Начертания">${w.map(x=>`<button type="button" data-cw="${x}" title="${x}" class="${Math.abs(x-bw)<50?'on':''}">${shortW(x)}</button>`).join('')}${hasItalic(f)?`<button type="button" data-ci="1" title="Курсив" style="font-style:italic">Курс</button>`:''}</span>`})();
  const meta=`<div class="cmeta"><span>№ ${no} · ${f[1].toUpperCase()}</span><span>${f[5]} НАЧ.${vf?' · VF':''}${f[6]?' · ITAL':''}</span></div>`;
  const cg=`<div class="cg" aria-hidden="true" style="font-family:${fam(f)};font-weight:${heavyW(f)}">${bb.g[0]}</div>`;
  const pv=(cls='')=>(PUR&&SCV&&typeof scRender==='function'&&VIEW!=='poster'&&VIEW!=='list'&&cls!=='small')?`<div class="pv scv ${cls}" data-n="${esc(f[0])}">${scRender(f,PUR)}</div>`:`<div class="pv ${cls}" data-n="${esc(f[0])}" style="font-family:${fam(f)};${setStyle(f)}">${P}</div>`;
  const btn=`<span class="cbt"><button class="cmpb qvb" type="button" data-qv="${esc(f[0])}" aria-label="Быстрый просмотр" title="Быстрый просмотр">◫</button><button class="cmpb ${CMP.includes(f[0])?'on':''}" type="button" data-cmp="${esc(f[0])}" aria-label="Сравнить" title="Сравнить">⇆</button><button class="star ${isFav(f[0])?'on':''}" type="button" data-fav="${esc(f[0])}" aria-label="В бортовой журнал">${isFav(f[0])?'★':'☆'}</button></span>`;
- const ft=`<div class="ft"><span>${esc(f[0])} <small>· ${STUB.has(f[0])?'заглушка для вайрфреймов':CAT[f[1]]+' · '+f[5]+' '+plural(f[5])}${isStd(f)?' · классика':''}</small></span>${btn}</div>`;
+ const ft=(cw?`<div class="cwr">${cw}</div>`:'')+`<div class="ft"><span>${esc(f[0])} <small>· ${STUB.has(f[0])?'заглушка для вайрфреймов':CAT[f[1]]+' · '+f[5]+' '+plural(f[5])}${isStd(f)?' · классика':''}</small></span>${btn}</div>`;
  const open=`<a class="card cv-${VIEW}${STUB.has(f[0])?' stub':''}" href="#/font/${slug(f[0])}" data-n="${esc(f[0])}" style="--cbg:${bb.bg};--cfg:${bb.fg}">`;
  if(VIEW==='glyph')return open+meta+`<div class="gbig" style="font-family:${fam(f)};font-weight:${heavyW(f)}">${bb.g}</div>`+pv('small')+ft+'</a>';
  if(VIEW==='passport'){const ws=weightsOf(f).slice(0,9);const m=MET[f[0]];
@@ -1362,7 +1371,7 @@ function viewSwitch(){return `<div class="seg cvsw" id="vsw" aria-label="Вид 
 function viewInit(){const v=$('#vsw');if(!v)return;v.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;VIEW=b.dataset.v;if(['phrase','glyph','alpha'].includes(VIEW))SCV=false;try{localStorage.setItem('pada_view',VIEW)}catch(e){}v.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderGrid()}}
 
 // ---------- образец для свайпа: сразу видно, из чего выбираешь
-Object.assign(T,{specimen(p){const ph=phrase();const w=baseW(F),hw=heavyW(F);const ws=weightsOf(F).slice(0,8);const vf=F[2]&&F[3]<F[4];
+Object.assign(T,{specimen(p){const ph=phrase();const w=baseW(F),hw=heavyW(F);const ws=weightsOf(F).slice(0,8);const vf=isVF(F);
  const pu=PURS.filter(([k])=>purOk(F,k)).map(x=>x[1]);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:6cqmin 6cqmin 7cqmin;display:flex;flex-direction:column;gap:3.2cqmin;overflow:hidden">
  <div style="display:flex;justify-content:space-between;font:600 2.6cqmin 'JetBrains Mono',monospace;letter-spacing:.08em;opacity:.8"><span>${esc(F[1].toUpperCase())} · ${F[5]} ${plural(F[5]).toUpperCase()}${vf?' · VF':''}</span><span style="color:${p[3]}">${pu.length?esc(pu.join(' · ').toUpperCase()):''}</span></div>
@@ -1475,7 +1484,7 @@ const SETN={};SETS.forEach(s=>{SETN[s[0]]=new Set(s[3])});
 function setFonts(id){return FONTS.filter(f=>SETN[id]&&SETN[id].has(f[0]))}
 let PRP='',CSH={};function propOf(f){const p=typeof prof==='function'&&prof(f);if(!p)return '';return p.wid<30?'n':p.wid>70?'w':'m'}
 function shOk(f){const ks=Object.keys(CSH);if(!ks.length)return true;const p=typeof prof==='function'&&prof(f);if(!p)return false;return ks.every(k=>Math.abs(p[k]-CSH[k])<=(CSH[k]>=85||CSH[k]<=15?15:22))}
-function catFilter(f){return moodOk(f,FMOOD)&&(!SET||SETN[SET]?.has(f[0]))&&shOk(f)&&(CATSEL==='all'||f[1]===CATSEL)&&(!FLT.vf||(f[2]&&f[3]<f[4]))&&(!FLT.it||f[6])&&purOk(f,PUR)&&(!Q||f[0].toLowerCase().includes(Q.toLowerCase()))}
+function catFilter(f){return moodOk(f,FMOOD)&&(!SET||SETN[SET]?.has(f[0]))&&shOk(f)&&(CATSEL==='all'||f[1]===CATSEL)&&(!FLT.vf||(isVF(f)))&&(!FLT.it||f[6])&&purOk(f,PUR)&&(!Q||f[0].toLowerCase().includes(Q.toLowerCase()))}
 function catHash(){const p=new URLSearchParams();if(SET)p.set('set',SET);if(CATSEL!=='all')p.set('c',CATSEL);{const sh=Object.entries(CSH).map(([k,v])=>k+'.'+v).join(',');if(sh)p.set('sh',sh)}if(FLT.vf)p.set('vf','1');if(FLT.it)p.set('it','1');if(PUR)p.set('p',PUR);if(FMOOD)p.set('m',FMOOD);if(Q)p.set('q',Q);if(SORT!=='best')p.set('s',SORT);const q=p.toString();return '#/'+(q?'?'+q:'')}
 function catRead(h){const i=h.indexOf('?');const p=new URLSearchParams(i>=0?h.slice(i+1):'');SET=SETN[p.get('set')]?p.get('set'):'';CATSEL=p.get('c')||'all';CSH={};(p.get('sh')||'').split(',').forEach(x=>{const[k,v]=x.split('.');if(['wid','xH','dens','con'].includes(k)&&v!==''&&!isNaN(+v))CSH[k]=Math.max(0,Math.min(100,+v))});FLT={vf:p.get('vf')==='1',it:p.get('it')==='1'};PUR=p.get('p')||'';FMOOD=FMOODS.some(x=>x[0]===p.get('m'))?p.get('m'):'';Q=p.get('q')||'';SORT=p.get('s')||'best'}
 const SET_ICO={druk:'<path d="M3 6h18M3 12h18M3 18h18" stroke-width="3"/>',reels:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 9.5v5l4-2.5z"/>',pres:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8.5 20h7M7 12l3-3 2.5 2 4-4"/>',poster:'<rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="M8 7h8M8 10.5h8M8 17h4"/>',pixel:'<path d="M4 4h4v4H4zM10 4h4v4h-4zM16 10h4v4h-4zM10 10h4v4h-4zM4 16h4v4H4zM16 16h4v4h-4z"/>',soviet:'<path d="M12 2.8l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/>',old:'<path d="M19 3c-6 1-10 6-11 12l-2 6M8 15c3 0 6-1 8-4M10 11c2 0 4-.6 5.5-2"/>',code:'<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',book:'<path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/>',hand:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19zM14.5 6.5l3 3"/>',loud:'<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',soft:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1.8 2 5.2 2 7 0M9 9.5h.01M15 9.5h.01"/>'};
@@ -1514,7 +1523,7 @@ const SCEN=[
  ['invite','Приглашение','открытки, свадьбы, праздники'],['slide','Презентация','слайды, защита, питч']];
 PURS.length=0;SCEN.forEach(s=>PURS.push(s));
 function maxW(f){const ws=weightsOf(f).map(w=>w[0]);return Math.max(...ws,heavyW(f))}
-function purOk(f,p){if(!p)return true;const vf=f[2]&&f[3]<f[4],n=f[5],c=f[1],mw=maxW(f);
+function purOk(f,p){if(!p)return true;const vf=isVF(f),n=f[5],c=f[1],mw=maxW(f);
  if(p==='text'){const e=FEAT[f[0]];return (c==='Антиква'||c==='Гротеск')&&(vf||n>=3)&&pq(f,'con')<85&&(!e||e.rd>=45)}
  if(p==='head')return (c==='Акцидентный'&&pq(f,'dens')>=40)||((c==='Гротеск'||c==='Антиква')&&f[4]>=800&&(vf||n>=6));
  if(p==='ui')return c==='Гротеск'&&(vf||n>=4)&&pq(f,'con')<60&&pq(f,'xH')>=35;
@@ -2098,7 +2107,7 @@ function lwCard(kind,p,h){const b=p.b,mh=MET[h[0]]||{},mb=MET[b[0]]||{};const sc
  if(kind==='line'){if(p.hw)H=`font-family:${fam(h)};font-weight:${p.hw}`;const capsH=CAPS.has(h[0])||(mh.xH||0)>0.8;const ws=(capsH?ptext().toUpperCase():ptext()).split(/\s+/);let k=-1,bl=0;ws.forEach((w,i)=>{const L=w.replace(/[^\p{L}]/gu,'').length;if(i>0&&L>2&&L>bl){bl=L;k=i}});if(k<0)k=ws.length>1?ws.length-1:0;
   const it=p.it!=null?!!p.it:(hasIt(b)&&b[1]!=='Рукописный');const aw=p.w||baseW(b);const st=`--fit:x;font-family:${fam(b)};font-style:${it?'italic':'normal'};font-weight:${aw};${p.wd?`font-variation-settings:'wdth' ${p.wd},'wght' ${aw};`:''}font-size:${sc.toFixed(3)}em`;
   art=`<div class="lwl" data-mx="60" data-ln="2" style="${H}">${ws.map((w,i)=>(i===k?`<span data-fit="${capsH?'cap':'x'}" style="${st}">${esc(w)}</span>`:esc(w))+(i<ws.length-1?(w.length<=2?'&nbsp;':' '):'')).join('')}</div>`}
- else{const {w,sel}=wordPick();const caps=CAPS.has(h[0])||(mh.xH||0)>0.8;const W=caps?w.toUpperCase():w;const fs=Math.min(86,Math.round(560/Math.max(5,W.length)*1.25));const bw=Math.min(b[2]&&b[3]<b[4]?b[4]:Math.max(...b[8].filter(x=>!x[3]).map(x=>x[2])),Math.max(heavyW(h),b[3]));
+ else{const {w,sel}=wordPick();const caps=CAPS.has(h[0])||(mh.xH||0)>0.8;const W=caps?w.toUpperCase():w;const fs=Math.min(86,Math.round(560/Math.max(5,W.length)*1.25));const bw=Math.min(isVF(b)?b[4]:Math.max(...b[8].filter(x=>!x[3]).map(x=>x[2])),Math.max(heavyW(h),b[3]));
   art=`<div class="lww" data-mx="130" data-ln="1" style="${H};font-size:${fs}px">${[...W].map((c,i)=>sel.includes(i)?`<span data-fit="${caps?'cap':'x'}" style="font-family:${fam(b)};font-weight:${bw};font-size:${(caps?1:sc).toFixed(3)}em">${esc(c)}</span>`:esc(c)).join('')}</div>`}
  return `<div class="pcard"><div class="pl lw">${art}</div><div class="pf"><span class="why"><b class="ptg">${kind==='line'&&p.t&&LTYPES[p.t]?LTYPES[p.t][0].replace('Гротеск',h[1]==='Антиква'?'Антиква':h[1]==='Моно'?'Моно':'Гротеск'):PLEVELS[kind][0]}</b>${esc(p.why)}</span>
  <div class="pn2"><a href="#/font/${slug(h[0])}"><small>Основной</small>${esc(h[0])}</a><a href="#/font/${slug(b[0])}"><small>${kind==='line'?'Акцентное слово':'Буквы-акценты'}</small>${esc(b[0])}</a></div>
@@ -2401,7 +2410,7 @@ const BAYS=[
  {k:'rnd',n:'Наугад',g:'?',bg:'#F1EFEA',fg:'#0C0B0D',r:1.1}];
 function bayPool(b){let a=b.k==='vf'?FONTS.filter(f=>f[2]&&f[4]-f[3]>=300):b.k==='it'?FONTS.filter(f=>f[6]):b.k==='rnd'?FONTS:FONTS.filter(f=>f[1]===b.k);
  const fr=a.filter(f=>!isStd(f)).sort((x,y)=>freshScore(y)-freshScore(x));return (fr.length>=4?fr:a).slice(0,b.k==='rnd'?40:12)}
-function bayCount(b){return b.k==='vf'?FONTS.filter(f=>f[2]&&f[3]<f[4]).length:b.k==='it'?FONTS.filter(f=>f[6]).length:b.k==='rnd'?FONTS.length:FONTS.filter(f=>f[1]===b.k).length}
+function bayCount(b){return b.k==='vf'?FONTS.filter(f=>isVF(f)).length:b.k==='it'?FONTS.filter(f=>f[6]).length:b.k==='rnd'?FONTS.length:FONTS.filter(f=>f[1]===b.k).length}
 function baySel(b){return b.k==='vf'?FLT.vf:b.k==='it'?FLT.it:b.k!=='rnd'&&CATSEL===b.k}
 function baysHTML(){return `<section class="bays" id="c-bays"><div class="bh"><h2>Отсеки библиотеки</h2></div><div class="bgrid">${BAYS.map((b,i)=>`<button type="button" class="bay ${b.k==='vf'?'vf':''} ${baySel(b)?'on':''}" data-bay="${i}" style="--bg:${b.bg};--fg:${b.fg};--rot:${b.r}deg" aria-label="${b.n}"><div class="top"><span>ОТСЕК ${String(i+1).padStart(2,'0')}</span><span class="cnt">${bayCount(b)}</span></div><div class="ln"></div><div class="ghost">${b.g}</div><div class="gl">${b.g}</div><div class="bt"><div><div class="nm">${b.n}</div><div class="fn"></div></div><span class="ar">→</span></div></button>`).join('')}</div>${bayInfoHTML()}</section>`}
 const BAYINFO={
@@ -2449,7 +2458,7 @@ function csideHTML(cats){const favs=FONTS.filter(f=>isFav(f[0])).length;
  <h4>КЛАССЫ</h4><nav class="cnav"><button type="button" data-c="all" class="${CATSEL==='all'?'on':''}"><span class="dot" style="background:conic-gradient(#2B3BE5 0 25%,#C9A227 0 50%,#FF7122 0 75%,#E86FB0 0)"></span>Все<i>${FONTS.length}</i></button>${cats.map(c=>`<button type="button" data-c="${c}" class="${CATSEL===c?'on':''}"><span class="dot" style="background:${CDOT[c]}"></span>${c}<i>${FONTS.filter(f=>f[1]===c).length}</i></button>`).join('')}</nav>
  <h4>ПРОПОРЦИИ <button type="button" class="csx" id="cshx" ${Object.keys(CSH).length?'':'hidden'}>сбросить</button></h4><div class="csh">${[['wid','Ширина','узкие','широкие'],['xH','Строчные','низкие','высокие'],['dens','Плотность','светлые','жирные'],['con','Контраст','ровные','контрастные']].map(([k,n,a,b])=>`<div class="csr ${CSH[k]==null?'off':''}" data-k="${k}"><div class="cst"><b>${n}</b><span>${CSH[k]==null?'любая':(CSH[k]<35?a:CSH[k]>65?b:'средние')}</span></div><div class="csl"><svg viewBox="0 0 16 18" aria-label="${a}"><title>${a}</title>${CSI[k][0]}</svg><input type="range" min="0" max="100" value="${CSH[k]??50}" data-cr="${k}" aria-label="${n}: ${a} — ${b}" style="--v:${CSH[k]??50}%"><svg viewBox="0 0 16 18" aria-label="${b}"><title>${b}</title>${CSI[k][1]}</svg></div></div>`).join('')}<div class="csn" id="cshn"></div></div>
  <h4>ПОДБОРКИ</h4><nav class="cnav">${SETS.map(([k,n,d])=>`<button type="button" data-set="${k}" class="${SET===k?'on':''}" title="${d}">${n}<i>${setFonts(k).length}</i></button>`).join('')}</nav>
- <h4>СВОЙСТВА</h4><nav class="cnav"><button type="button" class="tg ${FLT.vf?'on':''}" data-f="vf">Вариативные<i>${FONTS.filter(f=>f[2]&&f[3]<f[4]).length}</i></button><button type="button" class="tg ${FLT.it?'on':''}" data-f="it">С курсивом<i>${FONTS.filter(f=>f[6]).length}</i></button></nav>
+ <h4>СВОЙСТВА</h4><nav class="cnav"><button type="button" class="tg ${FLT.vf?'on':''}" data-f="vf">Вариативные<i>${FONTS.filter(f=>isVF(f)).length}</i></button><button type="button" class="tg ${FLT.it?'on':''}" data-f="it">С курсивом<i>${FONTS.filter(f=>f[6]).length}</i></button></nav>
 </aside>`}
 function cCount(){const n=cShown();const a=$('#cN'),b=$('#cBar');if(a)a.textContent=n;if(b)b.style.width=n/FONTS.length*100+'%'}
 function refreshCat(fromSide){
@@ -2521,7 +2530,10 @@ function renderGrid(list){
  g.className='grid v-'+VIEW;g.innerHTML=a.map(cardHTML).join('');cardHover(g);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const f=FONTS.find(x=>x[0]===e.target.dataset.n);const poster=()=>{const t=e.target.closest('.card')?.querySelector('.ctile');if(t&&!t._d){t._d=1;const k=F;F=f;const tp=R(dirOf(f).fit.filter(x=>TPL_BY_SLOT.r45.includes(x)&&ruleOk(x,(PHRASE||DEF).length)))||'glyph';compose(t,f,tp,dirPal(false,[]));F=k}};const pv=e.target.querySelector('.pv');loadFont(f).then(()=>{pv&&pv.classList.add('ld');poster()}).catch(()=>{pv&&pv.classList.add('ld');poster()})}),{rootMargin:'300px'});
  g.querySelectorAll('.card').forEach(x=>io.observe(x));
- g.onclick=e=>{const cb=e.target.closest('[data-cmp]');if(cb){e.preventDefault();cmpToggle(cb.dataset.cmp);return}const qb=e.target.closest('[data-qv]');if(qb){e.preventDefault();const f=FONTS.find(x=>x[0]===qb.dataset.qv);if(f)quick(f);return}const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();toggleFav(b.dataset.fav);b.classList.toggle('on');b.textContent=isFav(b.dataset.fav)?'★':'☆'};
+ g.onclick=e=>{const wb=e.target.closest('[data-cw],[data-ci]');if(wb){e.preventDefault();e.stopPropagation();const card=wb.closest('.card'),f=FONTS.find(x=>x[0]===card.dataset.n),pv=card.querySelector('.pv');if(!f||!pv)return;
+   if(wb.dataset.ci){const on=!wb.classList.contains('on');wb.classList.toggle('on',on);loadFont(f,'i').catch(()=>{}).then(()=>{pv.style.fontStyle=on?'italic':'normal'})}
+   else{const w=+wb.dataset.cw;card.querySelectorAll('[data-cw]').forEach(x=>x.classList.toggle('on',x===wb));loadFont(f,w).catch(()=>{}).then(()=>{pv.style.fontWeight=w})}return}
+ const cb=e.target.closest('[data-cmp]');if(cb){e.preventDefault();cmpToggle(cb.dataset.cmp);return}const qb=e.target.closest('[data-qv]');if(qb){e.preventDefault();const f=FONTS.find(x=>x[0]===qb.dataset.qv);if(f)quick(f);return}const b=e.target.closest('[data-fav]');if(!b)return;e.preventDefault();toggleFav(b.dataset.fav);b.classList.toggle('on');b.textContent=isFav(b.dataset.fav)?'★':'☆'};
 }
 function journal(){
  app.innerHTML=`<div class="wrap"><div style="padding:40px 0 12px"><div class="mono" style="font-size:11px;color:var(--mut)">★ БОРТОВОЙ ЖУРНАЛ</div><h1 style="margin:10px 0 0;font-weight:400;font-size:52px;letter-spacing:-2px">Сохранённые шрифты</h1><p style="color:var(--mut);margin:10px 0 0">Хранятся в этом браузере. В приложении журнал можно отправить себе в бота.</p></div><div class="grid" id="grid"></div></div>`;
@@ -2564,9 +2576,9 @@ let tiles=[],coverT=null,SUBSEL=lsGet('pada_sub','titles');
 const CYR='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя0123456789₽№«»—!?&';
 function similarFor(f){const fe=FEAT[f[0]];if(fe&&fe.sim){const r=fe.sim.map(n=>FONTS.find(x=>x[0]===n)).filter(Boolean).slice(0,6);if(r.length>=3)return r}const pf=prof(f);if(pf){const r=FONTS.filter(x=>x!==f&&prof(x)).map(x=>{const q=prof(x);return [x,AX.reduce((s,[k])=>s+Math.pow(q[k]-pf[k],2),0)+(x[1]===f[1]?0:900)]}).sort((a,b)=>a[1]-b[1]).slice(0,3).map(a=>a[0]);if(r.length===3)return r}const same=FONTS.filter(x=>x!==f&&x[1]===f[1]);const s=[...same].sort((a,b)=>Math.abs(a[5]-f[5])-Math.abs(b[5]-f[5]));return s.slice(0,6).sort(()=>Math.random()-.5).slice(0,3)}
 function fontPage(f){
- F=f;const ws=weightsOf(f),vf=f[2]&&f[3]<f[4];const gl=f[7]?`${REPO}#/font/${f[7]}`:`https://fonts.google.com/specimen/${f[0].replace(/ /g,'+')}`;
+ F=f;const ws=weightsOf(f),vf=isVF(f);const gl=f[7]?`${REPO}#/font/${f[7]}`:`https://fonts.google.com/specimen/${f[0].replace(/ /g,'+')}`;
  app.innerHTML=`<div class="wrap"><a class="backb" href="${BACKH||'#/'}" id="backb"><span aria-hidden="true">←</span> ${backLbl(BACKH)}</a><div class="fp">
- <aside class="side"><div class="box"><div class="n" style="font-family:${fam(f)}">${esc(f[0])}</div><small>${CAT[f[1]]} · ${f[5]} ${plural(f[5])}</small>${basedHTML(f)}${featHTML(f)}<div class="lic ${licInfo(f).ok?'':'lq'}">● ${licInfo(f).ok?licInfo(f).b+' · ':''}${esc(f[10]||'SIL OFL 1.1')}</div><a class="pill lt" href="${gl}" target="_blank" rel="noopener" data-dl="1">Скачать</a><button class="pill" type="button" data-tg="1" style="background:rgba(241,239,234,.14);color:var(--pap)">✈ Отправить в Telegram</button></div>
+ <aside class="side"><div class="box"><div class="n" style="font-family:${fam(f)}">${esc(f[0])}</div><small>${CAT[f[1]]} · ${f[5]} ${plural(f[5])}</small>${(ws.length>1||hasItalic(f))?`<div class="fsw" id="fsw" aria-label="Начертание"><span class="mono">НАЧЕРТАНИЕ — МЕНЯЕТ ТЕСТЕР И БУКВЫ</span><div>${ws.map(w=>`<button type="button" data-sw="${w[0]}" class="${w[0]===baseW(f)?'on':''}" title="${w[0]} · ${w[1]}" style="font-family:${fam(f)};font-weight:${w[0]}">${w[1]}</button>`).join('')}${hasItalic(f)?`<button type="button" data-si="1" title="Курсив" style="font-family:${fam(f)};font-style:italic">Курсив</button>`:''}</div></div>`:''}${basedHTML(f)}${featHTML(f)}<div class="lic ${licInfo(f).ok?'':'lq'}">● ${licInfo(f).ok?licInfo(f).b+' · ':''}${esc(f[10]||'SIL OFL 1.1')}</div><a class="pill lt" href="${gl}" target="_blank" rel="noopener" data-dl="1">Скачать</a><button class="pill" type="button" data-tg="1" style="background:rgba(241,239,234,.14);color:var(--pap)">✈ Отправить в Telegram</button></div>
  <div class="sphr"><label for="sph">СВОЙ ТЕКСТ — МЕНЯЕТ ВСЮ СТРАНИЦУ</label><textarea id="sph" rows="2">${esc(PHRASE||DEF)}</textarea><div class="q">${phraseSelect("sps")}<button type="button" id="srnd" title="Сгенерировать случайную фразу">🎲 Сгенерировать</button></div></div>
  <nav class="toc" aria-label="Разделы страницы">${SECS.map(([n,t])=>`<a href="#s${n}" data-s="${n}"><span>${n}</span>${t}</a>`).join('')}</nav></aside>
  <div>
@@ -2580,7 +2592,7 @@ function fontPage(f){
  <table class="spec"><tr><td>Тип</td><td>${f[1]}</td></tr><tr><td>Начертания</td><td>${f[5]}${vf?`, ${f[3]}–${f[4]}`:''}${vf||f[6]?' · '+[vf?'вариативный':'',f[6]?'есть курсив':''].filter(Boolean).join(', '):''}</td></tr>${f[11]?`<tr><td>Автор</td><td>${esc(f[11])}</td></tr>`:''}<tr><td>Лицензия</td><td>${esc(f[10]||'SIL OFL 1.1')}</td></tr><tr><td>Источник</td><td>${f[12]&&!/google\/fonts/.test(f[12])?`<a href="${esc(f[12])}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(f[12].replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:`<a href="${gl}" target="_blank" rel="noopener" style="text-decoration:underline">Google Fonts</a>`}</td></tr></table></div>
  ${histHTML(f)}</section>
  <section class="sec" id="s02"><div class="sh"><h2><span>02</span>Начертания</h2><small>строки можно править</small></div>
- <div class="wgrid" ${vf?'':'style="grid-template-columns:1fr"'}><div>${ws.map(w=>`<div class="wl"><span>${w[0]} · ${w[1]}</span><div contenteditable="true" spellcheck="false" style="font-family:${fam(f)};font-weight:${w[0]}">${esc(PHRASE||DEF)}</div></div>`).join('')}</div>
+ <div class="wgrid" ${vf?'':'style="grid-template-columns:1fr"'}><div>${[...ws.map(w=>[w,false]),...(hasItalic(f)?(isVF(f)?[[[baseW(f),'Обычный'],true],[[Math.min(f[4],700),'Жирный'],true]]:(f[8]||[]).filter(x=>x[3]).map(x=>[[x[1],(WN.find(y=>y[0]===x[1])||[0,''])[1]],true])):[])].map(([w,it])=>`<div class="wl"><span>${w[0]} · ${w[1]}${it?' курсив':''}</span><div contenteditable="true" spellcheck="false" style="font-family:${fam(f)};font-weight:${w[0]};font-style:${it?'italic':'normal'}">${esc(PHRASE||DEF)}</div></div>`).join('')}</div>
  ${vf?`<div class="live"><div style="display:flex;justify-content:space-between" class="mono"><small style="color:#A5A09B">живой вес</small><small style="color:#A5A09B">${f[3]} ↔ ${f[4]}</small></div><div class="w" style="font-family:${fam(f)};--lo:${f[3]};--hi:${f[4]}">${[...'Борт'].map((c,i)=>`<span class="wv" style="animation-delay:${(i*.12).toFixed(2)}s">${c}</span>`).join('')}</div></div>`:''}</div></section>
  <section class="sec" id="s03"><div class="sh"><h2><span>03</span>Геометрия</h2><small>считается по самому шрифту</small></div><div class="geo tile" id="geo"><div class="art"></div></div></section>
  <section class="sec" id="s04"><div class="sh"><h2><span>04</span>Тестер</h2></div>
@@ -2635,7 +2647,13 @@ function fontPage(f){
  bind('ts',v=>{to.style.fontSize=v+'px';$('#tsv').textContent=v});const tfv=()=>{const w=$('#tw'),d=$('#twd');to.style.fontVariationSettings=[w?`'wght' ${w.value}`:'',d?`'wdth' ${d.value}`:''].filter(Boolean).join(', ')||'normal'};
  {const fp=document.getElementById('fpairs');if(fp)pairWire(fp)}
  {const vt=document.getElementById('vtalk');if(vt){const pr=pairsFor(f,1)[0];const b2=pr?pr[2]:f;vt.innerHTML=talkHTML({p:PAL[0],H:[fam(f),heavyW(f)],B:[fam(b2),baseW(b2),Math.min(700,heavyW(b2))],hook:phrase(),name:'Анна Орлова',role:'дизайнер интерфейсов',capt:'Шрифт: '+f[0]+(b2!==f?' + '+b2[0]:'')});loadFont(b2).catch(()=>{});talkRun(vt,{});const z=document.getElementById('vtz');z.onclick=e=>{e.preventDefault();vt.querySelector('.tk').classList.toggle('zn')}}}
- bind('tw',v=>{to.style.fontWeight=v;tfv();$('#twv').textContent=v});bind('twd',v=>{tfv();$('#twdv').textContent=v});
+ bind('tw',v=>{to.style.fontWeight=v;tfv();$('#twv').textContent=v});
+ {const sw=$('#fsw');if(sw){let SW=baseW(f),SI=false;const apply=()=>{const st=SI?'italic':'normal';
+   [to,$('#gbig'),$('#gpr'),document.querySelector('.cyr')].forEach(e=>{if(e){e.style.fontWeight=SW;e.style.fontStyle=st}});
+   const tw=$('#tw');if(tw){tw.value=SW;$('#twv').textContent=SW;tfv()}
+   const wd=document.querySelector('#geo [data-word]');if(wd){wd.style.fontWeight=SW;wd.style.fontStyle=st;try{blue(document.querySelector('#geo'),PAL[0])}catch(e){}}
+   sw.querySelectorAll('[data-sw]').forEach(b=>b.classList.toggle('on',+b.dataset.sw===SW));const ib=sw.querySelector('[data-si]');if(ib)ib.classList.toggle('on',SI)};
+  sw.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.si)SI=!SI;else SW=+b.dataset.sw;apply()}}}bind('twd',v=>{tfv();$('#twdv').textContent=v});
  bind('tt',v=>{to.style.letterSpacing=(v/1000)+'em';$('#ttv').textContent=v});bind('tl',v=>{to.style.lineHeight=v/100;$('#tlv').textContent=(v/100).toFixed(2)});
  $('#sw').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=PAL[+b.dataset.p];to.style.background=p[1];to.style.color=p[2];document.querySelectorAll('#sw button').forEach(x=>x.classList.toggle('on',x===b))};
  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>to.style.textAlign=b.dataset.a);
@@ -2673,7 +2691,7 @@ addEventListener('scroll',revealTick,{passive:true});
 const TASKS={'Маркетплейс':{c:{'Гротеск':3,'Акцидентный':2},minW:3,tpl:'use',why:'держит цену и короткие заголовки'},'Соцсети':{c:{'Акцидентный':3,'Гротеск':2,'Рукописный':2},tpl:'plaque',why:'заметен в ленте'},'Лендинг':{c:{'Гротеск':3,'Антиква':1},minW:4,v:1,tpl:'swiss',why:'есть веса для заголовков и текста'},'Логотип':{c:{'Акцидентный':3,'Гротеск':2},tpl:'lockup',why:'характерные формы букв'},'Презентация':{c:{'Гротеск':3,'Антиква':2},minW:3,tpl:'swiss',why:'читается с экрана'},'Интерфейс':{c:{'Гротеск':3,'Моно':1},minW:5,v:2,tpl:'micro',why:'много весов, хорошо мелко'},'Вёрстка':{c:{'Антиква':3,'Гротеск':1},minW:4,tpl:'science',why:'удобен в длинном тексте'},'Афиша':{c:{'Акцидентный':3,'Гротеск':1},tpl:'scale',why:'смотрится крупно'}};
 const MOODS={'Строгий':{'Гротеск':1,'Моно':1},'Дружелюбный':{'Рукописный':1.2,'Гротеск':.4},'Технологичный':{'Моно':1.4,'Акцидентный':.6},'Элегантный':{'Антиква':1.5},'Ретро':{'Акцидентный':1,'Антиква':.6},'Дерзкий':{'Акцидентный':1.5},'Не важно':{}};
 let BR=lsGet('pada_brief',{task:'Лендинг',mood:'Не важно',use:'client'});
-function briefScore(f){const T=TASKS[BR.task],M=MOODS[BR.mood]||{};const vf=f[2]&&f[3]<f[4];let s=(T.c[f[1]]||0),why=[];if(T.c[f[1]]>=3)why.push(T.why);
+function briefScore(f){const T=TASKS[BR.task],M=MOODS[BR.mood]||{};const vf=isVF(f);let s=(T.c[f[1]]||0),why=[];if(T.c[f[1]]>=3)why.push(T.why);
  if(T.minW&&f[5]>=T.minW){s+=1;why.push(f[5]+' '+plural(f[5]))}if(T.v&&vf){s+=T.v;why.push('вариативный')}if(M[f[1]]){s+=M[f[1]];why.push(BR.mood.toLowerCase()+' характер')}if(SHOW.includes(f)){s+=.6;why.push('выбор экипажа')}
  return {s:s+Math.random()*.3,why}}
 /* «Подбор» — один пункт меню, внутри три способа */
@@ -2723,7 +2741,7 @@ function shape(){const act=AX.filter(([k])=>SH[k]!=null).length;
 }
 // ---------- свайп шрифтов: учится на «нравится / нет» и подбирает лучшее совпадение
 const FN={'c:Гротеск':'гротески','c:Антиква':'антиквы','c:Акцидентный':'акцидентные','c:Моно':'моноширинные','c:Рукописный':'рукописные',vf:'вариативные',family:'большие семьи',single:'одиночки с характером',it:'с курсивом',heavy:'плотные, жирные',light:'тонкие',fresh:'необычные',std:'проверенная классика'};
-function feats(f){const o={['c:'+f[1]]:1};if(f[2]&&f[3]<f[4])o.vf=1;if(f[5]>=6)o.family=1;else if(f[5]<=2)o.single=1;if(f[6])o.it=1;if(f[4]>=800)o.heavy=1;if(f[3]<=200)o.light=1;o[isStd(f)?'std':'fresh']=1;return o}
+function feats(f){const o={['c:'+f[1]]:1};if(isVF(f))o.vf=1;if(f[5]>=6)o.family=1;else if(f[5]<=2)o.single=1;if(f[6])o.it=1;if(f[4]>=800)o.heavy=1;if(f[3]<=200)o.light=1;o[isStd(f)?'std':'fresh']=1;return o}
 let SW=lsGet('pada_swipe',{seen:{},w:{},n:0});let swCur=null,swNextF=null;
 const swScore=f=>{let s=0;for(const k in feats(f))s+=SW.w[k]||0;return s};
 function swPick(skip){const pool=FONTS.filter(f=>!(f[0] in SW.seen)&&f!==skip);if(!pool.length)return null;const n=SW.n;const fresh=pool.filter(f=>!isStd(f));
