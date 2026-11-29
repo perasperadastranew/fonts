@@ -845,14 +845,14 @@ rhythm(p){const word=words()[0].replace(/[,.!?]/g,'');const f=weightsOf(F);const
  const rows=[...Array(n)].map((_,i)=>{const wt=f.length>1?f[Math.round(i*(f.length-1)/(n-1))][0]:baseW(F);const outline=f.length==1&&i%2;return `<span class="fitl" data-fit style="font-family:${ff()};font-weight:${wt};${outline?`color:transparent;-webkit-text-stroke:.25cqw ${p[2]}`:''};${i==n-1?`color:${p[3]}`:''}">${esc(word)} ${esc(word)}</span>`}).join('');
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:2cqw;display:flex;flex-direction:column;justify-content:space-between">${rows}</div>`}},
 use(p){const w=heavyW(F);const ws=words();
- return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};display:grid;grid-template-columns:1.3fr 1fr;gap:1.2cqw;padding:1.2cqw">
+ return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1.2cqw;padding:1.2cqw">
  <div style="background:${p[3]};color:${p[1]};padding:5cqmin;display:flex;flex-direction:column;justify-content:space-between">
  <div style="font:3cqmin 'JetBrains Mono'">№ 0012 · АФИША</div>
- <div style="font-family:${ff()};font-weight:${w};font-size:13cqmin;line-height:.95;letter-spacing:-.02em;text-transform:uppercase">${esc(ws.slice(0,2).join(' '))}</div>
+ <div style="font-family:${ff()};font-weight:${w};font-size:${hSize(ws.slice(0,2).join(' '),w,13,'(100cqw - 3.6cqw) * .565 - 10cqmin',true)};line-height:.95;letter-spacing:-.02em;text-transform:uppercase">${esc(ws.slice(0,2).join(' '))}</div>
  <div style="font-family:${ff()};font-size:4cqmin">12.12 → 14.12 · Планетарий</div></div>
  <div style="display:grid;grid-template-rows:1fr 1fr;gap:1.2cqw">
- <div style="border:.2cqw solid ${p[2]};padding:4cqmin;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:${ff()};font-size:4cqmin">Карточка товара</span><span style="font-family:${ff()};font-weight:${lightW(F)};font-size:15cqmin;line-height:1;white-space:nowrap">1 490 ₽</span></div>
- <div style="background:${p[2]};color:${p[1]};padding:4cqmin;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:${ff()};font-weight:${w};font-size:8cqmin;line-height:1">${esc(ws.slice(-2).join(' '))}</span><span style="font-family:${ff()};font-size:3.2cqmin">Обложка рилс · @perasperaschool</span></div></div></div>`}},
+ <div style="border:.2cqw solid ${p[2]};padding:4cqmin;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:${ff()};font-size:4cqmin">Карточка товара</span><span style="font-family:${ff()};font-weight:${lightW(F)};font-size:min(15cqmin,calc(((100cqw - 3.6cqw) * .435 - 8.4cqmin) * ${(100/tw100('1 490 ₽',lightW(F))).toFixed(4)}));line-height:1;white-space:nowrap">1 490 ₽</span></div>
+ <div style="background:${p[2]};color:${p[1]};padding:4cqmin;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:${ff()};font-weight:${w};font-size:${hSize(ws.slice(-2).join(' '),w,8,'(100cqw - 3.6cqw) * .435 - 8.4cqmin')};line-height:1">${esc(ws.slice(-2).join(' '))}</span><span style="font-family:${ff()};font-size:3.2cqmin">Обложка рилс · @perasperaschool</span></div></div></div>`}},
 plaque(p){const ws=words();const k=Math.min(ws.length-1,Math.max(1,Math.floor(ws.length/2)));const w=baseW(F);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:5cqw;display:flex;flex-direction:column;justify-content:space-between">
  <div style="display:flex;justify-content:space-between;font:1.6cqw 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.8"><span>[ ${esc(CAT[F[1]])} ]</span><span>[ ${esc(F[0])} ]</span></div>
@@ -910,7 +910,7 @@ letterfield(p){const C=[...'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШ
  for(let r=0;r<m;r++)for(let c=0;c<n;c++){const ch=R(C);const rot=R([0,0,0,90,180,270]);const acc=Math.random()<.08;const w=R(ws)[0];h+=`<span style="display:flex;align-items:center;justify-content:center;font-weight:${w};transform:rotate(${rot}deg);${acc?`background:${p[3]};color:${p[1]};`:''}">${ch}</span>`}
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};display:grid;grid-template-columns:repeat(${n},1fr);grid-template-rows:repeat(${m},1fr);font-family:${ff()};font-size:9cqmin;line-height:1">${h}</div>`}},
 };
-const TPL_BY_SLOT={'r169':['anatomy','blueprint','use','rhythm','plaque','lockup','micro','halftone','science'],'r45':['swiss','glyph','index','rhythm','plaque','catalogcard','science','marking','halftone'],'r11':['index','glyph','anatomy','swiss','blueprint','plaque','marking','orbit','letterfield','micro','halftone'],'r21':['blueprint','anatomy','rhythm','use','plaque','lockup','micro','letterfield']};
+const TPL_BY_SLOT={'r169':['anatomy','blueprint','use','plaque','lockup','micro','science'],'r45':['swiss','index','plaque','science'],'r11':['index','anatomy','swiss','blueprint','plaque','letterfield','micro'],'r21':['blueprint','anatomy','use','plaque','lockup','micro','letterfield']};
 const TPL_NAME={massive:'Массив',anatomy:'Анатомия',swiss:'Швейцарский постер',index:'Индексы начертаний',blueprint:'Чертёж',glyph:'Одна буква',rhythm:'Ритм весов',use:'В работе',plaque:'Плашка',catalogcard:'Учётная карточка',marking:'Бортовой шильдик',lockup:'Нашивка миссии',science:'Бортовой отчёт',micro:'Микрографика',halftone:'Растр из буквы',orbit:'Орбита',letterfield:'Поле букв',titles:'Титры',reelcover:'Обложка ролика',lowerthird:'Плашка спикера'};
 
 // ---------- after-render helpers
@@ -1056,7 +1056,7 @@ app(p){const ph=phrase();const w=heavyW(F);const ws=words();
   <div style="position:absolute;left:2.6cqh;right:2.6cqh;bottom:3cqh;background:${p[3]};color:${p[1]};border-radius:99px;text-align:center;padding:1.6cqh;font-family:${ff()};font-weight:${w};font-size:2.4cqh">Ключ на старт</div></div></div>`}}
 });
 Object.assign(TPL_NAME,{scale:'Масштабный контраст',spread:'Журнальный разворот',bleed:'Обрез за край',layers:'Слои и эхо',wallpaper:'Типографические обои',wave:'Текст по волне',rocketposter:'Постер миссии',billboard:'Билборд',book:'Обложка книги',ticket:'Билет',metro:'Указатель',tshirt:'Футболка',app:'Приложение'});
-TPL_BY_SLOT.r169.push('scale','spread','bleed','layers','wallpaper','wave','rocketposter');TPL_BY_SLOT.r21.push('spread','bleed','wallpaper','wave','rocketposter');TPL_BY_SLOT.r45.push('scale','layers','wallpaper');TPL_BY_SLOT.r11.push('scale','layers','wallpaper','rocketposter');
+TPL_BY_SLOT.r169.push('editorial','note','spec','waterfall','scale2');TPL_BY_SLOT.r21.push('spread','bleed','wallpaper','wave','rocketposter');TPL_BY_SLOT.r45.push('scale','layers','wallpaper');TPL_BY_SLOT.r11.push('scale','layers','wallpaper','rocketposter');
 const LIFE=[['billboard','Билборд на улице'],['book','Обложка и корешки'],['ticket','Билет'],['metro','Указатель в метро'],['tshirt','Принт на футболке'],['app','Экран приложения']];
 
 // ---------- фразы для разных карточек и стили титров
@@ -1153,7 +1153,7 @@ Object.assign(T,{
 editorial(p){const ph=phrase();const w=baseW(F),hw=heavyW(F);const it=F[6]?'italic':'normal';const cov=window.COVER;const b=BODY;const L=b[0];
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:7.0cqmin 7.88cqmin ${cov?'16cqh':'7.0cqmin'};display:flex;flex-direction:column;gap:3.5cqmin;overflow:hidden">
  <div style="display:flex;justify-content:space-between;font:600 2.27cqmin 'JetBrains Mono',monospace;letter-spacing:.1em;border-bottom:1px solid currentColor;padding-bottom:1.75cqmin;opacity:.85"><span>ЖУРНАЛ «БОРТ» · ВЫПУСК ${String(Math.floor(Math.random()*40)+1).padStart(2,'0')}</span><span>${esc(F[0].toUpperCase())}</span></div>
- <div style="font-family:${ff()};font-weight:${hw};font-size:11.2cqmin;line-height:1.02;letter-spacing:-.01em;text-wrap:balance;max-width:88%">${esc(ph)}</div>
+ <div style="font-family:${ff()};font-weight:${hw};font-size:${hSize(ph,hw,11.2,'(100cqw - 15.8cqmin) * .88')};line-height:1.02;letter-spacing:-.01em;text-wrap:balance;max-width:88%">${esc(ph)}</div>
  <div style="display:grid;grid-template-columns:${cov?'1fr 1fr 1fr':'1fr 1fr'};gap:4.2cqmin;font-family:${ff()};font-weight:${w};font-size:2.71cqmin;line-height:1.45;flex:1;min-height:0;overflow:hidden">
   <p style="margin:0"><span style="float:left;font-weight:${hw};font-size:10.85cqmin;line-height:.82;margin:.5.25cqmin 1.75cqmin 0 0;color:${p[3]}">${L}</span>${esc(b.slice(1))}</p>
   <div><p style="margin:0 0 2.8cqmin;font-style:${it};font-size:4.55cqmin;line-height:1.2;border-left:.7.0cqmin solid ${p[3]};padding-left:2.8cqmin">«${esc(words().slice(0,4).join(' '))}»</p><p style="margin:0;opacity:.85">${esc(b)}</p></div>
@@ -1186,7 +1186,11 @@ function famWeights(f){const up=f[8]?f[8].filter(x=>!x[3]):[];let ws=[];if(f[2]&
 const wName=w=>(WN.find(x=>x[0]===w)||WN.slice().sort((a,b)=>Math.abs(a[0]-w)-Math.abs(b[0]-w))[0])[1];
 const MONO="'JetBrains Mono',monospace";
 // ширина текста при кегле 100px этим шрифтом — чтобы строку уместить в формат, а не обрезать
-const _tw=document.createElement('canvas').getContext('2d');function tw100(t,w,f){_tw.font=`${w} 100px ${fam(f||F)}`;return Math.max(1,_tw.measureText(t).width)}
+const _tw=document.createElement('canvas').getContext('2d');function tw100(t,w,f){_tw.font=`${w} 100px ${fam(f||F)}`;const m=_tw.measureText(t);/* по реальным краям букв: росчерки рукописных выходят за ширину знака */return Math.max(1,m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))*1.04}
+/* сколько слов фразы влезает строкой в полном кегле (px), чтобы широкие шрифты не ужимались до нечитаемого */
+function fitWords(ph,w,fontPx,availPx){const ws=ph.split(/\s+/);for(let n=ws.length;n>1;n--){const t=ws.slice(0,n).join(' ');if(tw100(t,w)*fontPx/100<=availPx)return t}return ws[0]}
+/* кегль заголовка с переносами: самое длинное слово должно влезть в ширину (CSS-выражение) */
+function hSize(text,w,maxCq,availExpr,upper){const lw=Math.max(...text.split(/\s+/).map(x=>tw100(upper?x.toUpperCase():x,w)));return `min(${maxCq}cqmin,calc((${availExpr}) * ${(100/lw).toFixed(4)}))`}
 Object.assign(T,{
 spec(p){const w=baseW(F),hw=heavyW(F),cov=window.COVER,caps=CAPS.has(F[0]);const n=F[5]||famWeights(F).length;
  const UP='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ',LO='абвгдеёжзийклмнопрстуфхцчшщъыьэюя',NUM='0123456789 «»№₽&?!';
@@ -1204,26 +1208,26 @@ scale2(p){const w=baseW(F),hw=heavyW(F),cov=window.COVER;const i0=BODY.indexOf('
  ${lab('H1')}<div data-box style="font-family:${ff()};font-weight:${hw};font-size:${cov?11:12}cqmin;line-height:1;letter-spacing:-.015em;text-wrap:balance;max-height:${cov?30:38}cqh;overflow:hidden">${esc(phrase())}</div>
  ${lab('H2')}<div style="font-family:${ff()};font-weight:${w};font-size:4.2cqmin;line-height:1.2;color:${p[3]};text-wrap:balance;max-width:92%">${esc(sub)}</div>
  ${lab('ТЕКСТ')}<div style="font-family:${ff()};font-weight:${w};font-size:2.6cqmin;line-height:1.5;column-count:${cov?3:2};column-gap:4cqmin;opacity:.9">${esc(rest)}</div></div>`}},
-waterfall(p){const w=baseW(F),cov=window.COVER;const ph=phrase();const S=cov?[15,9.5,6,3.8]:[15,9.5,6,3.8,2.5];
+waterfall(p){const w=baseW(F),cov=window.COVER;const S=cov?[15,9.5,6,3.8]:[15,9.5,6,3.8,2.5];const cm=Math.min(CW,CH)/100;const ph=fitWords(phrase(),w,S[0]*cm*.85,CW-23*cm);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:5cqmin 6.5cqmin ${cov?'21cqh':'5cqmin'};display:flex;flex-direction:column;justify-content:space-between;overflow:hidden">
  ${S.map((z,i)=>`<div style="display:grid;grid-template-columns:8cqmin 1fr;align-items:baseline;gap:2cqmin;border-top:${i?'1px solid':'0'} color-mix(in srgb,currentColor 25%,transparent);padding-top:${i?'.8cqmin':'0'}"><span style="font:600 1.8cqmin ${MONO};opacity:.55">${Math.round(z*6)}</span><span style="font-family:${ff()};font-weight:${w};font-size:min(${z}cqmin,calc((100cqw - 23cqmin) * ${(100/tw100(ph,w)).toFixed(4)}*${(z/S[0]).toFixed(3)}));line-height:1.12;white-space:nowrap;overflow:hidden;${i===0?'color:'+p[3]:''}">${esc(ph)}</span></div>`).join('')}</div>`}},
 weights(p){const cov=window.COVER;let ws=famWeights(F);if(ws.length>7){const k=ws.length;ws=[0,1,2,3,4,5,6].map(i=>ws[Math.round(i*(k-1)/6)]).filter((v,i,a)=>a.indexOf(v)===i)}if(typeof loadFont==='function')loadFont(F).catch(()=>{});
- const n=ws.length,z=Math.min(12,(cov?64:80)/n/1.25);const ph=phrase();const WM=Math.max(...ws.map(x=>tw100(ph,x)));
+ const n=ws.length,z=Math.min(12,(cov?64:80)/n/1.25);const cm=Math.min(CW,CH)/100;const ph=fitWords(phrase(),ws[ws.length-1],z*cm*.85,CW-31*cm);const WM=Math.max(...ws.map(x=>tw100(ph,x)));
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:5cqmin 6.5cqmin ${cov?'17cqh':'5cqmin'};display:flex;flex-direction:column;justify-content:center;gap:${z*.28}cqmin;overflow:hidden">
  ${ws.map(w=>`<div style="display:grid;grid-template-columns:16cqmin 1fr;align-items:baseline;gap:2cqmin"><span style="font:600 1.8cqmin ${MONO};opacity:.55;letter-spacing:.06em">${w} · ${esc(wName(w).toUpperCase())}</span><span style="font-family:${ff()};font-weight:${w};font-size:min(${z}cqmin,calc((100cqw - 31cqmin) * ${(100/WM).toFixed(4)}));line-height:1.1;white-space:nowrap;overflow:hidden">${esc(ph)}</span></div>`).join('')}</div>`}}
 });
 Object.assign(TPL_NAME,{spec:'Образец',scale2:'Иерархия',waterfall:'Каскад',weights:'Начертания'});
 TPL_BY_SLOT.r169.push('editorial','terminal','note','spec','waterfall','scale2');TPL_BY_SLOT.r45.push('spec','waterfall','scale2');TPL_BY_SLOT.r21.push('spec','waterfall');TPL_BY_SLOT.r45.push('editorial','terminal','note');TPL_BY_SLOT.r11.push('terminal','note');TPL_BY_SLOT.r21.push('editorial','terminal');
 const DIR={
- 'Гротеск':{fit:['spec','waterfall','swiss','use','plaque','index','science','lockup','micro','layers','scale'],tw:['editorial','wave','note'],pal:[6,2,3,11,8,0],cover:['spec','scale2','waterfall','weights','editorial'],
+ 'Гротеск':{fit:['spec','waterfall','swiss','use','plaque','index','lockup','micro'],tw:['editorial','note'],pal:[6,2,3,11,8,0],cover:['spec','scale2','waterfall','weights','editorial'],
   how:'строгая сетка, навигация и интерфейсы — и две карточки-контраста: гротеск в журнальной полосе или от руки на записке.'},
- 'Антиква':{fit:['spec','waterfall','editorial','spread','anatomy','index','plaque','lockup'],tw:['wallpaper','bleed','rocketposter','terminal'],pal:[6,4,13,5,9,0],twpal:[3,1,12,2,14],cover:['spec','scale2','editorial','spread','waterfall','weights'],
+ 'Антиква':{fit:['spec','waterfall','editorial','anatomy','index','plaque','lockup'],tw:[],pal:[6,4,13,5,9,0],twpal:[3,1,12,2,14],cover:['spec','scale2','editorial','waterfall','weights'],
   how:'журнальная и книжная классика — и два дерзких контраста: антиква на кислотном постере, в обоях или терминале.'},
- 'Акцидентный':{fit:['spec','waterfall','bleed','scale','rocketposter','wallpaper','layers','wave','lockup'],tw:['editorial','science','terminal'],pal:[3,1,12,2,14,10,9],cover:['spec','waterfall','scale2','plaque'],
+ 'Акцидентный':{fit:['spec','waterfall','lockup'],tw:['editorial'],pal:[3,1,12,2,14,10,9],cover:['spec','waterfall','scale2','plaque'],
   how:'крупно, ярко, на весь формат — и для контраста спокойная журнальная полоса, бортовой отчёт или терминал.'},
- 'Моно':{fit:['spec','waterfall','terminal','science','micro','index','blueprint'],tw:['scale','wave','editorial','note'],pal:[0,8,11,3,7,6],cover:['spec','terminal','waterfall','weights','scale2'],
+ 'Моно':{fit:['spec','waterfall','micro','index','blueprint'],tw:['editorial','note'],pal:[0,8,11,3,7,6],cover:['spec','waterfall','weights','scale2'],
   how:'терминал, отчёты и маркировка — и для контраста моно как огромный плакатный шрифт или журнальная полоса.'},
- 'Рукописный':{fit:['spec','waterfall','note','use','plaque','lockup','wave'],tw:['science','terminal','swiss'],pal:[6,10,7,9,14,5],cover:['spec','note','waterfall','scale2'],
+ 'Рукописный':{fit:['spec','waterfall','note','use','plaque','lockup'],tw:['swiss'],pal:[6,10,7,9,14,5],cover:['spec','note','waterfall','scale2'],
   how:'записки, открытки и вывески — и для контраста рукопись в строгой анкете, бортовом отчёте или терминале.'}};
 function dirOf(f){return DIR[f[1]]||DIR['Гротеск']}
 function dirPick(slot,tw,used,len){const d=dirOf(F);const sp=TPL_BY_SLOT[slot];const ok=x=>typeof ruleOk!=='function'||ruleOk(x,len||0);let pool=(tw?d.tw:d.fit).filter(x=>sp.includes(x)&&!used.includes(x)&&ok(x));if(!pool.length)pool=(tw?d.tw:d.fit).filter(x=>sp.includes(x)&&ok(x));if(!pool.length)pool=(tw?d.tw:d.fit).filter(x=>sp.includes(x));if(!pool.length)pool=sp.filter(x=>!used.includes(x));return R(pool.length?pool:sp)}
@@ -1440,6 +1444,10 @@ TPL_BY_SLOT.r169.push('slide','neon');
 TPL_BY_SLOT.r45.push('menu','stamp','chat','neon','receipt','stickers');
 TPL_BY_SLOT.r11.push('stamp','neon','stickers','receipt','menu');
 TPL_BY_SLOT.r21.push('slide','neon');
+/* забракованные шаблоны (трюк вместо шрифта, мелкий или обрезанный образец — по автопроверке) — не показываем нигде */
+const TPL_BAN=new Set(['science','glyph','rhythm','catalogcard','marking','halftone','orbit','terminal','bleed','scale','wallpaper','wave','receipt','chat','sizes','slide','layers','rocketposter','spread']);
+for(const k in TPL_BY_SLOT)TPL_BY_SLOT[k]=[...new Set(TPL_BY_SLOT[k])].filter(t=>!TPL_BAN.has(t));
+
 Object.assign(RULES,{menu:{max:30},stamp:{max:24},chat:{max:60},slide:{max:40},neon:{max:22},receipt:{max:26},stickers:{max:40}});
 (()=>{const add=(c,fit,tw)=>{if(!DIR[c])return;DIR[c].fit.push(...fit);DIR[c].tw.push(...tw)};
  add('Гротеск',['slide','chat','stickers'],['neon','stamp','menu']);
@@ -1846,7 +1854,7 @@ function capsCSS(){return [...CAPS].map(n=>`[style*="font-family:'${n}'"],[style
 document.head.insertAdjacentHTML('beforeend','<style>'+capsCSS()+'</style>');
 
 // ---------- композиция в контейнер
-function compose(el,font,tpl,pi,after=true){const keep=F;F=font;const p=PAL[pi];TPH=(PHM==='mix'&&el.dataset.ph)||null;window.COVER=el.id==='cover';const out=T[tpl](p);TPH=null;window.COVER=false;el.querySelector('.art').innerHTML=out.html;F=keep;
+function compose(el,font,tpl,pi,after=true){const keep=F;F=font;const p=PAL[pi];TPH=(PHM==='mix'&&el.dataset.ph)||null;window.COVER=el.id==='cover';window.CW=el.clientWidth||1200;window.CH=el.clientHeight||800;const out=T[tpl](p);TPH=null;window.COVER=false;el.querySelector('.art').innerHTML=out.html;F=keep;
  requestAnimationFrame(()=>{const k2=F;F=font;fitAll(el);if(after&&out.after)out.after(el,p);markEd(el);F=k2})}
 
 // ---------- варианты
