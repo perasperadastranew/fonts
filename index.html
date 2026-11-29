@@ -431,7 +431,7 @@ body.v-b .lic2 .a{color:var(--ink)}
 .card .hvm{position:absolute;left:8px;right:8px;top:8px;border-radius:calc(var(--rk,1)*16px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:2}.card.hm .hvm{opacity:1}.card .hvm .bar{display:none}.cv-poster.hm .hvm{display:none}
 .ctb{background:var(--wh);border-radius:calc(var(--rk,1)*24px);padding:10px;margin:18px 0 14px;display:flex;flex-direction:column;gap:2px}
 .ctf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px}
-.cfield{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:calc(var(--rk,1)*16px);padding:10px 14px;min-width:0;cursor:text;border:1.5px solid transparent;transition:border-color .15s}
+.cfield{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:calc(var(--rk,1)*16px);padding:0 10px 0 16px;min-height:58px;min-width:0;cursor:text;border:1.5px solid transparent;transition:border-color .15s}
 .cfield:focus-within{border-color:var(--ink);background:var(--wh)}
 .cfield svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
 .cfi{flex:none;width:26px;text-align:center;font:600 17px 'Golos Text';color:var(--ink)}
@@ -2464,9 +2464,9 @@ function catalog(){
  <div class="setsr"><span class="setl">Подборки</span>${setsHTML()}</div>
  <div class="ctb">
   <div class="ctf">
-   <label class="cfield csearch" for="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="cfl"><b>Найти шрифт</b><input id="q" type="search" placeholder="Название или автор" value="${esc(Q)}" autocomplete="off"></span></label>
-   <div class="cfield phr"><span class="cfi" aria-hidden="true">Аа</span><label class="cfl" for="ph"><b>Текст на карточках</b><input id="ph" type="text" value="${esc(PHRASE)}" placeholder="Впишите своё слово или фразу"></label>
-    <div class="cfx">${phraseSelect("cps")}<button type="button" class="cib" id="crnd" title="Случайная фраза" aria-label="Случайная фраза">🎲</button><label class="sz" title="Размер образцов"><span aria-hidden="true">A</span><input id="csz" type="range" min="24" max="96" value="${lsGet('pada_csz',40)}" aria-label="Размер образцов"><span aria-hidden="true" style="font-size:17px">A</span></label></div></div>
+   <label class="cfield csearch" for="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="cfl"><input id="q" type="search" placeholder="Найти шрифт" title="Поиск по названию или автору" value="${esc(Q)}" autocomplete="off"></span></label>
+   <div class="cfield phr"><span class="cfi" aria-hidden="true">Аа</span><label class="cfl" for="ph"><input id="ph" type="text" value="${esc(PHRASE)}" placeholder="Свой текст для карточек"></label>
+    <div class="cfx"><button type="button" class="cib" id="crnd" title="Случайная фраза" aria-label="Случайная фраза">🎲</button><label class="sz" title="Размер образцов"><span aria-hidden="true">A</span><input id="csz" type="range" min="24" max="96" value="${lsGet('pada_csz',40)}" aria-label="Размер образцов"><span aria-hidden="true" style="font-size:17px">A</span></label></div></div>
   </div>
   <div class="ctr"><span class="ctl">Фильтры</span>
    <select class="sel" id="pus" aria-label="Для чего"><option value="">Для чего: любое</option>${PURS.map(([k,n])=>`<option value="${k}" ${PUR===k?'selected':''}>${n}</option>`).join('')}</select><select class="sel" id="mos" aria-label="Настроение"><option value="">Настроение: любое</option>${FMOODS.map(([k,n])=>`<option value="${k}" ${FMOOD===k?'selected':''}>${n}</option>`).join('')}</select>
@@ -2475,13 +2475,13 @@ function catalog(){
   <div class="ctr ctv"><span class="ctl">Вид карточек</span>${viewSwitch()}</div>
  </div>
  <div class="grid" id="grid"></div></div></div></div>`;
- $('#so').value=SORT;{const c=$('#cps');if(c&&c.options[0])c.options[0].text='Фразы'}$('#pus').onchange=e=>{PUR=e.target.value;SCV=true;refreshCat()};$('#mos').onchange=e=>{FMOOD=e.target.value;refreshCat()};document.documentElement.style.setProperty('--csz',lsGet('pada_csz',40)+'px');
+ $('#so').value=SORT;$('#pus').onchange=e=>{PUR=e.target.value;SCV=true;refreshCat()};$('#mos').onchange=e=>{FMOOD=e.target.value;refreshCat()};document.documentElement.style.setProperty('--csz',lsGet('pada_csz',40)+'px');
  heroInit(df);document.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{const c=$('#c-sets');c&&c.scrollBy({left:+b.dataset.sn*480,behavior:'smooth'})});
  baysInit();
  renderGrid();
  $('#ph').oninput=e=>{setPhrase(e.target.value);document.querySelectorAll('.card .pv:not(.scv):not(.av):not(.lv):not(.hv)').forEach(x=>x.textContent=nb3(PHRASE||DEF));heroPhrase()};
  const setC=x=>{setPhrase(x);$('#ph').value=x;document.querySelectorAll('.card .pv:not(.scv):not(.av):not(.lv):not(.hv)').forEach(e=>e.textContent=nb3(x));heroPhrase()};
- $('#cps').onchange=e=>{if(e.target.value){setC(e.target.value);e.target.value=''}};$('#crnd').onclick=()=>setC(genPhrase());
+ $('#crnd').onclick=()=>setC(genPhrase());
  $('#csz').oninput=e=>{lsSet('pada_csz',+e.target.value);document.documentElement.style.setProperty('--csz',e.target.value+'px')};
  document.querySelectorAll('.chip[data-c],.cnav [data-c]').forEach(b=>b.onclick=()=>{CATSEL=b.dataset.c;refreshCat(b.closest('.cnav'))});{const L={wid:['узкие','широкие'],xH:['низкие','высокие'],dens:['светлые','жирные'],con:['ровные','контрастные']};let tm;const cnt=()=>{const n=$('#cshn');if(n)n.textContent=Object.keys(CSH).length?'Подходит: '+FONTS.filter(f=>shOk(f)).length:'Двигай шкалы — каталог подстроится';const x=$('#cshx');if(x)x.hidden=!Object.keys(CSH).length};cnt();
  document.querySelectorAll('[data-cr]').forEach(i=>i.oninput=()=>{const k=i.dataset.cr,v=+i.value;CSH[k]=v;i.style.setProperty('--v',v+'%');const r=i.closest('.csr');r.classList.remove('off');r.querySelector('.cst span').textContent=v<35?L[k][0]:v>65?L[k][1]:'средние';cnt();clearTimeout(tm);tm=setTimeout(()=>refreshCat(false),250)});
