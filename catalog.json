@@ -5194,6 +5194,37 @@
   "copyright": ""
  },
  {
+  "name": "Bloxwap Sans",
+  "slug": "bloxwap-sans",
+  "author": "Bloxwap",
+  "class": "Акцидентный",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "BloxwapSans-Black.ttf",
+    900,
+    900,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   900
+  ],
+  "files": [
+   "BloxwapSans-Black.ttf"
+  ],
+  "license_files": [
+   "LICENSE.txt"
+  ],
+  "source": "https://github.com/bloxwap/font",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Blue curve",
   "slug": "blue-curve",
   "author": "Дмитрий Антонов",
@@ -6116,6 +6147,37 @@
    "LICENSE-HSE-CC.txt"
   ],
   "source": "https://design.hse.ru/lab/hsefonts",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Cactus Classical Serif",
+  "slug": "cactus-classical-serif",
+  "author": "Henry Chan, Tian Haidong, Moonlit Owen",
+  "class": "Антиква",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "CactusClassicalSerif-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "CactusClassicalSerif-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Cactus+Classical+Serif",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
@@ -7260,6 +7322,68 @@
    "LICENSE.txt"
   ],
   "source": "https://design.hse.ru/lab/hsefonts",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Chiron GoRound TC",
+  "slug": "chiron-goround-tc",
+  "author": "Tamcy",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "ChironGoRoundTC[wght].ttf",
+    200,
+    900,
+    false
+   ]
+  ],
+  "variable": true,
+  "italic": false,
+  "weights": [
+   200
+  ],
+  "files": [
+   "ChironGoRoundTC[wght].ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Chiron+GoRound+TC",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Chocolate Classical Sans",
+  "slug": "chocolate-classical-sans",
+  "author": "Moonlit Owen",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "ChocolateClassicalSans-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "ChocolateClassicalSans-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Chocolate+Classical+Sans",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
@@ -8668,6 +8792,44 @@
   "cyrillic": "ru",
   "copyright": "Copyright (c) 2011, Font Diner, Inc (diner@fontdiner.com), with Reserved Font Names \"Creepster\". (c) 2022, Cyrillic set ",
   "license_note": "текст лицензии добавлен нами по данным из файла шрифта или со страницы автора"
+ },
+ {
+  "name": "Crimson",
+  "slug": "crimson",
+  "author": "Sebastian Kosch",
+  "class": "Антиква",
+  "license": "SIL OFL 1.1",
+  "styles": 2,
+  "faces": [
+   [
+    "Crimson-Italic.ttf",
+    400,
+    400,
+    true
+   ],
+   [
+    "Crimson-Roman.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": true,
+  "weights": [
+   400
+  ],
+  "files": [
+   "Crimson-Italic.ttf",
+   "Crimson-Roman.ttf"
+  ],
+  "license_files": [
+   "LICENSE.txt"
+  ],
+  "source": "https://github.com/skosch/Crimson",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
  },
  {
   "name": "Crimson Pro Cyr",
@@ -10081,6 +10243,37 @@
    "OFL.txt"
   ],
   "source": "https://github.com/Gissio/font_DotMatrix",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Dotum",
+  "slug": "dotum",
+  "author": "HanYang I&C Co.",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "Dotum-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "Dotum-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Dotum",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
@@ -12446,6 +12639,148 @@
   "source": "https://ggbot.itch.io/",
   "expert": null,
   "cyrillic": "ru+ua",
+  "copyright": ""
+ },
+ {
+  "name": "Fixel Display",
+  "slug": "fixel-display",
+  "author": "MacPaw",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 6,
+  "faces": [
+   [
+    "FixelDisplay-Black.ttf",
+    900,
+    900,
+    false
+   ],
+   [
+    "FixelDisplay-ExtraLight.ttf",
+    200,
+    200,
+    false
+   ],
+   [
+    "FixelDisplay-Light.ttf",
+    300,
+    300,
+    false
+   ],
+   [
+    "FixelDisplay-Medium.ttf",
+    500,
+    500,
+    false
+   ],
+   [
+    "FixelDisplay-Regular.ttf",
+    400,
+    400,
+    false
+   ],
+   [
+    "FixelDisplay-Thin.ttf",
+    100,
+    100,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   900
+  ],
+  "files": [
+   "FixelDisplay-Black.ttf",
+   "FixelDisplay-ExtraLight.ttf",
+   "FixelDisplay-Light.ttf",
+   "FixelDisplay-Medium.ttf",
+   "FixelDisplay-Regular.ttf",
+   "FixelDisplay-Thin.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://github.com/MacPaw/Fixel",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Fixel Text",
+  "slug": "fixel-text",
+  "author": "MacPaw",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 6,
+  "faces": [
+   [
+    "FixelText-Black.ttf",
+    900,
+    900,
+    false
+   ],
+   [
+    "FixelText-ExtraLight.ttf",
+    200,
+    200,
+    false
+   ],
+   [
+    "FixelText-Light.ttf",
+    300,
+    300,
+    false
+   ],
+   [
+    "FixelText-Medium.ttf",
+    500,
+    500,
+    false
+   ],
+   [
+    "FixelText-Regular.ttf",
+    400,
+    400,
+    false
+   ],
+   [
+    "FixelText-Thin.ttf",
+    100,
+    100,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   900
+  ],
+  "files": [
+   "FixelText-Black.ttf",
+   "FixelText-ExtraLight.ttf",
+   "FixelText-Light.ttf",
+   "FixelText-Medium.ttf",
+   "FixelText-Regular.ttf",
+   "FixelText-Thin.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://github.com/MacPaw/Fixel",
+  "expert": null,
+  "cyrillic": "ru",
   "copyright": ""
  },
  {
@@ -15169,6 +15504,37 @@
   "license_note": "текст лицензии добавлен нами по данным из файла шрифта или со страницы автора"
  },
  {
+  "name": "Gulim",
+  "slug": "gulim",
+  "author": "HanYang I&C Co.",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "Gulim-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "Gulim-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Gulim",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Gungsuh",
   "slug": "gungsuh",
   "author": "HanYang I&C Co.",
@@ -15939,6 +16305,37 @@
   "copyright": ""
  },
  {
+  "name": "Huninn",
+  "slug": "huninn",
+  "author": "justfont",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "Huninn-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "Huninn-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Huninn",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Hussar Szturm",
   "slug": "hussar-szturm",
   "author": "Robert Jablonski",
@@ -16655,6 +17052,44 @@
   "copyright": ""
  },
  {
+  "name": "Inconsolata LGC",
+  "slug": "inconsolata-lgc",
+  "author": "Raph Levien; греческий — Dimosthenis Kaponis; кириллица — MihailJP",
+  "class": "Моно",
+  "license": "SIL OFL 1.1",
+  "styles": 2,
+  "faces": [
+   [
+    "Inconsolata LGC Italic.ttf",
+    500,
+    500,
+    true
+   ],
+   [
+    "Inconsolata LGC.ttf",
+    500,
+    500,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": true,
+  "weights": [
+   500
+  ],
+  "files": [
+   "Inconsolata LGC Italic.ttf",
+   "Inconsolata LGC.ttf"
+  ],
+  "license_files": [
+   "LICENSE.txt"
+  ],
+  "source": "https://github.com/kuntashov/Inconsolata-LGC-ttf",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Indiction Unicode",
   "slug": "indiction-unicode",
   "author": "Aleksandr Andreev (Ponomar Project)",
@@ -16821,6 +17256,44 @@
    "v": "avoid",
    "url": "https://type.today/ru/journal/neo"
   },
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Inter Mono",
+  "slug": "inter-mono",
+  "author": "Rasmus Andersson (Inter); моноширинная версия — Joyouou",
+  "class": "Моно",
+  "license": "SIL OFL 1.1",
+  "styles": 2,
+  "faces": [
+   [
+    "InterMono-Italic.ttf",
+    400,
+    400,
+    true
+   ],
+   [
+    "InterMono-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": true,
+  "weights": [
+   400
+  ],
+  "files": [
+   "InterMono-Italic.ttf",
+   "InterMono-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://github.com/Joyouou/inter-mono",
+  "expert": null,
   "cyrillic": "ru",
   "copyright": ""
  },
@@ -18179,6 +18652,69 @@
   "expert": null,
   "cyrillic": "ru",
   "copyright": "Copyright (c) 2020 by CAT-Fonts Peter Wiegel. All rights reserved.under SIL OFL"
+ },
+ {
+  "name": "Kibernetyk Mono",
+  "slug": "kibernetyk-mono",
+  "author": "Pavlo Kilko",
+  "class": "Моно",
+  "license": "SIL OFL 1.1",
+  "styles": 5,
+  "faces": [
+   [
+    "KibernetykMono-ExtraLight.ttf",
+    200,
+    200,
+    false
+   ],
+   [
+    "KibernetykMono-Light.ttf",
+    300,
+    300,
+    false
+   ],
+   [
+    "KibernetykMono-Medium.ttf",
+    500,
+    500,
+    false
+   ],
+   [
+    "KibernetykMono-Regular.ttf",
+    400,
+    400,
+    false
+   ],
+   [
+    "KibernetykMono-Thin.ttf",
+    100,
+    100,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500
+  ],
+  "files": [
+   "KibernetykMono-ExtraLight.ttf",
+   "KibernetykMono-Light.ttf",
+   "KibernetykMono-Medium.ttf",
+   "KibernetykMono-Regular.ttf",
+   "KibernetykMono-Thin.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://github.com/PavloKilko/KibernetykMono",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
  },
  {
   "name": "Kintsugi_LVRG",
@@ -20872,6 +21408,131 @@
   "copyright": ""
  },
  {
+  "name": "LXGW Marker Gothic",
+  "slug": "lxgw-marker-gothic",
+  "author": "LXGW",
+  "class": "Акцидентный",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "LXGWMarkerGothic-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "LXGWMarkerGothic-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/LXGW+Marker+Gothic",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "LXGW WenKai Mono TC",
+  "slug": "lxgw-wenkai-mono-tc",
+  "author": "LXGW",
+  "class": "Моно",
+  "license": "SIL OFL 1.1",
+  "styles": 3,
+  "faces": [
+   [
+    "LXGWWenKaiMonoTC-Bold.ttf",
+    700,
+    700,
+    false
+   ],
+   [
+    "LXGWWenKaiMonoTC-Light.ttf",
+    300,
+    300,
+    false
+   ],
+   [
+    "LXGWWenKaiMonoTC-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   300,
+   400,
+   700
+  ],
+  "files": [
+   "LXGWWenKaiMonoTC-Bold.ttf",
+   "LXGWWenKaiMonoTC-Light.ttf",
+   "LXGWWenKaiMonoTC-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/LXGW+WenKai+Mono+TC",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "LXGW WenKai TC",
+  "slug": "lxgw-wenkai-tc",
+  "author": "LXGW",
+  "class": "Рукописный",
+  "license": "SIL OFL 1.1",
+  "styles": 3,
+  "faces": [
+   [
+    "LXGWWenKaiTC-Bold.ttf",
+    700,
+    700,
+    false
+   ],
+   [
+    "LXGWWenKaiTC-Light.ttf",
+    300,
+    300,
+    false
+   ],
+   [
+    "LXGWWenKaiTC-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   300,
+   400,
+   700
+  ],
+  "files": [
+   "LXGWWenKaiTC-Bold.ttf",
+   "LXGWWenKaiTC-Light.ttf",
+   "LXGWWenKaiTC-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/LXGW+WenKai+TC",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Lytkin",
   "slug": "lytkin",
   "author": "Danilo Borovinić, Antonina Samokhina",
@@ -20941,6 +21602,164 @@
   "expert": null,
   "cyrillic": "ru",
   "copyright": "Copyright (c) 2026 by Collective Typeworks. All rights reserved."
+ },
+ {
+  "name": "M PLUS 1p",
+  "slug": "m-plus-1p",
+  "author": "Coji Morishita, M+ Fonts Project",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 7,
+  "faces": [
+   [
+    "MPLUS1p-Black.ttf",
+    900,
+    900,
+    false
+   ],
+   [
+    "MPLUS1p-Bold.ttf",
+    700,
+    700,
+    false
+   ],
+   [
+    "MPLUS1p-ExtraBold.ttf",
+    800,
+    800,
+    false
+   ],
+   [
+    "MPLUS1p-Light.ttf",
+    300,
+    300,
+    false
+   ],
+   [
+    "MPLUS1p-Medium.ttf",
+    500,
+    500,
+    false
+   ],
+   [
+    "MPLUS1p-Regular.ttf",
+    400,
+    400,
+    false
+   ],
+   [
+    "MPLUS1p-Thin.ttf",
+    250,
+    250,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   250,
+   300,
+   400,
+   500,
+   700,
+   800,
+   900
+  ],
+  "files": [
+   "MPLUS1p-Black.ttf",
+   "MPLUS1p-Bold.ttf",
+   "MPLUS1p-ExtraBold.ttf",
+   "MPLUS1p-Light.ttf",
+   "MPLUS1p-Medium.ttf",
+   "MPLUS1p-Regular.ttf",
+   "MPLUS1p-Thin.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/M+PLUS+1p",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "M PLUS Rounded 1c",
+  "slug": "m-plus-rounded-1c",
+  "author": "Coji Morishita, M+ Fonts Project",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 7,
+  "faces": [
+   [
+    "MPLUSRounded1c-Black.ttf",
+    900,
+    900,
+    false
+   ],
+   [
+    "MPLUSRounded1c-Bold.ttf",
+    700,
+    700,
+    false
+   ],
+   [
+    "MPLUSRounded1c-ExtraBold.ttf",
+    800,
+    800,
+    false
+   ],
+   [
+    "MPLUSRounded1c-Light.ttf",
+    300,
+    300,
+    false
+   ],
+   [
+    "MPLUSRounded1c-Medium.ttf",
+    500,
+    500,
+    false
+   ],
+   [
+    "MPLUSRounded1c-Regular.ttf",
+    400,
+    400,
+    false
+   ],
+   [
+    "MPLUSRounded1c-Thin.ttf",
+    100,
+    100,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   100,
+   300,
+   400,
+   500,
+   700,
+   800,
+   900
+  ],
+  "files": [
+   "MPLUSRounded1c-Black.ttf",
+   "MPLUSRounded1c-Bold.ttf",
+   "MPLUSRounded1c-ExtraBold.ttf",
+   "MPLUSRounded1c-Light.ttf",
+   "MPLUSRounded1c-Medium.ttf",
+   "MPLUSRounded1c-Regular.ttf",
+   "MPLUSRounded1c-Thin.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/M+PLUS+Rounded+1c",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
  },
  {
   "name": "machine-made Sans",
@@ -22465,6 +23284,134 @@
   "copyright": ""
  },
  {
+  "name": "Monaspace Argon",
+  "slug": "monaspace-argon",
+  "author": "GitHub Next, Lettermatic",
+  "class": "Моно",
+  "license": "SIL OFL 1.1",
+  "styles": 14,
+  "faces": [
+   [
+    "MonaspaceArgon-Bold.otf",
+    700,
+    700,
+    false
+   ],
+   [
+    "MonaspaceArgon-BoldItalic.otf",
+    700,
+    700,
+    true
+   ],
+   [
+    "MonaspaceArgon-ExtraBold.otf",
+    800,
+    800,
+    false
+   ],
+   [
+    "MonaspaceArgon-ExtraBoldItalic.otf",
+    800,
+    800,
+    true
+   ],
+   [
+    "MonaspaceArgon-ExtraLight.otf",
+    200,
+    200,
+    false
+   ],
+   [
+    "MonaspaceArgon-ExtraLightItalic.otf",
+    200,
+    200,
+    true
+   ],
+   [
+    "MonaspaceArgon-Italic.otf",
+    400,
+    400,
+    true
+   ],
+   [
+    "MonaspaceArgon-Light.otf",
+    300,
+    300,
+    false
+   ],
+   [
+    "MonaspaceArgon-LightItalic.otf",
+    300,
+    300,
+    true
+   ],
+   [
+    "MonaspaceArgon-Medium.otf",
+    500,
+    500,
+    false
+   ],
+   [
+    "MonaspaceArgon-MediumItalic.otf",
+    500,
+    500,
+    true
+   ],
+   [
+    "MonaspaceArgon-Regular.otf",
+    400,
+    400,
+    false
+   ],
+   [
+    "MonaspaceArgon-SemiBold.otf",
+    600,
+    600,
+    false
+   ],
+   [
+    "MonaspaceArgon-SemiBoldItalic.otf",
+    600,
+    600,
+    true
+   ]
+  ],
+  "variable": false,
+  "italic": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "files": [
+   "MonaspaceArgon-Bold.otf",
+   "MonaspaceArgon-BoldItalic.otf",
+   "MonaspaceArgon-ExtraBold.otf",
+   "MonaspaceArgon-ExtraBoldItalic.otf",
+   "MonaspaceArgon-ExtraLight.otf",
+   "MonaspaceArgon-ExtraLightItalic.otf",
+   "MonaspaceArgon-Italic.otf",
+   "MonaspaceArgon-Light.otf",
+   "MonaspaceArgon-LightItalic.otf",
+   "MonaspaceArgon-Medium.otf",
+   "MonaspaceArgon-MediumItalic.otf",
+   "MonaspaceArgon-Regular.otf",
+   "MonaspaceArgon-SemiBold.otf",
+   "MonaspaceArgon-SemiBoldItalic.otf"
+  ],
+  "license_files": [
+   "LICENSE.txt"
+  ],
+  "source": "https://github.com/githubnext/monaspace",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Monaspace Krypton",
   "slug": "monaspace-krypton",
   "author": "Riley Cran & the Lettermatic Team",
@@ -22655,6 +23602,134 @@
   ],
   "license_files": [
    "LICENSE",
+   "LICENSE.txt"
+  ],
+  "source": "https://github.com/githubnext/monaspace",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Monaspace Neon",
+  "slug": "monaspace-neon",
+  "author": "GitHub Next, Lettermatic",
+  "class": "Моно",
+  "license": "SIL OFL 1.1",
+  "styles": 14,
+  "faces": [
+   [
+    "MonaspaceNeon-Bold.otf",
+    700,
+    700,
+    false
+   ],
+   [
+    "MonaspaceNeon-BoldItalic.otf",
+    700,
+    700,
+    true
+   ],
+   [
+    "MonaspaceNeon-ExtraBold.otf",
+    800,
+    800,
+    false
+   ],
+   [
+    "MonaspaceNeon-ExtraBoldItalic.otf",
+    800,
+    800,
+    true
+   ],
+   [
+    "MonaspaceNeon-ExtraLight.otf",
+    200,
+    200,
+    false
+   ],
+   [
+    "MonaspaceNeon-ExtraLightItalic.otf",
+    200,
+    200,
+    true
+   ],
+   [
+    "MonaspaceNeon-Italic.otf",
+    400,
+    400,
+    true
+   ],
+   [
+    "MonaspaceNeon-Light.otf",
+    300,
+    300,
+    false
+   ],
+   [
+    "MonaspaceNeon-LightItalic.otf",
+    300,
+    300,
+    true
+   ],
+   [
+    "MonaspaceNeon-Medium.otf",
+    500,
+    500,
+    false
+   ],
+   [
+    "MonaspaceNeon-MediumItalic.otf",
+    500,
+    500,
+    true
+   ],
+   [
+    "MonaspaceNeon-Regular.otf",
+    400,
+    400,
+    false
+   ],
+   [
+    "MonaspaceNeon-SemiBold.otf",
+    600,
+    600,
+    false
+   ],
+   [
+    "MonaspaceNeon-SemiBoldItalic.otf",
+    600,
+    600,
+    true
+   ]
+  ],
+  "variable": false,
+  "italic": true,
+  "weights": [
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800
+  ],
+  "files": [
+   "MonaspaceNeon-Bold.otf",
+   "MonaspaceNeon-BoldItalic.otf",
+   "MonaspaceNeon-ExtraBold.otf",
+   "MonaspaceNeon-ExtraBoldItalic.otf",
+   "MonaspaceNeon-ExtraLight.otf",
+   "MonaspaceNeon-ExtraLightItalic.otf",
+   "MonaspaceNeon-Italic.otf",
+   "MonaspaceNeon-Light.otf",
+   "MonaspaceNeon-LightItalic.otf",
+   "MonaspaceNeon-Medium.otf",
+   "MonaspaceNeon-MediumItalic.otf",
+   "MonaspaceNeon-Regular.otf",
+   "MonaspaceNeon-SemiBold.otf",
+   "MonaspaceNeon-SemiBoldItalic.otf"
+  ],
+  "license_files": [
    "LICENSE.txt"
   ],
   "source": "https://github.com/githubnext/monaspace",
@@ -23841,6 +24916,37 @@
    "OFL.txt"
   ],
   "source": "https://github.com/google/fonts/tree/main/ofl/mulish",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Murecho",
+  "slug": "murecho",
+  "author": "Neil Summerour",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "Murecho[wght].ttf",
+    100,
+    900,
+    false
+   ]
+  ],
+  "variable": true,
+  "italic": false,
+  "weights": [
+   100
+  ],
+  "files": [
+   "Murecho[wght].ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Murecho",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
@@ -29614,6 +30720,59 @@
   "copyright": "Digitized data copyright © 2012-2015, The Mozilla Foundation and Telefonica S.A."
  },
  {
+  "name": "Quench",
+  "slug": "quench",
+  "author": "Belleve Invis (Iosevka); сборка Quench — butaji",
+  "class": "Моно",
+  "license": "SIL OFL 1.1",
+  "styles": 4,
+  "faces": [
+   [
+    "QuenchFont-Italic.ttf",
+    400,
+    400,
+    true
+   ],
+   [
+    "QuenchFont-Medium.ttf",
+    500,
+    500,
+    false
+   ],
+   [
+    "QuenchFont-MediumItalic.ttf",
+    500,
+    500,
+    true
+   ],
+   [
+    "QuenchFont-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": true,
+  "weights": [
+   400,
+   500
+  ],
+  "files": [
+   "QuenchFont-Italic.ttf",
+   "QuenchFont-Medium.ttf",
+   "QuenchFont-MediumItalic.ttf",
+   "QuenchFont-Regular.ttf"
+  ],
+  "license_files": [
+   "LICENSE.txt"
+  ],
+  "source": "https://github.com/butaji/quench-font",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "QuestSquare",
   "slug": "questsquare",
   "author": "SpicyGame Studios",
@@ -31615,6 +32774,37 @@
   "copyright": "Copyright 2020 The Rubik Filtered Project Authors (https://github.com/NaN-xyz/Rubik-Filtered)"
  },
  {
+  "name": "Rubik One",
+  "slug": "rubik-one",
+  "author": "Hubert and Fischer",
+  "class": "Акцидентный",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "RubikOne-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "RubikOne-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Rubik+One",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Rubik Pixels",
   "slug": "rubik-pixels",
   "author": "Hubert and Fischer, NaN",
@@ -32408,6 +33598,37 @@
    "УСЛОВИЯ.txt"
   ],
   "source": "https://t.me/fontdisk/234",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Sawarabi Gothic",
+  "slug": "sawarabi-gothic",
+  "author": "mshio",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "SawarabiGothic-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "SawarabiGothic-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Sawarabi+Gothic",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
@@ -34330,6 +35551,37 @@
    "v": "ok",
    "url": "https://type.today/ru/journal/transitional"
   },
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Strong",
+  "slug": "strong",
+  "author": "Gaslight",
+  "class": "Акцидентный",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "Strong-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "Strong-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Strong",
+  "expert": null,
   "cyrillic": "ru",
   "copyright": ""
  },
@@ -37928,6 +39180,37 @@
   "copyright": ""
  },
  {
+  "name": "WDXL Lubrifont TC",
+  "slug": "wdxl-lubrifont-tc",
+  "author": "NightFurySL2001",
+  "class": "Акцидентный",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "WDXLLubrifontTC-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "WDXLLubrifontTC-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/WDXL+Lubrifont+TC",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Wes",
   "slug": "wes",
   "author": "Yelena Madyankina & Jovanny Lemonad",
@@ -39597,6 +40880,37 @@
    "OFL.txt"
   ],
   "source": "https://fonts.google.com/specimen/Zen+Kaku+Gothic+Antique",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Zen Kurenaido",
+  "slug": "zen-kurenaido",
+  "author": "Yoshimichi Ohira",
+  "class": "Рукописный",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "ZenKurenaido-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "ZenKurenaido-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Zen+Kurenaido",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
