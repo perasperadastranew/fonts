@@ -35,6 +35,9 @@ def main():
     need=[f['s'] for f in d['fonts'] if not OPEN.search(f['lic'] or '')]
     with cf.ThreadPoolExecutor(12) as ex: T=dict(zip(need,ex.map(terms,need)))
     CAT={x['slug']:x for x in json.load(open(os.path.join(ROOT,'catalog.json')))}
+    src=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
+    m=re.search(r"const AUTHOR_DL=Object.fromEntries\((\[.*?\])\.map\(n=>\[n,'([^']+)'\]\)\)",src)
+    ADL={n:m.group(2) for n in json.loads(m.group(1))} if m else {}
     out=[]
     for f in d['fonts']:
         lic=f['lic'] or 'SIL OFL 1.1'
@@ -45,6 +48,7 @@ def main():
            'license':lic,'license_status':st,'author':f['a'],'source':f['src'],'uses':f['scen'],'moods':f['mood'],
            'readability':f['rd'],'similar':f['sim'][:6],'collections':f['sets']}
         if f['s'] in T and T[f['s']]: o['terms']=T[f['s']]
+        if f['n'] in ADL: o['author_download']=ADL[f['n']]
         out.append(o)
     meta={'collections':d['sets'],'uses':d['scen'],'moods':d['moods'],'count':len(out)}
     json.dump({'meta':meta,'fonts':out},open(os.path.join(ROOT,'mcp','fonts.json'),'w'),ensure_ascii=False,separators=(',',':'))

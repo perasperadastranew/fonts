@@ -1,7 +1,7 @@
 // Кэш шрифтов библиотеки: веб-версии шрифтов (web/**/*.woff2) не меняются,
 // поэтому после первого скачивания берём их из браузера, без сети.
 // Страницу и данные не кэшируем — они всегда свежие с сервера.
-const CACHE = 'pada-fonts-v1';
+const CACHE = 'pada-fonts-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(

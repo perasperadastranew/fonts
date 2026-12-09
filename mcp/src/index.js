@@ -194,6 +194,7 @@ async function callTool(name, a, env) {
     return out.filter(Boolean).join('\n');
   }
   if (name === 'get_font_css') {
+    if (f.author_download) return `«${f.name}» отдаём только со страницы автора: ${f.author_download}. Лицензия автора разрешает @font-face на своём сайте, но не раздачу файлов с чужого сервера — скачай шрифт у автора и подключи у себя. Страница шрифта: ${pageUrl(f)}`;
     const want = Array.isArray(a.weights) && a.weights.length ? a.weights.map(Number) : null;
     let faces = f.faces.filter(x => x.woff2);
     if (a.italic === false) faces = faces.filter(x => !x.italic);
@@ -206,6 +207,7 @@ async function callTool(name, a, env) {
     return `\`\`\`css\n${css}\n\n.text { font-family: '${fam}', ${fb}; }\n\`\`\`\n\nЛицензия: ${f.license} — ${STATUS[f.license_status]}.\nФайлы отдаются с ${SITE} — для прототипов и учебных проектов ок. Для продакшна скачай архив и положи woff2 к себе: ${zipUrl(f)}`;
   }
   if (name === 'get_download') {
+    if (f.author_download) return `«${f.name}» скачивается только у автора: ${f.author_download}. Лицензия: ${f.license} — коммерция разрешена, менять, переименовывать и продавать файл нельзя. Страница шрифта: ${pageUrl(f)}`;
     const z = zipUrl(f), dir = `pada-${f.slug}`;
     return [
       `Архив «${f.name}»: ${z}`,
