@@ -1189,93 +1189,6 @@
   "copyright": ""
  },
  {
-  "name": "Akrobat",
-  "slug": "akrobat",
-  "author": "Fontfabric",
-  "class": "Гротеск",
-  "license": "Бесплатно (условия автора)",
-  "styles": 8,
-  "faces": [
-   [
-    "Akrobat-Black.ttf",
-    900,
-    900,
-    false
-   ],
-   [
-    "Akrobat-Bold.ttf",
-    700,
-    700,
-    false
-   ],
-   [
-    "Akrobat-ExtraBold.ttf",
-    800,
-    800,
-    false
-   ],
-   [
-    "Akrobat-ExtraLight.ttf",
-    300,
-    300,
-    false
-   ],
-   [
-    "Akrobat-Light.ttf",
-    400,
-    400,
-    false
-   ],
-   [
-    "Akrobat-Regular.ttf",
-    500,
-    500,
-    false
-   ],
-   [
-    "Akrobat-SemiBold.ttf",
-    600,
-    600,
-    false
-   ],
-   [
-    "Akrobat-Thin.ttf",
-    100,
-    100,
-    false
-   ]
-  ],
-  "variable": false,
-  "italic": false,
-  "weights": [
-   100,
-   300,
-   400,
-   500,
-   600,
-   700,
-   800,
-   900
-  ],
-  "files": [
-   "Akrobat-Black.ttf",
-   "Akrobat-Bold.ttf",
-   "Akrobat-ExtraBold.ttf",
-   "Akrobat-ExtraLight.ttf",
-   "Akrobat-Light.ttf",
-   "Akrobat-Regular.ttf",
-   "Akrobat-SemiBold.ttf",
-   "Akrobat-Thin.ttf"
-  ],
-  "license_files": [
-   "УСЛОВИЯ.txt"
-  ],
-  "source": "https://t.me/fontdisk/306",
-  "expert": null,
-  "cyrillic": "ru",
-  "copyright": ""
- },
- {
   "name": "Akt",
   "slug": "akt",
   "author": "Dmitry Grenev",
@@ -2459,6 +2372,54 @@
   "copyright": ""
  },
  {
+  "name": "Anvyl",
+  "slug": "anvyl",
+  "author": "Matt Cole Wilson, Dmitry Sivukhin; Outline — Николай Мироненко",
+  "class": "Акцидентный",
+  "license": "Бесплатно (условия автора)",
+  "styles": 3,
+  "faces": [
+   [
+    "ANVYL-Outline Light.otf",
+    200,
+    200,
+    false
+   ],
+   [
+    "ANVYL-Outline.otf",
+    300,
+    300,
+    false
+   ],
+   [
+    "ANVYL-Regular.otf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   200,
+   300,
+   400
+  ],
+  "files": [
+   "ANVYL-Outline Light.otf",
+   "ANVYL-Outline.otf",
+   "ANVYL-Regular.otf"
+  ],
+  "license_files": [
+   "ANVYL-License.txt",
+   "УСЛОВИЯ.txt"
+  ],
+  "source": "https://www.dafont.com/anvyl.font",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Aoudax",
   "slug": "aoudax",
   "author": "William Zhang",
@@ -3015,6 +2976,59 @@
   ],
   "files": [
    "Ariall.otf"
+  ],
+  "license_files": [
+   "УСЛОВИЯ.txt"
+  ],
+  "source": "https://shishkin.ru/",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Arian",
+  "slug": "arian",
+  "author": "Василий Шишкин",
+  "class": "Гротеск",
+  "license": "Бесплатно (условия автора)",
+  "styles": 4,
+  "faces": [
+   [
+    "Arian_bold.otf",
+    700,
+    700,
+    false
+   ],
+   [
+    "Arian_bold_italic.otf",
+    700,
+    700,
+    true
+   ],
+   [
+    "Arian_normal.otf",
+    400,
+    400,
+    false
+   ],
+   [
+    "Arian_normal_italic_0.otf",
+    400,
+    400,
+    true
+   ]
+  ],
+  "variable": false,
+  "italic": true,
+  "weights": [
+   400,
+   700
+  ],
+  "files": [
+   "Arian_bold.otf",
+   "Arian_bold_italic.otf",
+   "Arian_normal.otf",
+   "Arian_normal_italic_0.otf"
   ],
   "license_files": [
    "УСЛОВИЯ.txt"
@@ -4616,51 +4630,6 @@
   "copyright": "© 2024 GGBotNet. All Rights Reserved."
  },
  {
-  "name": "BERNIER",
-  "slug": "bernier",
-  "author": "Ryan Pyae",
-  "class": "Акцидентный",
-  "license": "Бесплатно (условия автора)",
-  "styles": 3,
-  "faces": [
-   [
-    "BERNIERDistressed-Regular.otf",
-    400,
-    400,
-    false
-   ],
-   [
-    "BERNIERRegular-Regular.otf",
-    400,
-    400,
-    false
-   ],
-   [
-    "BERNIERShade-Regular.otf",
-    400,
-    400,
-    false
-   ]
-  ],
-  "variable": false,
-  "italic": false,
-  "weights": [
-   400
-  ],
-  "files": [
-   "BERNIERDistressed-Regular.otf",
-   "BERNIERRegular-Regular.otf",
-   "BERNIERShade-Regular.otf"
-  ],
-  "license_files": [
-   "УСЛОВИЯ.txt"
-  ],
-  "source": "https://t.me/fontdisk/439",
-  "expert": null,
-  "cyrillic": "ru",
-  "copyright": ""
- },
- {
   "name": "Besom 2",
   "slug": "besom-2",
   "author": "KRISIJANIS MEZULIS",
@@ -4852,6 +4821,45 @@
    "OFL.txt"
   ],
   "source": "https://github.com/google/fonts/tree/main/ofl/bitter",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "BIZ UDGothic",
+  "slug": "biz-udgothic",
+  "author": "Type Bank Co., Morisawa Inc.",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 2,
+  "faces": [
+   [
+    "BIZUDGothic-Bold.ttf",
+    700,
+    700,
+    false
+   ],
+   [
+    "BIZUDGothic-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400,
+   700
+  ],
+  "files": [
+   "BIZUDGothic-Bold.ttf",
+   "BIZUDGothic-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/BIZ+UDGothic",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
@@ -8351,6 +8359,37 @@
   "copyright": "Gentium copyright (c) SIL International 2003-2005 under the Open Font License.\nConstructium copyright (c) Kreative Softw"
  },
  {
+  "name": "Content",
+  "slug": "content",
+  "author": "Василий Шишкин",
+  "class": "Акцидентный",
+  "license": "Бесплатно (условия автора)",
+  "styles": 1,
+  "faces": [
+   [
+    "content.otf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "content.otf"
+  ],
+  "license_files": [
+   "УСЛОВИЯ.txt"
+  ],
+  "source": "https://shishkin.ru/",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Cormorant",
   "slug": "cormorant",
   "author": "Christian Thalmann (Catharsis Fonts)",
@@ -10248,6 +10287,37 @@
   "copyright": ""
  },
  {
+  "name": "Doto Cyrillic",
+  "slug": "doto-cyrillic",
+  "author": "The Doto Project Authors; кириллица — AkylKj",
+  "class": "Акцидентный",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "DotoCyrillic[ROND,wght].ttf",
+    100,
+    900,
+    false
+   ]
+  ],
+  "variable": true,
+  "italic": false,
+  "weights": [
+   100
+  ],
+  "files": [
+   "DotoCyrillic[ROND,wght].ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://github.com/AkylKj/Doto",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Dotum",
   "slug": "dotum",
   "author": "HanYang I&C Co.",
@@ -11575,6 +11645,37 @@
   "expert": null,
   "cyrillic": "ru+ua",
   "copyright": "Copyright (c) 2013 by Peter Wiegel.   Open Font under Terms of following Free Software Licenses:\nGPL (General Public Lic"
+ },
+ {
+  "name": "FFU SuwiKisu",
+  "slug": "ffu-suwikisu",
+  "author": "Егор Мызник (GBand), Jovanny Lemonad",
+  "class": "Рукописный",
+  "license": "Бесплатно (условия автора)",
+  "styles": 1,
+  "faces": [
+   [
+    "suwikisu-1.otf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "suwikisu-1.otf"
+  ],
+  "license_files": [
+   "УСЛОВИЯ.txt"
+  ],
+  "source": "https://typetype.org/freefonts/",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
  },
  {
   "name": "Ficus",
@@ -16139,6 +16240,37 @@
   "license_note": "текст лицензии добавлен нами по данным из файла шрифта или со страницы автора"
  },
  {
+  "name": "Hina Mincho",
+  "slug": "hina-mincho",
+  "author": "Satsuyako",
+  "class": "Антиква",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "HinaMincho-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "HinaMincho-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Hina+Mincho",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Home Video",
   "slug": "home-video",
   "author": "GGBot",
@@ -17217,6 +17349,164 @@
   "expert": null,
   "cyrillic": "ru+ua",
   "copyright": "© 2023 GGBotNet. All Rights Reserved."
+ },
+ {
+  "name": "Inrond Round",
+  "slug": "inrond-round",
+  "author": "Hairline UI (на основе Inter, Rasmus Andersson)",
+  "class": "Гротеск",
+  "license": "SIL OFL 1.1",
+  "styles": 18,
+  "faces": [
+   [
+    "InrondRound-Black.ttf",
+    900,
+    900,
+    false
+   ],
+   [
+    "InrondRound-BlackItalic.ttf",
+    900,
+    900,
+    true
+   ],
+   [
+    "InrondRound-Bold.ttf",
+    700,
+    700,
+    false
+   ],
+   [
+    "InrondRound-BoldItalic.ttf",
+    700,
+    700,
+    true
+   ],
+   [
+    "InrondRound-ExtraBold.ttf",
+    800,
+    800,
+    false
+   ],
+   [
+    "InrondRound-ExtraBoldItalic.ttf",
+    800,
+    800,
+    true
+   ],
+   [
+    "InrondRound-ExtraLight.ttf",
+    200,
+    200,
+    false
+   ],
+   [
+    "InrondRound-ExtraLightItalic.ttf",
+    200,
+    200,
+    true
+   ],
+   [
+    "InrondRound-Italic.ttf",
+    400,
+    400,
+    true
+   ],
+   [
+    "InrondRound-Light.ttf",
+    300,
+    300,
+    false
+   ],
+   [
+    "InrondRound-LightItalic.ttf",
+    300,
+    300,
+    true
+   ],
+   [
+    "InrondRound-Medium.ttf",
+    500,
+    500,
+    false
+   ],
+   [
+    "InrondRound-MediumItalic.ttf",
+    500,
+    500,
+    true
+   ],
+   [
+    "InrondRound-Regular.ttf",
+    400,
+    400,
+    false
+   ],
+   [
+    "InrondRound-SemiBold.ttf",
+    600,
+    600,
+    false
+   ],
+   [
+    "InrondRound-SemiBoldItalic.ttf",
+    600,
+    600,
+    true
+   ],
+   [
+    "InrondRound-Thin.ttf",
+    100,
+    100,
+    false
+   ],
+   [
+    "InrondRound-ThinItalic.ttf",
+    100,
+    100,
+    true
+   ]
+  ],
+  "variable": false,
+  "italic": true,
+  "weights": [
+   100,
+   200,
+   300,
+   400,
+   500,
+   600,
+   700,
+   800,
+   900
+  ],
+  "files": [
+   "InrondRound-Black.ttf",
+   "InrondRound-BlackItalic.ttf",
+   "InrondRound-Bold.ttf",
+   "InrondRound-BoldItalic.ttf",
+   "InrondRound-ExtraBold.ttf",
+   "InrondRound-ExtraBoldItalic.ttf",
+   "InrondRound-ExtraLight.ttf",
+   "InrondRound-ExtraLightItalic.ttf",
+   "InrondRound-Italic.ttf",
+   "InrondRound-Light.ttf",
+   "InrondRound-LightItalic.ttf",
+   "InrondRound-Medium.ttf",
+   "InrondRound-MediumItalic.ttf",
+   "InrondRound-Regular.ttf",
+   "InrondRound-SemiBold.ttf",
+   "InrondRound-SemiBoldItalic.ttf",
+   "InrondRound-Thin.ttf",
+   "InrondRound-ThinItalic.ttf"
+  ],
+  "license_files": [
+   "LICENSE_SRC.txt"
+  ],
+  "source": "https://github.com/Hairline-UI/inrond",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
  },
  {
   "name": "Inter",
@@ -18376,6 +18666,53 @@
   "license_note": "текст лицензии добавлен нами по данным из файла шрифта или со страницы автора"
  },
  {
+  "name": "Kaisei Decol",
+  "slug": "kaisei-decol",
+  "author": "Font-Kai",
+  "class": "Антиква",
+  "license": "SIL OFL 1.1",
+  "styles": 3,
+  "faces": [
+   [
+    "KaiseiDecol-Bold.ttf",
+    700,
+    700,
+    false
+   ],
+   [
+    "KaiseiDecol-Medium.ttf",
+    500,
+    500,
+    false
+   ],
+   [
+    "KaiseiDecol-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400,
+   500,
+   700
+  ],
+  "files": [
+   "KaiseiDecol-Bold.ttf",
+   "KaiseiDecol-Medium.ttf",
+   "KaiseiDecol-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Kaisei+Decol",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Kanalisirung",
   "slug": "kanalisirung",
   "author": "Peter Wiegel",
@@ -19090,6 +19427,45 @@
   "license_note": "текст лицензии добавлен нами по данным из файла шрифта или со страницы автора"
  },
  {
+  "name": "Klee One",
+  "slug": "klee-one",
+  "author": "Fontworks Inc.",
+  "class": "Рукописный",
+  "license": "SIL OFL 1.1",
+  "styles": 2,
+  "faces": [
+   [
+    "KleeOne-Regular.ttf",
+    400,
+    400,
+    false
+   ],
+   [
+    "KleeOne-SemiBold.ttf",
+    600,
+    600,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400,
+   600
+  ],
+  "files": [
+   "KleeOne-Regular.ttf",
+   "KleeOne-SemiBold.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Klee+One",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Klyakson",
   "slug": "klyakson",
   "author": "Alexander Veek",
@@ -19250,6 +19626,68 @@
    "УСЛОВИЯ.txt"
   ],
   "source": "https://t.me/fontdisk/541",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Kosugi",
+  "slug": "kosugi",
+  "author": "MOTOYA",
+  "class": "Гротеск",
+  "license": "Apache 2.0",
+  "styles": 1,
+  "faces": [
+   [
+    "Kosugi-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "Kosugi-Regular.ttf"
+  ],
+  "license_files": [
+   "LICENSE.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Kosugi",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Kosugi Maru",
+  "slug": "kosugi-maru",
+  "author": "MOTOYA",
+  "class": "Гротеск",
+  "license": "Apache 2.0",
+  "styles": 1,
+  "faces": [
+   [
+    "KosugiMaru-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "KosugiMaru-Regular.ttf"
+  ],
+  "license_files": [
+   "LICENSE.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Kosugi+Maru",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
@@ -22865,6 +23303,37 @@
   "copyright": ""
  },
  {
+  "name": "Metro",
+  "slug": "metro",
+  "author": "Алексей Маслов, Jovanny Lemonad",
+  "class": "Акцидентный",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "Metro-1.otf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "Metro-1.otf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://typetype.org/freefonts/",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Miama Nueva",
   "slug": "miama-nueva",
   "author": "Linus Romer",
@@ -25258,6 +25727,37 @@
   "expert": null,
   "cyrillic": "ru",
   "copyright": "Typeface © Viktar Palstsiuk, 2002. All Rights Reserved."
+ },
+ {
+  "name": "Neonic",
+  "slug": "neonic",
+  "author": "Василий Шишкин",
+  "class": "Акцидентный",
+  "license": "Бесплатно (условия автора)",
+  "styles": 1,
+  "faces": [
+   [
+    "neonic.otf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "neonic.otf"
+  ],
+  "license_files": [
+   "УСЛОВИЯ.txt"
+  ],
+  "source": "https://shishkin.ru/",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
  },
  {
   "name": "Neucha",
@@ -36147,6 +36647,37 @@
   "copyright": ""
  },
  {
+  "name": "Team",
+  "slug": "team",
+  "author": "Василий Шишкин",
+  "class": "Акцидентный",
+  "license": "Бесплатно (условия автора)",
+  "styles": 1,
+  "faces": [
+   [
+    "team.otf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "team.otf"
+  ],
+  "license_files": [
+   "УСЛОВИЯ.txt"
+  ],
+  "source": "https://shishkin.ru/",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Tecla",
   "slug": "tecla",
   "author": "Василий Шишкин",
@@ -38332,6 +38863,37 @@
   "copyright": "© 2022-2024 GGBotNet. All Rights Reserved."
  },
  {
+  "name": "UoqMunThenKhung",
+  "slug": "uoqmunthenkhung",
+  "author": "Moonlit Owen",
+  "class": "Антиква",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "UoqMunThenKhung-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "UoqMunThenKhung-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/UoqMunThenKhung",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
   "name": "Ura Bum Bum SP",
   "slug": "ura-bum-bum-sp",
   "author": "Sasha Pavljenko",
@@ -38998,6 +39560,37 @@
    "OFL.txt"
   ],
   "source": "https://github.com/google/fonts/tree/main/ofl/vollkorn",
+  "expert": null,
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Voltaire",
+  "slug": "voltaire",
+  "author": "Василий Шишкин",
+  "class": "Акцидентный",
+  "license": "Бесплатно (условия автора)",
+  "styles": 1,
+  "faces": [
+   [
+    "Voltaire.otf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "Voltaire.otf"
+  ],
+  "license_files": [
+   "УСЛОВИЯ.txt"
+  ],
+  "source": "https://shishkin.ru/",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
@@ -40352,6 +40945,37 @@
    "v": "caution",
    "url": "https://type.today/ru/journal/humanist"
   },
+  "cyrillic": "ru",
+  "copyright": ""
+ },
+ {
+  "name": "Yuji Boku",
+  "slug": "yuji-boku",
+  "author": "Kinuta Font Factory",
+  "class": "Антиква",
+  "license": "SIL OFL 1.1",
+  "styles": 1,
+  "faces": [
+   [
+    "YujiBoku-Regular.ttf",
+    400,
+    400,
+    false
+   ]
+  ],
+  "variable": false,
+  "italic": false,
+  "weights": [
+   400
+  ],
+  "files": [
+   "YujiBoku-Regular.ttf"
+  ],
+  "license_files": [
+   "OFL.txt"
+  ],
+  "source": "https://fonts.google.com/specimen/Yuji+Boku",
+  "expert": null,
   "cyrillic": "ru",
   "copyright": ""
  },
