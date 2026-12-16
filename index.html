@@ -338,6 +338,21 @@ body.v-b .lic2 .a{color:var(--ink)}
 .subch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 18px}.subch .mono{font:10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;color:var(--mut);margin-right:6px}
 [data-ed]{cursor:text;border-radius:.08em;transition:outline-color .15s;outline:1px dashed transparent;outline-offset:.08em}[data-ed]:hover{outline-color:currentColor}[data-ed][contenteditable]{outline:2px solid #FF7122}
 .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:760px}.phones.ph4{grid-template-columns:repeat(4,1fr);max-width:1000px}@media(max-width:900px){.phones.ph4{grid-template-columns:repeat(2,1fr)}}
+
+.scene-entry{display:none}@media(max-width:1000px){.scene-entry{display:block;width:100%;margin-bottom:14px;padding:12px 16px;border:0;border-radius:16px;background:var(--wh);color:var(--ink);font:16px "Golos Text",sans-serif}}
+#s06 .phones{max-width:none;gap:14px}#s06 .phone{aspect-ratio:9/16;border-radius:20px;box-shadow:none}
+#s06 figure,#s07 figure{min-width:0}#s06 figcaption,#s07 figcaption{font-size:13px;text-align:left;color:var(--ink);margin:9px 0 6px}
+.scene-type{position:absolute;display:grid;align-items:center;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere;font-synthesis:none}
+.scene-type[hidden]{display:none}.scene-type b{font-weight:inherit}
+.titles b.now,.subplate b{color:#141318;background:var(--accent);box-shadow:0 0 0 .045em var(--accent);border-radius:1cqw}
+.subkaraoke b.spoken,.subkinetic b.now{color:var(--accent)}
+.subkinetic b.now{display:inline-block;transform:rotate(-6deg)}
+.suboutline b{-webkit-text-stroke:1cqw #111;paint-order:stroke fill}
+.cue.subcinema span{font-size:.77em;letter-spacing:.03em}
+#vtalk.zone:after{content:'';position:absolute;inset:12% 6% 20%;border:1px dashed white;box-shadow:0 0 0 100cqw #0008;pointer-events:none}
+@media(max-width:600px){#s06 .sh{flex-wrap:wrap}#s06 .sh>div{flex-wrap:wrap}#s06 .phones{gap:10px}#s06 .phone{border-radius:14px}}
+
+
 .phones figure{margin:0}.phones figcaption{font-size:13px;color:var(--mut);margin-top:10px;text-align:center}
 .phone{aspect-ratio:393/852;border-radius:14% / 6.5%;box-shadow:0 0 0 7px var(--ink),0 0 0 8px #3a373c,0 24px 50px rgba(0,0,0,.18)}.phone .art{border-radius:inherit}
 @media(max-width:700px){.phones{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory}.phones figure{scroll-snap-align:center}}
@@ -1144,7 +1159,7 @@ app(p){const ph=phrase();const w=heavyW(F);const ws=words();
 });
 Object.assign(TPL_NAME,{scale:'Масштабный контраст',spread:'Журнальный разворот',bleed:'Обрез за край',layers:'Слои и эхо',wallpaper:'Типографические обои',wave:'Текст по волне',rocketposter:'Постер миссии',billboard:'Билборд',book:'Обложка книги',ticket:'Билет',metro:'Указатель',tshirt:'Футболка',app:'Приложение'});
 TPL_BY_SLOT.r169.push('editorial','note','spec','waterfall','scale2');TPL_BY_SLOT.r21.push('spread','bleed','wallpaper','wave','rocketposter');TPL_BY_SLOT.r45.push('scale','layers','wallpaper');TPL_BY_SLOT.r11.push('scale','layers','wallpaper','rocketposter');
-const LIFE=[['billboard','Билборд на улице'],['book','Обложка и корешки'],['ticket','Билет'],['metro','Указатель в метро'],['tshirt','Принт на футболке'],['app','Экран приложения']];
+const LIFE=[['billboard','Билборд на улице'],['book','Обложка книги'],['ticket','Билет'],['metro','Указатель в метро'],['tshirt','Принт на футболке'],['app','Экран приложения']];
 
 // ---------- фразы для разных карточек и стили титров
 let TPH=null;
@@ -2511,6 +2526,102 @@ function texLayer(kind,p){const dark=lum(p[1])<.3;const A=accFill(p);const b='po
  if(kind==='halftone')return `<div class="tex" style="${b};background:radial-gradient(circle,rgba(${dark?'255,255,255':'0,0,0'},.35) 32%,transparent 40%) 0 0/.9cqmin .9cqmin;mix-blend-mode:${dark?'screen':'multiply'};-webkit-mask:radial-gradient(ellipse at 75% 18%,#000,transparent 70%);mask:radial-gradient(ellipse at 75% 18%,#000,transparent 70%)"></div>`+nz(.85,.12);
  if(kind==='light')return `<div class="tex" style="${b};background:radial-gradient(ellipse 70% 55% at ${Math.random()<.5?'0% 0%':'100% 0%'},${mix(A,'transparent',70)},transparent 70%),radial-gradient(ellipse 50% 40% at ${Math.random()<.5?'100% 100%':'0% 100%'},${mix(A,'transparent',35)},transparent 70%);mix-blend-mode:${dark?'screen':'soft-light'}"></div>`+nz(.8,.14);
  return ''}
+// Карточка шрифта. Размеры сцены 360×640 или 480×360.
+function specimenScene(el,f,k,theme){
+ const video=el.classList.contains('phone'),W=video?360:480,H=video?640:360;
+ const [a,b]=[['#ff5b29','#c6bdff'],['#dcfa50','#9ab7ff'],['#ff99bc','#ffd467'],['#69e7cc','#ffae58']][theme%4];
+ const ink='#161518',paper='#fff9ea',mine=PHM==='mine'&&PHRASE.trim();
+ const ctx=document.createElement('canvas').getContext('2d'),weight=heavyW(f);
+ ctx.font=`${el.style.fontStyle||'normal'} ${weight} 100px ${fam(f)}`;
+ const title=(def,x,y,w,h,max,color,align='left',text=mine||def)=>{
+  const words=text.trim().split(/\s+/);
+  const widths=words.map(t=>{const m=ctx.measureText(t);return Math.max(m.width,m.actualBoundingBoxRight)+Math.max(0,m.actualBoundingBoxLeft)});
+  const space=ctx.measureText(' ').width;
+  let lo=0,hi=max;
+  for(let i=0;i<14;i++){
+   const size=(lo+hi)/2,limit=w*95/size;
+   let lines=1,row=0;
+   for(const width of widths){if(width>limit){lines=Infinity;break}if(row&&row+space+width>limit){lines++;row=0}row+=width+(row?space:0)}
+   if(lines*size*1.12<=h*.95)lo=size;else hi=size;
+  }
+  return `<div class="scene-type" style="left:${100*x/W}%;top:${100*y/H}%;width:${100*w/W}%;height:${100*h/H}%;font-family:${esc(fam(f))};font-size:${lo*100/W}cqw;font-weight:${weight};color:${color};text-align:${align}"><span data-ed>${esc(text)}</span></div>`
+ };
+ const rect=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`;
+ const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+ const label=(x,y,t,c=ink,s=14)=>`<text x="${x}" y="${y}" style="font:600 ${s}px 'Golos Text',sans-serif" fill="${c}">${esc(t)}</text>`;
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+ const svg=art=>`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" aria-hidden="true">${art}</svg>`;
+ let art='',copy='',bg=ink,rot='',position='center',zoom=false,shade='',photo=38780313;
+ const fade='linear-gradient(180deg,transparent 28%,rgba(0,0,0,.92) 80%)';
+ const image=(id,x,y,w,h)=>`<image href="scenes/${id}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
+ if(k==='reelcover'){
+  photo=5231770;shade='linear-gradient(#130b23bb,transparent 72%)';
+  art=label(22,39,'ЗВУК',paper,17)+label(264,39,'ГОРОД',paper)+rect(22,55,316,2,a)+dot(286,489,48,a)+label(262,498,'04',ink,36);
+  copy=title('Как звучит город',20,74,320,228,88,paper);
+ }else if(k==='lowerthird'){
+  photo=7086293;position='77% center';shade=fade;
+  art=rect(18,421,324,95,paper,6)+rect(18,516,180,35,a,5)+label(31,539,mine?'Тема выпуска':'Запись вокала',ink,16);
+  copy=title('В студии',30,426,301,85,46,ink);
+ }else if(k==='talk'){
+  photo=23220998;shade='linear-gradient(#0008,transparent 25%,transparent 42%,#000e 74%)';
+  art=label(24,43,'РАЗГОВОР О ЗВУКЕ',paper)+dot(325,37,8,a)+rect(24,550,312,3,'#554f59')+rect(24,550,113,3,a)+dot(137,551,6,a)+label(24,582,'00:18',paper)+label(298,582,'00:50',paper);
+  copy=title('Мы слышим цвет?',23,379,314,145,59,paper,'center');
+ }else if(k==='billboard'){
+  photo=2899236;
+  art=rect(216,260,48,100,ink)+rect(26,54,428,218,ink)+rect(33,61,414,204,a)+label(48,88,'14 — 16 ИЮНЯ')+label(353,88,'МОСКВА')+`<path fill="${ink}" d="M352 234L404 182H362V169H427V234H414V192L362 244Z"/>`;
+  copy=title('Фестиваль света',47,102,288,150,76,ink);
+ }else if(k==='book'){
+  photo=5827831;rot='rotate(-7deg)';
+  art=rect(131,39,231,304,ink,4)+rect(126,33,232,305,paper,4)+rect(122,25,234,307,b,4)+rect(133,25,2,307,'#0002')+label(150,53,'АСТРА   /   01',ink,12)+image(37210787,142,191,200,125)+rect(131,25,5,307,'#0002');
+  copy=title('Теория звука',149,68,193,111,46,ink);
+ }else if(k==='ticket'){
+  photo=37210787;rot='rotate(-6deg)';
+  art=rect(34,80,412,200,paper,9)+rect(344,80,102,200,a,9)+dot(344,80,10,ink)+dot(344,280,10,ink)+`<path d="M344 90V270" stroke="${ink}" stroke-dasharray="4 4"/>`+label(54,111,'ВХОДНОЙ БИЛЕТ')+label(54,256,'12 ИЮЛЯ     /     19:30')+label(361,111,'МЕСТО')+label(356,187,'27',ink,60)+repeat(24,i=>rect(357+3.1*i,213,1+i%3,43,ink));
+  copy=title('Ночной сеанс',53,124,273,102,49,ink);
+ }else if(k==='metro'){
+  photo=36255673;rot='translateY(-16%) scale(.86)';
+  art=rect(85,-70,7,181,ink)+rect(387,-70,7,181,ink)+rect(18,96,444,175,ink,6)+dot(68,147,29,a)+label(58,157,'4',ink,29)+label(116,242,'Выход в город',paper,18)+`<path d="M383 241L426 198M385 198H426V239" fill="none" stroke="${paper}" stroke-width="7"/>`;
+  copy=title('Площадь Мира',115,114,322,81,48,paper);
+ }else if(k==='tshirt'){
+  photo=12025472;zoom=true;
+  art=repeat(9,i=>rect(181+13*i,130-37*Math.sin(i*.78)**2,9,10+74*Math.sin(i*.78)**2,a,4));
+  copy=title('Стерео',155,184,164,76,44,ink,'center');
+ }else if(k==='app'){
+  photo=19960865;shade='linear-gradient(#130a25a0,#130a2580)';
+  art=rect(119,28,242,385,ink,36)+rect(126,35,228,378,paper,30)+rect(202,43,76,16,ink,10)+label(147,88,'Сейчас играет')+image(38780313,147,101,186,118)+rect(147,216,186,4,a)+rect(146,316,185,3,ink)+dot(198,318,6,ink);
+  copy=title('Белые ночи',147,228,186,73,30,ink);
+ }else{
+  shade=fade;
+  const words=(mine||'Музыка меняет город').split(/\s+/);
+  const single=k==='subpop',n=single?1:Math.min(4,Math.ceil(words.length/Math.ceil(words.length/4)));
+  for(let i=0;i<words.length;i+=n){
+   const part=words.slice(i,i+n);
+   copy+=title('',19,400,322,165,single?75:52,paper,'center',part.join(' ')).replace(/<span data-ed>.*?<\/span>/,`<span>${part.map(t=>`<b>${esc(t)}</b>`).join(' ')}</span>`).replace('class="scene-type"',`class="scene-type cue ${k}"`);
+  }
+  el.style.setProperty('--accent',a);
+ }
+ el.style.background=bg;
+ const img=document.createElement('img');
+ img.loading='lazy';img.alt='';img.src='scenes/'+photo+'.jpg';
+ img.style.cssText='position:absolute;width:100%;height:100%;object-fit:cover;object-position:'+position+(zoom?';transform:scale(1.56)':'');
+ el.innerHTML=`<div class="art" style="transform:${rot||'none'}">${svg(art)}${copy}</div>`;
+ if(shade)el.insertAdjacentHTML('afterbegin',`<div style="position:absolute;inset:0;background:${shade}"></div>`);
+ el.prepend(img);
+ if(!video)el.lastElementChild.style.filter=k==='tshirt'?'none':'drop-shadow(0 2cqw 2cqw #0006)';
+ const cues=el.querySelectorAll('.cue'),tokens=el.querySelectorAll('.cue b');
+ if(tokens.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let j=0;
+  const tick=()=>{
+   if(!el.isConnected||!tokens[0].isConnected)return clearInterval(timer);
+   if(document.hidden&&j)return;
+   tokens.forEach((t,i)=>{t.classList.toggle('spoken',i<=j);t.classList.toggle('now',i===j)});
+   cues.forEach(c=>c.hidden=!c.contains(tokens[j]));
+   j=(j+1)%tokens.length;
+  };
+  const timer=setInterval(tick,680);tick();
+ }else if(tokens.length){tokens[0].classList.add('now','spoken');cues.forEach((c,i)=>c.hidden=i>0)}
+}
+
 function compose(el,font,tpl,pi,after=true){
  if(!el)return;
  if(el.id==='cover'){
@@ -3406,9 +3517,11 @@ function fontPage(f){
  <div class="tout" id="tout" contenteditable="true" spellcheck="false" style="font-family:${fam(f)};font-weight:${baseW(f)};font-size:72px;line-height:1.1;background:${PAL[6][1]};color:${PAL[6][2]}">${esc(PHRASE||DEF)}</div></div></section>
  <section class="sec" id="s05"><div class="sh"><h2><span>05</span>Образцы</h2><div style="display:flex;gap:6px;align-items:center"><small style="margin-right:6px">нажми на надпись — перепиши</small><button class="pill soft" type="button" id="phm">${PHM==='mix'?'Фразы: разные':'Фразы: мои'}</button><button class="pill soft" type="button" id="sp">Цвета</button><button class="pill dark" type="button" id="sa">↻ Перемешать</button></div></div><p class="dirn"><span class="mono">КАК ПОКАЗЫВАЕМ · ${f[1].toUpperCase()}</span> ${dirOf(f).how}</p><div class="samples" id="smp"></div></section>
  <section class="sec" id="s06"><div class="sh"><h2><span>06</span>Вертикальное видео</h2><div style="display:flex;gap:6px;align-items:center"><small style="margin-right:8px">Reels, Shorts, клипы · 9:16</small><a class="pill soft" href="#/?set=reels">Шрифты для роликов →</a><button class="pill soft" type="button" id="vp">◐ Цвета</button></div></div>
+ <input class="scene-entry" aria-label="Свой текст для всей страницы" placeholder="Примерить свой текст" value="${esc(PHM==='mine'?PHRASE:'')}">
  <div class="subch" id="subch"><span class="mono">СТИЛЬ ТИТРОВ</span>${SUBS.map(([k,n])=>`<button type="button" class="chip ${k===SUBSEL?'on':''}" data-sub="${k}">${n}</button>`).join('')}</div>
- <div class="phones ph4">${[[SUBSEL,'Титры: '+SUBS.find(x=>x[0]===SUBSEL)[1].toLowerCase()],['reelcover','Обложка ролика'],['lowerthird','Плашка спикера']].map(([k,n],i)=>`<figure><div class="phone tile" id="vph${i}" data-t="${k}"><div class="art"></div></div><figcaption id="vpc${i}">${n}</figcaption></figure>`).join('')}<figure><div class="phone tile" id="vtalk"></div><figcaption>Разговорный ролик · <a href="#" id="vtz">компоновка</a></figcaption></figure></div></section>
+ <div class="phones ph4">${[[SUBSEL,'Титры · '+SUBS.find(x=>x[0]===SUBSEL)[1].toLowerCase()],['reelcover','Обложка ролика'],['lowerthird','Плашка выпуска']].map(([k,n],i)=>`<figure><div class="phone tile" id="vph${i}" data-t="${k}"><div class="art"></div></div><figcaption id="vpc${i}">${n}</figcaption></figure>`).join('')}<figure><div class="phone tile" id="vtalk"></div><figcaption>Подкаст · <a href="#" id="vtz">Безопасная зона</a></figcaption></figure></div></section>
  <section class="sec" id="s07"><div class="sh"><h2><span>07</span>Шрифт в жизни</h2><div style="display:flex;gap:6px;align-items:center"><small style="margin-right:8px">как он выглядит на вещах</small><button class="pill soft" type="button" id="lp">◐ Цвета</button></div></div>
+ <input class="scene-entry" aria-label="Свой текст для всей страницы" placeholder="Примерить свой текст" value="${esc(PHM==='mine'?PHRASE:'')}">
  <div class="life">${LIFE.map(([k,n],i)=>`<figure><div class="lifet tile" id="lf${i}" data-t="${k}"><div class="art"></div></div><figcaption>${n}</figcaption></figure>`).join('')}</div></section>
  <section class="sec ${VAR!=='c'?'stars':''}" id="s08"><div class="sh"><h2><span>08</span>Созвездия</h2><small>с чем сочетать · заголовок + текст</small></div><div class="pgrid pg3" id="fpairs">${pairsFor(f,3).map(([w,a,b,t])=>pairCard(w,a,b,'site',1,t)).join('')}</div><a class="pill soft" style="margin-top:12px;display:inline-flex" href="#/pairs?f=${slug(f[0])}">Больше пар и шаблоны: слайд, афиша, рилс →</a></section>
  <section class="sec" id="s09"><div class="sh"><h2><span>09</span>Кириллица</h2><small>нажми на букву · точкой отмечены сложные: Ж, Д, Л, Ы</small></div>
@@ -3432,10 +3545,19 @@ function fontPage(f){
  window._cvT=setInterval(()=>{const cv=$('#cover');if(!cv||!location.hash.startsWith('#/font/')){clearInterval(window._cvT);return}if(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches||cv.matches(':hover')||cv.querySelector('[contenteditable]:focus'))return;if(Date.now()-cvT0>=8000){cvT0=Date.now();cvNext()}},500);
  const fv=()=>{toggleFav(f[0]);$('#fv').className='pill '+(isFav(f[0])?'dark':'');$('#fv').textContent=isFav(f[0])?'★ В журнале':'☆ В журнал'};$('#fv').onclick=fv;$('#mfv').onclick=fv;
  compose($('#geo'),f,'blueprint',0);
- let vpal=[0,1,2].map(()=>Math.floor(Math.random()*PAL.length));const ctxPh=(e,k)=>{const L=CTX[k.startsWith('sub')?'titles':k];if(L&&!e.dataset.ph)e.dataset.ph=R(L)};const drawPh=()=>[0,1,2].forEach(i=>{const e=$('#vph'+i);ctxPh(e,e.dataset.t);compose(e,f,e.dataset.t,vpal[i])});drawPh();window._drawPh=drawPh;let lpal=LIFE.map(()=>Math.floor(Math.random()*PAL.length));const drawLife=()=>LIFE.forEach((x,i)=>{const e=$('#lf'+i);if(e){ctxPh(e,e.dataset.t);compose(e,f,e.dataset.t,lpal[i])}});drawLife();window._drawLife=drawLife;if($('#lp'))$('#lp').onclick=()=>{lpal=lpal.map(()=>Math.floor(Math.random()*PAL.length));drawLife()};
- $('#vp').onclick=()=>{vpal=vpal.map(()=>Math.floor(Math.random()*PAL.length));document.querySelectorAll('.phone').forEach(e=>delete e.dataset.ph);drawPh()};
- $('#subch').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;SUBSEL=b.dataset.sub;lsSet('pada_sub',SUBSEL);document.querySelectorAll('[data-sub]').forEach(x=>x.classList.toggle('on',x===b));const ph=$('#vph0');ph.dataset.t=SUBSEL;$('#vpc0').textContent='Титры: '+b.textContent.toLowerCase();compose(ph,f,SUBSEL,vpal[0])};
- $('#phm').onclick=()=>{PHM=PHM==='mix'?'mine':'mix';lsSet('pada_phm',PHM);$('#phm').textContent=PHM==='mix'?'Фразы: разные':'Фразы: мои';drawTiles();drawPh();drawLife()};
+ let videoTheme=0,lifeTheme=0;
+ const drawPh=()=>{
+  ['vph0','vph1','vph2','vtalk'].forEach(id=>{const el=$('#'+id);if(el)specimenScene(el,f,el.dataset.t||'talk',videoTheme)});
+ };
+ const drawLife=()=>LIFE.forEach(([k],i)=>{
+  const el=$('#lf'+i);if(!el)return;
+  specimenScene(el,f,k,lifeTheme);
+ });
+ drawPh();drawLife();window._drawPh=drawPh;window._drawLife=drawLife;
+ $('#lp').onclick=()=>{lifeTheme=(lifeTheme+1)%4;drawLife()};
+ $('#vp').onclick=()=>{videoTheme=(videoTheme+1)%4;drawPh()};
+ $('#subch').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;SUBSEL=b.dataset.sub;lsSet('pada_sub',SUBSEL);document.querySelectorAll('[data-sub]').forEach(x=>x.classList.toggle('on',x===b));const ph=$('#vph0');ph.dataset.t=SUBSEL;$('#vpc0').textContent='Титры · '+b.textContent.toLowerCase();specimenScene(ph,f,SUBSEL,videoTheme)};
+ $('#phm').onclick=()=>{PHM=PHM==='mix'?'mine':'mix';lsSet('pada_phm',PHM);syncScenes();$('#phm').textContent=PHM==='mix'?'Фразы: разные':'Фразы: мои';drawTiles();drawPh();drawLife()};
  const refPick=()=>{const own=REFS.filter(x=>(REF_FIT[f[1]]||[]).includes(x));const rest=REFS.filter(x=>!own.includes(x));const a=[...own].sort(()=>Math.random()-.5).slice(0,3);while(a.length<4){const x=R(rest);if(!a.includes(x))a.push(x)}return a.sort(()=>Math.random()-.5)};
  let RKS=null,RPS=null;const drawRefs=(nw)=>{const box=$('#refs');if(!box)return;if(nw||!RKS){RKS=refPick();RPS=RKS.map(()=>Math.floor(Math.random()*PAL.length))}const ks=RKS;box.innerHTML=ks.map((k,i)=>`<figure><div class="reft tile" id="rf${i}" data-t="${k}"><div class="art"></div></div><figcaption>${TPL_NAME[k]||k}</figcaption></figure>`).join('');ks.forEach((k,i)=>{try{compose($('#rf'+i),f,k,RPS[i])}catch(e){console.warn(k,e)}})};drawRefs();if($('#rfn'))$('#rfn').onclick=()=>drawRefs(true);
  window._redrawAll=()=>{drawTiles();drawCover();drawPh();drawLife();drawRefs();compose($('#geo'),f,'blueprint',0)};
@@ -3448,7 +3570,7 @@ function fontPage(f){
  const to=$('#tout');const bind=(id,fn)=>{const e=$('#'+id);if(e)e.oninput=()=>fn(e.value)};
  bind('ts',v=>{to.style.fontSize=v+'px';$('#tsv').textContent=v});const tfv=()=>{const w=$('#tw'),d=$('#twd');to.style.fontVariationSettings=[w?`'wght' ${w.value}`:'',d?`'wdth' ${d.value}`:''].filter(Boolean).join(', ')||'normal'};
  {const fp=document.getElementById('fpairs');if(fp)pairWire(fp)}
- {const vt=document.getElementById('vtalk');if(vt){const pr=pairsFor(f,1)[0];const b2=pr?pr[2]:f;vt.innerHTML=talkHTML({p:PAL[0],H:[fam(f),heavyW(f)],B:[fam(b2),baseW(b2),Math.min(700,heavyW(b2))],hook:phrase(),name:'Анна Орлова',role:'дизайнер интерфейсов',capt:'Шрифт: '+f[0]+(b2!==f?' + '+b2[0]:'')});loadFont(b2).catch(()=>{});talkRun(vt,{});const z=document.getElementById('vtz');z.onclick=e=>{e.preventDefault();vt.querySelector('.tk').classList.toggle('zn')}}}
+ $('#vtz').onclick=e=>{e.preventDefault();const on=$('#vtalk').classList.toggle('zone');e.currentTarget.textContent=on?'Скрыть поля':'Безопасная зона'};
  bind('tw',v=>{to.style.fontWeight=v;tfv();$('#twv').textContent=v});
  {const sw=$('#fsw');if(sw){let SW=baseW(f),SI=false;const W0=SW;const apply=()=>{const st=SI?'italic':'normal';
    [to,$('#gbig'),$('#gpr'),document.querySelector('.cyr')].forEach(e=>{if(e){e.style.fontWeight=SW;e.style.fontStyle=st}});
@@ -3457,7 +3579,7 @@ function fontPage(f){
    sw.querySelectorAll('[data-sw]').forEach(b=>b.classList.toggle('on',+b.dataset.sw===SW));const ib=sw.querySelector('[data-si]');if(ib)ib.classList.toggle('on',SI);
    /* примеры и обложка — тем же начертанием */
    WOV=(SW===W0&&!SI)?null:{s:f[7],w:SW};['#cover','#smp','.vph','.lfw'].forEach(q=>document.querySelectorAll(q).forEach(e=>e.style.fontStyle=st));
-   document.querySelectorAll('[id^=vph],[id^=lf]').forEach(e=>e.style.fontStyle=st);
+   document.querySelectorAll('#vtalk,[id^=vph],[id^=lf]').forEach(e=>e.style.fontStyle=st);
    tiles.forEach(t=>{if(!t.lock)t.html=null});drawTiles();compose($('#cover'),f,coverT.tpl,coverT.pal);try{drawPh();drawLife()}catch(e){}};
   sw.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.si)SI=!SI;else SW=+b.dataset.sw;apply()}}}bind('twd',v=>{tfv();$('#twdv').textContent=v});
  bind('tt',v=>{to.style.letterSpacing=(v/1000)+'em';$('#ttv').textContent=v});bind('tl',v=>{to.style.lineHeight=v/100;$('#tlv').textContent=(v/100).toFixed(2)});
@@ -3470,7 +3592,9 @@ function fontPage(f){
  document.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>tgSend(f));
  // своя фраза: пересобирает страницу
  const rw=$('#rw');const drawRW=()=>{rw.innerHTML=(PHRASE||DEF).split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' ');revealTick()};drawRW();
- const applyPhrase=()=>{updateProof();const P=PHRASE||DEF;drawRW();document.querySelectorAll('.typing').forEach(e=>{e.textContent=P;e.style.setProperty('--n',P.length);e.classList.toggle('lng',P.length>26)});document.querySelectorAll('.wl div,.pair .h,.sim .pv').forEach(e=>e.textContent=P);$('#tout').textContent=P;tiles.forEach(t=>{if(!t.lock)t.html=null});drawTiles();compose($('#cover'),f,coverT.tpl,coverT.pal);compose($('#geo'),f,'blueprint',0);drawPh();drawLife()};
+ const syncScenes=()=>document.querySelectorAll('.scene-entry').forEach(el=>{if(el!==document.activeElement)el.value=PHM==='mine'?PHRASE:''});
+ document.querySelectorAll('.scene-entry').forEach(el=>el.oninput=()=>{$('#sph').value=el.value;$('#sph').dispatchEvent(new Event('input'))});
+ const applyPhrase=()=>{syncScenes();updateProof();const P=PHRASE||DEF;drawRW();document.querySelectorAll('.typing').forEach(e=>{e.textContent=P;e.style.setProperty('--n',P.length);e.classList.toggle('lng',P.length>26)});document.querySelectorAll('.wl div,.pair .h,.sim .pv').forEach(e=>e.textContent=P);$('#tout').textContent=P;tiles.forEach(t=>{if(!t.lock)t.html=null});drawTiles();compose($('#cover'),f,coverT.tpl,coverT.pal);compose($('#geo'),f,'blueprint',0);drawPh();drawLife()};
  const toMine=()=>{if(PHM!=='mine'){PHM='mine';lsSet('pada_phm',PHM);const b=$('#phm');if(b)b.textContent='Фразы: мои'}};let pt;$('#sph').oninput=e=>{toMine();setPhrase(e.target.value);clearTimeout(pt);pt=setTimeout(applyPhrase,200)};
  const setP=x=>{toMine();$('#sph').value=x;setPhrase(x);applyPhrase()};
  $('#sps').onchange=e=>{if(e.target.value){setP(e.target.value);e.target.value=''}};
