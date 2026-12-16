@@ -529,6 +529,7 @@ body:has(#qv.on) #tourAsk{display:none}
 .qp .qabc{font-size:22px;line-height:1.45;background:var(--wh);border-radius:16px;padding:14px 16px;overflow-wrap:anywhere}.qp .qgo{text-align:center;margin-top:4px}
 .grid .cv-phrase .pv.wideWords:not(.scv),.qp .wideWords{display:flex;flex-direction:column;gap:4px;white-space:normal;min-width:0}
 .grid .cv-phrase .pv.wideWords{text-align:center}
+@media(max-width:380px){.grid .cv-phrase.expandWords{margin-inline:-10px;padding-inline:25px}}
 .grid .cv-phrase .pv.roomy{margin-inline:-6px}
 .grid .cv-phrase .pv.roomy.wideWords{gap:1px}
 .wideWords>span{display:block;white-space:nowrap;padding-block:.28em;margin-block:-.15em -.22em;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;hyphens:none}
@@ -1978,11 +1979,39 @@ function wideLayout(el,words,space,ceiling){
   return {word,size,leading:Math.max(1.2,(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)/100+.1)};
  });
 }
+const expandedFaces=new Set(["Stalinist One", "Kintsugi_LVRG", "Robtronika", "Наукоград (TD ST Naukograd)", "Y224", "Kirpich", "TD Soyuz", "HS_LunaObscura", "Pisalo", "Crosterian", "Oi"]);
+// Borrow horizontal space only if the longest word would otherwise be below 24px.
+// On the narrowest screens keep the metadata aligned with the rest of the grid.
+function fitWideCard(el,words,space,ceiling){
+ const card=el.closest('.card');
+ const cs=getComputedStyle(card);
+ const gutter=parseFloat(cs.paddingLeft)+parseFloat(cs.marginLeft);
+ const extra=matchMedia('(max-width:380px)').matches?10:0;
+ const available=space+3;
+ const inset=6;
+ const base=wideLayout(el,words,available+2*inset,Math.max(24,ceiling));
+ if(base.every(row=>row.size>=24))return {rows:base,roomy:true};
+ const bleed=Math.max(inset,gutter+extra-6);
+ const span=available+bleed*2;
+ const rows=wideLayout(el,words,span,Math.max(24,ceiling));
+ const upper=getComputedStyle(el).textTransform==='uppercase';
+ for(const row of rows){
+  if(row.size>=24)continue;
+  row.size=24;
+  const text=upper?row.word.toUpperCase():row.word;
+  const deficit=wideCanvas.measureText(text).width*.24-(span-3);
+  const tighten=deficit/Math.max(1,Array.from(text).length-1);
+  if(tighten>.96)return null;
+  if(tighten>0)row.spacing=-tighten;
+ }
+ return {rows,roomy:true,bleed,extra};
+}
 function writeWide(el,rows){
  const frag=document.createDocumentFragment();
  rows.forEach(({word,size,leading},i)=>{
   const line=document.createElement('span');
   line.style.fontSize=size+'px';line.style.lineHeight=leading;
+  if(rows[i].spacing)line.style.letterSpacing=rows[i].spacing+'px';
   line.textContent=word;
   if(i)frag.append(' ');
   frag.append(line);
@@ -3735,6 +3764,10 @@ const cardFit=(()=>{
     }
    }
   }
+  if(!demo&&size<24&&lines.length<=6&&expandedFaces.has(el.dataset.n)){
+   const expanded=fitWideCard(el,lines,space,Math.min(initial,34));
+   if(expanded)return expanded;
+  }
   // For short mobile samples do not shrink every line to fit one long word.
   if(!demo&&size<24&&lines.length>=2&&lines.length<=6&&matchMedia('(max-width:900px)').matches){
    const rows=wideLayout(el,lines,space+15,Math.min(initial,34));
@@ -3761,6 +3794,8 @@ const cardFit=(()=>{
   const sizes=nodes.map(fit);
   nodes.forEach((el,i)=>{
    const result=sizes[i];if(!result)return;
+   el.parentElement.classList.toggle('expandWords',!!result.extra);
+   el.style.marginInline=result.bleed?-result.bleed+'px':'';
    el.classList.toggle('roomy',!!result.roomy);
    el.classList.toggle('wideWords',!!result.rows);
    if(result.rows){
