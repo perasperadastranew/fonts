@@ -1060,7 +1060,7 @@ use(p){const w=heavyW(F);const ws=words();
 plaque(p){const ws=nb(words().join(' ')).split(/ +/);/* в плашку — самое длинное слово, не предлог */const k=ws.length<2?0:ws.reduce((m,x,i)=>x.replace(/[^\p{L}\p{N}]/gu,'').length>ws[m].replace(/[^\p{L}\p{N}]/gu,'').length?i:m,ws.length>2?1:0);const w=baseW(F);const pz=fitPx([[ws.join(' '),0]],w,CW*.2,CW*.86,CH-CW*.24,1.1)/CW*100;
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:5cqw;display:flex;flex-direction:column;justify-content:space-between">
  <div style="display:flex;justify-content:space-between;font:1.6cqw 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.8"><span>[ ${esc(CAT[F[1]])} ]</span><span>[ ${esc(F[0])} ]</span></div>
- <div data-box style="flex:1;min-height:0;overflow:hidden;align-content:center;text-wrap:balance;font-family:${ff()};font-weight:${w};font-size:${pz.toFixed(2)}cqw;line-height:1.08;letter-spacing:-.02em">${ws.map((x,i)=>i===k?`<span style="background:${accFill(p)};color:${onA([0,p[1],p[2],accFill(p)])};padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone">${esc(x)}</span>`:esc(x)).join(' ')}</div>
+ <div data-box style="flex:1;min-height:0;overflow:hidden;align-content:center;text-wrap:balance;font-family:${ff()};font-weight:${w};font-size:${pz.toFixed(2)}cqw;line-height:1.32;letter-spacing:-.02em">${ws.map((x,i)=>i===k?`<span style="background:${accFill(p)};color:${onA([0,p[1],p[2],accFill(p)])};padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone">${esc(x)}</span>`:esc(x)).join(' ')}</div>
  <div></div></div>`}},
 catalogcard(p){const f=weightsOf(F);const stages=['СТАРТ','ОРБИТА','СТЫКОВКА','ПОСАДКА'];const st={'Акцидентный':0,'Гротеск':1,'Антиква':2,'Моно':3,'Рукописный':1}[F[1]]??0;const ws=words();
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:4cqw;font-family:${ff()};display:flex;flex-direction:column;gap:2cqw">
@@ -1141,7 +1141,7 @@ function opticalSpace(root){root.querySelectorAll('.lww').forEach(el=>{const S=1
   const cl=(v)=>Math.max(-.12,Math.min(.12,v/S/p.e)).toFixed(3)+'em';
   if(i>0){const g=junction(parts[i-1].pr,p.pr,S);if(g!=null)p.el.style.marginLeft=cl(tgt-g)}
   if(i+1<parts.length&&!parts[i+1].el){const g=junction(p.pr,parts[i+1].pr,S);if(g!=null)p.el.style.marginRight=cl(tgt-g)}}})}
-function fitAll(root){setTimeout(()=>fitBoxes(root),0);root.querySelectorAll('[data-fit]').forEach(el=>{const P=el.parentElement,cs=getComputedStyle(P);const W=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const H=P.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const n=P.querySelectorAll(':scope>[data-fit]').length;el.style.fontSize='100px';const w=el.scrollWidth||1;el.style.fontSize=Math.max(8,Math.min(100*W/w*0.995,H/n/1.04))+'px'});const ps=new Set([...root.querySelectorAll('[data-fit]')].map(e=>e.parentElement));ps.forEach(P=>{for(let k=0;k<6&&P.scrollHeight>P.clientHeight+2;k++){const f=P.clientHeight/P.scrollHeight;P.querySelectorAll(':scope>[data-fit]').forEach(e=>e.style.fontSize=parseFloat(e.style.fontSize)*f*0.98+'px')}})}
+function fitCoverText(root){if(root.dataset.layout==='plaque')fitBoxes(root);root.querySelectorAll('[data-fit]').forEach(el=>{const P=el.parentElement,cs=getComputedStyle(P);const W=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const H=P.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const n=P.querySelectorAll(':scope>[data-fit]').length;el.style.fontSize='100px';const w=el.scrollWidth||1;el.style.fontSize=Math.max(8,Math.min(100*W/w*0.995,H/n/1.04))+'px'});const ps=new Set([...root.querySelectorAll('[data-fit]')].map(e=>e.parentElement));ps.forEach(P=>{for(let k=0;k<6&&P.scrollHeight>P.clientHeight+2;k++){const f=P.clientHeight/P.scrollHeight;P.querySelectorAll(':scope>[data-fit]').forEach(e=>e.style.fontSize=parseFloat(e.style.fontSize)*f*0.98+'px')}})}
 function annotate(root,p){const box=root.querySelector('[data-ann]');if(!box)return;const art=root.querySelector('.art');const ar=art.getBoundingClientRect();
  const sp=[...box.querySelectorAll('span')].filter(s=>/\S/.test(s.textContent));
  let picks=[];const pri=sp.filter(s=>NOTES[s.textContent]);const rest=sp.filter(s=>!NOTES[s.textContent]&&/[а-яё]/i.test(s.textContent));
@@ -2188,6 +2188,7 @@ function hasPrint(f){return !!printsFor(f).length}
 function showPrint(el,f,key=printsFor(f)[0]){
  const art=el.querySelector('.art'),img=new Image(),s=f[7],prev=printExamples.get(s);
  const [title,bg]=key==='previous'?printCaptions[prev]:[artLabels[key]||selectedTitles[key],['#201b1a','#2020b5','#eae4d7','#f9f6ec','#ece9e1'][key-61]||'#ece9e1'];
+ if(key===62||key===63)img.style.filter=key===62?'saturate(.38) brightness(1.05)':'saturate(.28)';
  img.className='print-example';img.alt=title+' · '+f[0];img.style.background=bg;
  img.onerror=()=>{if(art.contains(img))compose(el,f,'waterfall',0)};
  img.src=printPath(s,key);art.replaceChildren(img);
@@ -2586,9 +2587,9 @@ flyer(p){const ws=RW(3);if(ws.length>1&&ws.at(-1).length<3)ws.pop();const hw=hea
  <div style="width:66cqmin;background:#F6F3EC;transform:rotate(-1.5deg);box-shadow:0 1.6cqmin 3cqmin rgba(0,0,0,.3);display:flex;flex-direction:column">
   <div style="padding:5cqmin 5cqmin 3cqmin;text-align:center;color:${INK}">
    <div style="font:700 2.6cqmin 'Golos Text',sans-serif;letter-spacing:.12em">ВНИМАНИЕ</div>
-   <div class="sw" style="font-family:${ff()};font-weight:${hw};font-size:11cqmin;line-height:.95;margin:2cqmin auto;text-transform:uppercase;width:max-content">${ws.map(esc).join('<br>')}</div>
+   <div class="sw" style="font-family:${ff()};font-weight:${hw};display:block;font-size:11cqmin;line-height:1.12;margin:3cqmin auto;text-transform:uppercase;width:max-content">${ws.map(esc).join('<br>')}</div>
    <div style="font-family:${tf()};font-weight:${tfw(bw)};font-size:2.8cqmin;line-height:1.35">Ищем в экипаж людей, которые не боятся длинных строк и кавычек «ёлочек».</div></div>
-  <div style="display:flex;border-top:.3cqmin dashed #999">${Array.from({length:7},()=>`<div style="flex:1;height:14cqmin;border-right:.3cqmin dashed #999;writing-mode:vertical-rl;transform:rotate(180deg);font:500 1.9cqmin 'JetBrains Mono',monospace;display:grid;place-items:center;color:#333">${esc(F[0].slice(0,14))}</div>`).join('')}</div></div></div>`,after(el){shrinkW(el,.56)}}},
+  <div style="display:flex;border-top:.3cqmin dashed #999">${Array.from({length:7},()=>`<div style="flex:1;height:14cqmin;border-right:.3cqmin dashed #999;writing-mode:vertical-rl;transform:rotate(180deg);font:500 1.9cqmin 'JetBrains Mono',monospace;display:grid;place-items:center;color:#333">${esc(F[0].slice(0,14))}</div>`).join('')}</div></div></div>`,after(el){const area=el.querySelector('.art');shrinkW(el,.49*Math.min(1,area.clientHeight/Math.max(1,area.clientWidth)))}}},
 // 17. Вырезки: каждое слово — свой клочок
 ransom(p){const ws=RW(7);const r=RS('rn');const hw=heavyW(F),bw=baseW(F);const bg=[INK,PAPER,p[3],'#fff'];
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1.2cqmin;padding:7cqmin;overflow:hidden">
@@ -2862,7 +2863,7 @@ function compose(el,font,tpl,pi,after=true){
   }
  }
  el.dataset.layout=tpl;const keep=F;F=font;const p=PAL[pi];TPH=(PHM==='mix'&&el.dataset.ph)||null;window.COVER=el.id==='cover';const area=window.COVER?el.querySelector('.art'):el;window.CW=area.clientWidth||1200;window.CH=area.clientHeight||800;let out;try{out=T[tpl](p)}finally{TPH=null;window.COVER=false;F=keep}const TXF={rHud:['grain','light'],rPeak:['grain'],rTaste:['grain','matte'],rBall:['matte'],rProduct:['matte'],rOrb:['matte','fine'],rInvite:['paper'],rCoffee:['paper'],rLineup:['paper'],rRed:['halftone','grain'],rForms:['halftone'],rArch:['light','grain'],rNav:['grain'],rInertia:['fine'],rRaw:['paper']};const tl=TXF[tpl];const tk=out.tex!==undefined?out.tex:(tl&&Math.random()<.6?tl[Math.floor(Math.random()*tl.length)]:null);el.querySelector('.art').innerHTML=out.html+(tk?texLayer(tk,p):'');el.dataset.tex=tk||'';F=keep;
- requestAnimationFrame(()=>{if(!el.isConnected||el.dataset.layout!==tpl||el.querySelector('.print-example'))return;const k2=F;F=font;try{fitAll(el);if(after&&out.after)out.after(el,p)}finally{F=k2}})}
+ requestAnimationFrame(()=>{if(!el.isConnected||el.dataset.layout!==tpl||el.querySelector('.print-example'))return;const k2=F;F=font;try{fitCoverText(el);if(after&&out.after)out.after(el,p)}finally{F=k2}})}
 
 // ---------- варианты
 let VAR='a';
@@ -3709,7 +3710,8 @@ function nextLayout(f,slot){
  const choices=diff.length?diff:fresh.length?fresh:options.filter(t=>t!==prev[0]);
  const art=choices.find(t=>t.startsWith('print:'));
  const live=choices.filter(t=>!t.startsWith('print:'));
- const selected=(art&&(!prev[0]?.startsWith('print:')||!live.length)?art:R(live))||R(choices)||options[0];
+ const leadWithLayout=!prev.length&&art&&printsFor(f)[+art.slice(6)]===coverChoice[key]&&prnd(key+'-layout')<.55;
+ const selected=(art&&(!live.length||(!leadWithLayout&&!prev[0]?.startsWith('print:')))?art:R(live))||R(choices)||options[0];
  coverHistory.delete(key);
  coverHistory.set(key,[selected,...prev.filter(t=>t!==selected)].slice(0,Math.min(options.length-1,8)));
  if(coverHistory.size>120)coverHistory.delete(coverHistory.keys().next().value);
