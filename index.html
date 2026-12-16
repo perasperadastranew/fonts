@@ -2551,63 +2551,56 @@ function specimenScene(el,f,k,theme){
  const label=(x,y,t,c=ink,s=14)=>`<text x="${x}" y="${y}" style="font:600 ${s}px 'Golos Text',sans-serif" fill="${c}">${esc(t)}</text>`;
  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
  const svg=art=>`<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%" aria-hidden="true">${art}</svg>`;
- let art='',copy='',bg=ink,rot='',position='center',zoom=false,shade='',photo=38780313;
- const fade='linear-gradient(180deg,transparent 28%,rgba(0,0,0,.92) 80%)';
- const image=(id,x,y,w,h)=>`<image href="scenes/${id}.jpg" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;
+ const vinyl=(x,y,r,c)=>`<g transform="translate(${x} ${y}) scale(${r/160})">${dot(0,0,160,ink)}${repeat(29,i=>`<circle r="${57+i*3.4}" fill="none" stroke="#fff" opacity="${i%7===0?.34:.105}"/>`)}${dot(0,0,52,c)}${dot(0,0,6,paper)}<path d="M-39 0a39 39 0 0 1 78 0" fill="none" stroke="${ink}" stroke-width="4"/></g>`;
+ const wave=(c)=>repeat(39,i=>{let h=14+Math.abs(Math.sin(i*.72)*Math.cos(i*.18))*164;return rect(8*i+26,185-h/2,5,h,i<14?a:c,3)});
+ let art='',copy='',bg=paper,rot='';
  if(k==='reelcover'){
-  photo=5231770;shade='linear-gradient(#130b23bb,transparent 72%)';
-  art=label(22,39,'ЗВУК',paper,17)+label(264,39,'ГОРОД',paper)+rect(22,55,316,2,a)+dot(286,489,48,a)+label(262,498,'04',ink,36);
-  copy=title('Как звучит город',20,74,320,228,88,paper);
+  bg=a;art=label(22,39,'ЗВУК',ink,17)+label(289,39,'№ 04')+rect(22,55,316,2,ink)+dot(255,418,88,paper)+
+   repeat(12,i=>{const h=[71,139,112,192,246,178,120,88,154,224,132,90][i];return rect(i*30,640-h,24,h,ink)});
+  copy=title('Как звучит город',22,76,316,241,92,ink);
  }else if(k==='lowerthird'){
-  photo=7086293;position='77% center';shade=fade;
-  art=rect(18,421,324,95,paper,6)+rect(18,516,180,35,a,5)+label(31,539,mine?'Тема выпуска':'Запись вокала',ink,16);
-  copy=title('В студии',30,426,301,85,46,ink);
+  bg=b;
+  art=dot(180,247,161,paper)+`<path fill="${ink}" d="M-10 650V520Q0 408 116 370L125 248H220L225 370Q354 413 370 544V650Z"/><path fill="#f09962" d="M119 315V184L241 149L260 212L283 254L261 258Q269 331 216 320L216 379Q155 402 111 359Z"/><path fill="${ink}" d="M99 315Q-8 122 153 94Q272 69 271 169L184 196L153 321ZM206 210L253 208Q236 245 206 210M244 282L262 279L256 289Z"/><path d="M88 235Q43 73 191 80Q249 81 265 134" stroke="${a}" fill="none" stroke-width="16"/>`+dot(111,241,61,a)+dot(111,241,40,ink)+dot(111,241,16,a)+rect(22,414,316,95,paper,6)+rect(22,509,180,35,a,5)+label(36,532,mine?'Тема выпуска':'Звукорежиссёр',ink,16);
+  copy=title('Анна Орлова',36,419,288,85,50,ink);
  }else if(k==='talk'){
-  photo=23220998;shade='linear-gradient(#0008,transparent 25%,transparent 42%,#000e 74%)';
-  art=label(24,43,'РАЗГОВОР О ЗВУКЕ',paper)+dot(325,37,8,a)+rect(24,550,312,3,'#554f59')+rect(24,550,113,3,a)+dot(137,551,6,a)+label(24,582,'00:18',paper)+label(298,582,'00:50',paper);
-  copy=title('Мы слышим цвет?',23,379,314,145,59,paper,'center');
+  bg=ink;art=wave(b)+label(24,43,'РАЗГОВОР О ЗВУКЕ',paper)+dot(325,37,8,a)+rect(24,535,312,3,'#554f59')+rect(24,535,113,3,a)+dot(137,536,6,a)+label(24,567,'00:18',paper)+label(298,567,'00:50',paper);
+  copy=title('Мы слышим цвет?',23,284,314,207,67,paper,'center');
  }else if(k==='billboard'){
-  photo=2899236;
-  art=rect(216,260,48,100,ink)+rect(26,54,428,218,ink)+rect(33,61,414,204,a)+label(48,88,'14 — 16 ИЮНЯ')+label(353,88,'МОСКВА')+`<path fill="${ink}" d="M352 234L404 182H362V169H427V234H414V192L362 244Z"/>`;
-  copy=title('Фестиваль света',47,102,288,150,76,ink);
+  bg='#b9ccda';art=repeat(17,i=>rect(30*i,263+28*Math.sin(i*9),31,180,'#8596a7'))+rect(216,260,48,100,ink)+rect(26,54,428,218,ink)+rect(33,61,414,204,a)+label(48,88,'14 — 16 ИЮНЯ')+label(353,88,'МОСКВА')+`<path fill="${ink}" d="M352 234L404 182H362V169H427V234H414V192L362 244Z"/>`;
+  copy=title('Фестиваль света',48,101,290,145,84,ink);
  }else if(k==='book'){
-  photo=5827831;rot='rotate(-7deg)';
-  art=rect(131,39,231,304,ink,4)+rect(126,33,232,305,paper,4)+rect(122,25,234,307,b,4)+rect(133,25,2,307,'#0002')+label(150,53,'АСТРА   /   01',ink,12)+image(37210787,142,191,200,125)+rect(131,25,5,307,'#0002');
-  copy=title('Теория звука',149,68,193,111,46,ink);
+  bg='#c9c4ba';rot='rotate(-4deg)';
+  art=rect(131,39,231,304,ink,4)+rect(126,33,232,305,paper,4)+rect(122,25,234,307,b,4)+rect(133,25,2,307,'#0002')+label(150,53,'АСТРА   /   01',ink,12)+repeat(10,i=>`<ellipse cx="${188+i*12}" cy="253" rx="33" ry="55" stroke="${ink}" stroke-width="3" fill="none" transform="rotate(${i*9-40} ${188+i*12} 253)"/>`);
+  copy=title('Теория звука',149,66,193,117,53,ink);
  }else if(k==='ticket'){
-  photo=37210787;rot='rotate(-6deg)';
+  bg=ink;rot='rotate(-6deg)';
   art=rect(34,80,412,200,paper,9)+rect(344,80,102,200,a,9)+dot(344,80,10,ink)+dot(344,280,10,ink)+`<path d="M344 90V270" stroke="${ink}" stroke-dasharray="4 4"/>`+label(54,111,'ВХОДНОЙ БИЛЕТ')+label(54,256,'12 ИЮЛЯ     /     19:30')+label(361,111,'МЕСТО')+label(356,187,'27',ink,60)+repeat(24,i=>rect(357+3.1*i,213,1+i%3,43,ink));
-  copy=title('Ночной сеанс',53,124,273,102,49,ink);
+  copy=title('Ночной сеанс',54,119,271,111,56,ink);
  }else if(k==='metro'){
-  photo=36255673;rot='translateY(-16%) scale(.86)';
-  art=rect(85,-70,7,181,ink)+rect(387,-70,7,181,ink)+rect(18,96,444,175,ink,6)+dot(68,147,29,a)+label(58,157,'4',ink,29)+label(116,242,'Выход в город',paper,18)+`<path d="M383 241L426 198M385 198H426V239" fill="none" stroke="${paper}" stroke-width="7"/>`;
-  copy=title('Площадь Мира',115,114,322,81,48,paper);
+  bg='#d4d0c8';
+  art=repeat(9,i=>rect(60*i,0,2,360,'#bbb8af'))+repeat(6,i=>rect(0,60*i,480,2,'#bbb8af'))+rect(85,0,7,111,ink)+rect(387,0,7,111,ink)+rect(18,96,444,175,ink,6)+dot(68,147,29,a)+label(58,157,'4',ink,29)+label(116,242,'Выход в город',paper,18)+`<path d="M383 241L426 198M385 198H426V239" fill="none" stroke="${paper}" stroke-width="7"/>`;
+  copy=title('Площадь Мира',116,111,322,97,54,paper);
  }else if(k==='tshirt'){
-  photo=12025472;zoom=true;
-  art=repeat(9,i=>rect(181+13*i,130-37*Math.sin(i*.78)**2,9,10+74*Math.sin(i*.78)**2,a,4));
-  copy=title('Стерео',155,184,164,76,44,ink,'center');
+  bg='#e5e1d9';
+  art=`<path fill="${ink}" d="M192 24Q240 70 288 24L355 47L417 123L359 166L334 139L341 340H139L146 139L121 166L63 123L125 47Z"/><path d="M187 26Q240 85 293 26M142 330H338M73 116L126 155M406 116L354 155" fill="none" stroke="#fff3" stroke-width="3"/>`+repeat(9,i=>rect(184+13*i,130-37*Math.sin(i*.78)**2,9,10+74*Math.sin(i*.78)**2,b,4));
+  copy=title('Стерео',152,180,176,77,51,paper,'center');
  }else if(k==='app'){
-  photo=19960865;shade='linear-gradient(#130a25a0,#130a2580)';
-  art=rect(119,28,242,385,ink,36)+rect(126,35,228,378,paper,30)+rect(202,43,76,16,ink,10)+label(147,88,'Сейчас играет')+image(38780313,147,101,186,118)+rect(147,216,186,4,a)+rect(146,316,185,3,ink)+dot(198,318,6,ink);
-  copy=title('Белые ночи',147,228,186,73,30,ink);
+  bg=b;
+  art=rect(119,28,242,385,ink,36)+rect(126,35,228,378,paper,30)+rect(202,43,76,16,ink,10)+label(147,88,'Сейчас играет')+rect(147,101,186,118,a,7)+vinyl(240,160,52,b)+rect(146,316,185,3,ink)+dot(198,318,6,ink);
+  copy=title('Белые ночи',147,225,186,78,35,ink);
  }else{
-  shade=fade;
+  bg='#383451';art=vinyl(138,145,221,b)+`<path d="M323 44L296 244L217 296" stroke="${paper}" fill="none" stroke-width="10"/>`+dot(323,44,17,a)+rect(204,281,29,30,a,4);
   const words=(mine||'Музыка меняет город').split(/\s+/);
   const single=k==='subpop',n=single?1:Math.min(4,Math.ceil(words.length/Math.ceil(words.length/4)));
   for(let i=0;i<words.length;i+=n){
    const part=words.slice(i,i+n);
-   copy+=title('',19,400,322,165,single?75:52,paper,'center',part.join(' ')).replace(/<span data-ed>.*?<\/span>/,`<span>${part.map(t=>`<b>${esc(t)}</b>`).join(' ')}</span>`).replace('class="scene-type"',`class="scene-type cue ${k}"`);
+   copy+=title('',24,384,312,157,single?75:51,paper,'center',part.join(' ')).replace(/<span data-ed>.*?<\/span>/,`<span>${part.map(t=>`<b>${esc(t)}</b>`).join(' ')}</span>`).replace('class="scene-type"',`class="scene-type cue ${k}"`);
   }
   el.style.setProperty('--accent',a);
  }
  el.style.background=bg;
- const img=document.createElement('img');
- img.loading='lazy';img.alt='';img.src='scenes/'+photo+'.jpg';
- img.style.cssText='position:absolute;width:100%;height:100%;object-fit:cover;object-position:'+position+(zoom?';transform:scale(1.56)':'');
- el.innerHTML=`<div class="art" style="transform:${rot||'none'}">${svg(art)}${copy}</div>`;
- if(shade)el.insertAdjacentHTML('afterbegin',`<div style="position:absolute;inset:0;background:${shade}"></div>`);
- el.prepend(img);
- if(!video)el.lastElementChild.style.filter=k==='tshirt'?'none':'drop-shadow(0 2cqw 2cqw #0006)';
+ if(['book','ticket','metro'].includes(k))el.style.setProperty('--scene-shadow','drop-shadow(0 1.5cqw 1.6cqw #0002)');
+ el.innerHTML=`<div class="art" style="filter:var(--scene-shadow,none);transform:${rot||'none'}">${svg(art)}${copy}</div>`;
  const cues=el.querySelectorAll('.cue'),tokens=el.querySelectorAll('.cue b');
  if(tokens.length&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let j=0;
@@ -3519,7 +3512,7 @@ function fontPage(f){
  <section class="sec" id="s06"><div class="sh"><h2><span>06</span>Вертикальное видео</h2><div style="display:flex;gap:6px;align-items:center"><small style="margin-right:8px">Reels, Shorts, клипы · 9:16</small><a class="pill soft" href="#/?set=reels">Шрифты для роликов →</a><button class="pill soft" type="button" id="vp">◐ Цвета</button></div></div>
  <input class="scene-entry" aria-label="Свой текст для всей страницы" placeholder="Примерить свой текст" value="${esc(PHM==='mine'?PHRASE:'')}">
  <div class="subch" id="subch"><span class="mono">СТИЛЬ ТИТРОВ</span>${SUBS.map(([k,n])=>`<button type="button" class="chip ${k===SUBSEL?'on':''}" data-sub="${k}">${n}</button>`).join('')}</div>
- <div class="phones ph4">${[[SUBSEL,'Титры · '+SUBS.find(x=>x[0]===SUBSEL)[1].toLowerCase()],['reelcover','Обложка ролика'],['lowerthird','Плашка выпуска']].map(([k,n],i)=>`<figure><div class="phone tile" id="vph${i}" data-t="${k}"><div class="art"></div></div><figcaption id="vpc${i}">${n}</figcaption></figure>`).join('')}<figure><div class="phone tile" id="vtalk"></div><figcaption>Подкаст · <a href="#" id="vtz">Безопасная зона</a></figcaption></figure></div></section>
+ <div class="phones ph4">${[[SUBSEL,'Титры · '+SUBS.find(x=>x[0]===SUBSEL)[1].toLowerCase()],['reelcover','Обложка ролика'],['lowerthird','Плашка спикера']].map(([k,n],i)=>`<figure><div class="phone tile" id="vph${i}" data-t="${k}"><div class="art"></div></div><figcaption id="vpc${i}">${n}</figcaption></figure>`).join('')}<figure><div class="phone tile" id="vtalk"></div><figcaption>Подкаст · <a href="#" id="vtz">Безопасная зона</a></figcaption></figure></div></section>
  <section class="sec" id="s07"><div class="sh"><h2><span>07</span>Шрифт в жизни</h2><div style="display:flex;gap:6px;align-items:center"><small style="margin-right:8px">как он выглядит на вещах</small><button class="pill soft" type="button" id="lp">◐ Цвета</button></div></div>
  <input class="scene-entry" aria-label="Свой текст для всей страницы" placeholder="Примерить свой текст" value="${esc(PHM==='mine'?PHRASE:'')}">
  <div class="life">${LIFE.map(([k,n],i)=>`<figure><div class="lifet tile" id="lf${i}" data-t="${k}"><div class="art"></div></div><figcaption>${n}</figcaption></figure>`).join('')}</div></section>
