@@ -520,12 +520,29 @@ body.v-b .lic2 .a{color:var(--ink)}
 .cmpv{overflow-wrap:anywhere;min-height:3em;padding:6px 0}.cmpm{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;border-top:1px solid var(--ln);padding-top:10px;margin-top:auto}.cmpm span{font:10px 'JetBrains Mono',monospace;color:var(--mut)}.cmpm i{display:block;height:4px;border-radius:4px;margin-top:4px;background:linear-gradient(90deg,#FF7122 var(--p),rgba(12,11,13,.1) var(--p))}
 @media(max-width:900px){.cmpg{grid-template-columns:1fr}}
 #qv .qbg{position:fixed;inset:0;background:rgba(12,11,13,.35);opacity:0;transition:opacity .15s;z-index:70}#qv .qp{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--pap);z-index:71;transform:translateX(100%);transition:transform .18s cubic-bezier(.2,.9,.3,1);overflow:auto;padding:22px 24px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+body:has(#qv.on) #tourAsk{display:none}
 #qv.on .qbg{opacity:1}#qv.on .qp{transform:none}#qv:empty{display:none}
 .qp .qh{display:flex;justify-content:space-between;gap:12px;background:var(--cbg);color:var(--cfg);margin:-22px -24px 0;padding:22px 24px}.qp .qh .mono{font:10.5px 'JetBrains Mono',monospace;letter-spacing:.08em;opacity:.75}.qp .qn{font-size:44px;line-height:1.05;margin-top:6px;overflow-wrap:anywhere}.qp .qx{border:0;background:none;color:inherit;font-size:28px;cursor:pointer;align-self:flex-start}
 .qp .qa{display:flex;gap:6px;flex-wrap:wrap}.qp .pill.on{background:#FF7122;color:#0C0B0D}.qp .qlic{font:11px 'JetBrains Mono',monospace;color:#2F8F5B}
 .qp textarea{font-size:48px;line-height:1.1;border:0;background:var(--wh);border-radius:16px;padding:14px 16px;resize:vertical;min-height:120px}.qp .qc{display:flex;gap:16px;flex-wrap:wrap}.qp .qc label{font:11px 'JetBrains Mono',monospace;color:var(--mut);display:flex;gap:8px;align-items:center}
 .qp .qws{display:flex;flex-direction:column;gap:8px}.qp .qws div{border-top:1px solid var(--ln);padding-top:6px}.qp .qws span{font:10.5px 'JetBrains Mono',monospace;color:var(--mut)}.qp .qws b{display:block;font-size:22px;font-weight:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .qp .qabc{font-size:22px;line-height:1.45;background:var(--wh);border-radius:16px;padding:14px 16px;overflow-wrap:anywhere}.qp .qgo{text-align:center;margin-top:4px}
+.grid .cv-phrase .pv.wideWords:not(.scv),.qp .wideWords{display:flex;flex-direction:column;gap:4px;white-space:normal;min-width:0}
+.grid .cv-phrase .pv.wideWords{text-align:center}
+.wideWords>span{display:block;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;hyphens:none}
+.qp .wideQuick{background:var(--wh);border-radius:20px;padding:16px;flex:none;min-width:0}
+@media(max-width:380px){.qp .wideQuick{margin-inline:-12px}}
+.qp .wideWords{justify-content:center;min-height:144px;touch-action:pan-y}
+.wideContext{position:relative;font-size:15px;line-height:1.55;color:var(--mut);overflow-wrap:anywhere;max-height:7em;overflow:auto;margin:12px 0}
+.wideContext mark{background:#dfef9f;color:#121212;border-radius:5px;padding:0 2px}
+.wideControls:not([hidden]){display:flex;align-items:center;gap:10px;font-size:13px}
+.wideControls button{width:44px;height:44px;font:20px 'Golos Text',sans-serif;color:var(--ink);background:var(--soft,#efeeeb);border:none;border-radius:50%;cursor:pointer}
+.wideControls button:hover{color:white;background:#171619}
+.wideControls progress{min-width:0;flex:1;height:6px;accent-color:var(--ink)}
+.wideControls output{white-space:nowrap}
+.qp:has(.wideQuick) .qn{font:600 26px/1.1 'Golos Text',sans-serif!important}
+.qp:has(.wideQuick) .qws{display:none}
+.qp:has(.wideQuick) .qmore{flex:none}
 /* виды карточек */
 .grid.v-list{grid-template-columns:1fr;gap:4px}
 .card.cv-list{flex-direction:row;align-items:center;min-height:0;padding:14px 20px;gap:20px}.cv-list .ln{width:220px;flex:none;font-size:15px;display:flex;flex-direction:column;gap:3px}.cv-list .ln small{font:10.5px 'JetBrains Mono',monospace;color:var(--mut)}.cv-list .pv{font-size:var(--csz,40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.cv-list .cg{display:none}
@@ -1945,6 +1962,74 @@ function compare(){const fs=CMP.map(n=>FONTS.find(x=>x[0]===n)).filter(Boolean);
   if(w)w.oninput=()=>{v.style.fontWeight=w.value;v.style.fontVariationSettings=`'wght' ${w.value}`;w.previousElementSibling.textContent=w.value};if(s)s.onchange=()=>v.style.fontWeight=s.value;
   c.querySelector('.x').onclick=()=>{cmpToggle(c.dataset.n);compare()}})}
 
+// Confirmed wide faces only. Keep the same word proportions in both views.
+const wideFaces=new Set(['Onder','Bezmiar Cyrillic','Cyrabika','Gorod','AKONY','Gigant','Zelega Zenega','Марс (TD Mars)','Metro','QuinqueFive']);
+const wideCanvas=document.createElement('canvas').getContext('2d');
+function wideWords(phrase){return (phrase.trim()||DEF).split(/\s+/)}
+function wideLayout(el,words,space,ceiling){
+ const css=getComputedStyle(el);
+ wideCanvas.font=css.fontStyle+' '+css.fontWeight+' 100px '+css.fontFamily;
+ return words.map(word=>{
+  const m=wideCanvas.measureText(css.textTransform==='uppercase'?word.toUpperCase():word);
+  const width=Math.max(1,m.width,m.actualBoundingBoxLeft+m.actualBoundingBoxRight);
+  const size=Math.max(12,Math.floor(Math.min(ceiling,100*(space-4)/width)*10)/10);
+  return {word,size,leading:Math.max(1.2,(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)/100+.1)};
+ });
+}
+function writeWide(el,rows){
+ const frag=document.createDocumentFragment();
+ rows.forEach(({word,size,leading},i)=>{
+  const line=document.createElement('span');
+  line.style.fontSize=size+'px';line.style.lineHeight=leading;
+  line.textContent=word;
+  if(i)frag.append(' ');
+  frag.append(line);
+ });
+ el.replaceChildren(frag);
+}
+function wideQuick(d,t){
+ const box=d.querySelector('.wideQuick'),stage=box.querySelector('.wideWords'),caption=box.querySelector('.wideContext');
+ const controls=box.querySelector('.wideControls'),progress=controls.querySelector('progress');
+ let index=0,groups=[];
+ function redraw(){
+  if(!stage.isConnected||!stage.clientWidth)return;
+  writeWide(stage,wideLayout(stage,groups[index],stage.clientWidth,54));
+ }
+ function paint(){
+  redraw();
+  caption.replaceChildren();
+  groups.forEach((g,i)=>{
+   const part=document.createElement(i===index?'mark':'span');
+   part.textContent=g.join(' ');
+   if(i)caption.append(' ');
+   caption.append(part);
+  });
+  const active=caption.querySelector('mark');
+  caption.scrollTop=active.offsetTop-caption.clientHeight/2;
+  controls.hidden=groups.length===1;
+  progress.max=groups.length;progress.value=index+1;
+  controls.querySelector('output').textContent=(index+1)+' / '+groups.length;
+ }
+ function update(){
+  const words=wideWords(t.value);groups=[];
+  for(let i=0;i<words.length;){
+   const count=words.length-i===3&&i?1:2;
+   groups.push(words.slice(i,i+count));i+=count;
+  }
+  index=groups.length-1;paint();
+ }
+ function step(delta){index=(index+delta+groups.length)%groups.length;paint()}
+ controls.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>step(i?1:-1));
+ box.onkeydown=e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ };
+ let start;
+ stage.ontouchstart=e=>{start=e.touches[0].clientX};
+ stage.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)step(dx<0?1:-1)};
+ const observer=new ResizeObserver(redraw);observer.observe(stage);
+ update();
+ return {update,redraw,stop:()=>observer.disconnect()};
+}
 // быстрый просмотр: панель сбоку, не уходя из каталога
 function dlFont(f,btn){if(f[7]&&typeof dlRepo==='function')return dlRepo(f,btn);window.open(`https://fonts.google.com/specimen/${f[0].replace(/ /g,'+')}`,'_blank','noopener')}
 function quick(f){pageData().then(()=>{const q=document.querySelector('#qv .qhist');if(q&&!q.innerHTML.trim())q.innerHTML=histHTML(f)});let d=document.getElementById('qv');if(!d){d=document.createElement('div');d.id='qv';document.body.appendChild(d)}
@@ -1953,6 +2038,11 @@ function quick(f){pageData().then(()=>{const q=document.querySelector('#qv .qhis
   <div class="qh"><div><div class="mono">${f[1].toUpperCase()} · ${f[5]} ${plural(f[5]).toUpperCase()}${vf?' · VF':''}</div><div class="qn" style="font-family:${fam(f)};font-weight:${heavyW(f)}">${esc(f[0])}</div></div><button type="button" class="qx" data-close aria-label="Закрыть">×</button></div>
   <div class="qa"><button type="button" class="pill dark" id="qdl">Скачать</button><button type="button" class="pill soft ${CMP.includes(f[0])?'on':''}" data-cmp="${esc(f[0])}" id="qcmp">⇆ Сравнить</button><button type="button" class="pill soft" id="qfav">${isFav(f[0])?'★ В журнале':'☆ В журнал'}</button></div>
   <div class="mono qlic">● ${(typeof licInfo==="function"?licInfo(f).b:"можно для клиента").toLowerCase()} · ${esc(lic)}</div>
+  ${wideFaces.has(f[0])?`<section class="wideQuick" aria-label="Фраза по частям">
+   <div class="wideWords" style="font-family:${fam(f)};font-weight:${baseW(f)}"></div>
+   <div class="wideContext"></div>
+   <div class="wideControls"><button type="button" aria-label="Предыдущий фрагмент">←</button><progress aria-label="Положение во фразе"></progress><output aria-live="polite"></output><button type="button" aria-label="Следующий фрагмент">→</button></div>
+  </section>`:''}
   <div class="qcov tile" id="qcov"><div class="art"></div></div>
   <div class="qhist">${typeof histHTML==='function'?histHTML(f):''}</div>
   <div class="qmore"><div class="tile qs1" id="qs1"><div class="art"></div></div><div class="tile qs2" id="qs2"><div class="art"></div></div></div>
@@ -1962,13 +2052,14 @@ function quick(f){pageData().then(()=>{const q=document.querySelector('#qv .qhis
   <div class="qabc" style="font-family:${fam(f)}">АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br>абвгдеёжзийклмнопрстуфхцчшщъыьэюя<br>0123456789 ₽ № « » — ! ?</div>
   <a class="pill qgo" href="#/font/${slug(f[0])}">Открыть страницу шрифта →</a></aside>`;
  requestAnimationFrame(()=>d.classList.add('on'));document.body.style.overflow='hidden';
- const close=()=>{d.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{if(!d.classList.contains('on'))d.innerHTML=''},200);removeEventListener('keydown',esc2)};const esc2=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc2);
+ const viewer=wideFaces.has(f[0])?wideQuick(d,$('#qt')):null;
+ const close=()=>{viewer?.stop();d.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{if(!d.classList.contains('on'))d.innerHTML=''},200);removeEventListener('keydown',esc2)};const esc2=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc2);
  d.onclick=e=>{if(e.target.closest('[data-close]'))close();if(e.target.closest('.qgo'))close()};
  const t=$('#qt');$('#qs').oninput=e=>t.style.fontSize=e.target.value+'px';t.style.fontSize='48px';if($('#qw'))$('#qw').oninput=e=>{t.style.fontWeight=e.target.value;t.style.fontVariationSettings=`'wght' ${e.target.value}`};
- t.oninput=()=>{setPhrase(t.value);d.querySelectorAll('.qws b').forEach(b=>b.textContent=t.value||DEF)};
+ t.oninput=()=>{setPhrase(t.value);viewer?.update();const ph=$('#ph');if(ph){ph.value=t.value;cardFit.refresh()}d.querySelectorAll('.qws b').forEach(b=>b.textContent=t.value||DEF)};
  $('#qdl').onclick=e=>dlFont(f,e.currentTarget);$('#qcmp').onclick=()=>{cmpToggle(f[0]);$('#qcmp').classList.toggle('on',CMP.includes(f[0]))};
  $('#qfav').onclick=()=>{toggleFav(f[0]);$('#qfav').textContent=isFav(f[0])?'★ В журнале':'☆ В журнал';document.querySelectorAll(`[data-fav="${CSS.escape(f[0])}"]`).forEach(b=>{b.classList.toggle('on',isFav(f[0]));b.textContent=isFav(f[0])?'★':'☆'})};
- const drawQ=()=>{const k=F;F=f;const d=dirOf(f);const len=(PHRASE||DEF).length;const c=R(d.cover);if(hasPrint(f))showPrint($('#qcov'),f);else compose($('#qcov'),f,c,dirPal(false,[]));const u=[c];['qs1','qs2'].forEach((id,i)=>{const t=dirPick('r45',i===1,u,len);u.push(t);compose($('#'+id),f,t,dirPal(i===1,[]))});F=k};
+ const drawQ=()=>{if(!t.isConnected)return;viewer?.redraw();const k=F;F=f;const d=dirOf(f);const len=(PHRASE||DEF).length;const c=R(d.cover);if(hasPrint(f))showPrint($('#qcov'),f);else compose($('#qcov'),f,c,dirPal(false,[]));const u=[c];['qs1','qs2'].forEach((id,i)=>{const t=dirPick('r45',i===1,u,len);u.push(t);compose($('#'+id),f,t,dirPal(i===1,[]))});F=k};
  loadFont(f).then(drawQ).catch(drawQ)}
 
 // ---------- полезные композиции: размерный ряд, трудные буквы, пара
@@ -3607,6 +3698,9 @@ const cardFit=(()=>{
   const target=Math.min(initial,Math.max(24,1450/cap));
   const source=(PHRASE||DEF).trim()||DEF;
   const demo=source===DEF&&(!PHRASE.trim()||(!typedDefault&&PHRASE===DEF));
+  if(wideFaces.has(el.dataset.n)){
+   return {rows:wideLayout(el,wideWords(source),space,initial*.85)};
+  }
   // Preserve the familiar three lines when they already fit.
   let lines=nb3(source).split('\n');
   const width=s=>measure(s).width;
@@ -3656,6 +3750,9 @@ const cardFit=(()=>{
   const sizes=nodes.map(fit);
   nodes.forEach((el,i)=>{
    const result=sizes[i];if(!result)return;
+   if(result.rows){
+    el.classList.add('wideWords');writeWide(el,result.rows);return;
+   }
    if(el.textContent!==result.text)el.textContent=result.text;
    el.style.fontSize=result.size+'px';el.style.lineHeight=result.leading.toFixed(3);
   });
