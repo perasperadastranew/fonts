@@ -49,14 +49,17 @@ input[type=range]{accent-color:var(--ink)}
 .cside .box b{display:block;font-size:40px;font-weight:400;letter-spacing:-1.5px;line-height:1}
 .cside .box small{color:#A5A09B;font-size:12px}
 .cside .box .bar{height:3px;border-radius:3px;background:rgba(241,239,234,.15);margin-top:12px;overflow:hidden}.cside .box .bar i{display:block;height:100%;background:#FF7122;transition:width .4s}
-.cside h4{font:10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;color:var(--mut);margin:6px 12px 2px;font-weight:400}
+.cside h4{font:500 13px/18px 'Golos Text',sans-serif;letter-spacing:normal;color:var(--mut);margin:6px 12px 2px}
 .cnav{display:flex;flex-direction:column;font-size:15px}
 .cnav a,.cnav button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:7px 12px;border-radius:calc(var(--rk,1)*12px);transition:background .2s}
 .cnav a:hover,.cnav button:hover{background:rgba(12,11,13,.05)}
 .cnav .on{background:var(--wh)}
 .cnav span{font:11px 'JetBrains Mono',ui-monospace,monospace;color:var(--mut)}
 .cnav i{margin-left:auto;font:normal 11px 'JetBrains Mono',ui-monospace,monospace;color:var(--mut)}
-.cnav .dot{width:8px;height:8px;border-radius:50%;align-self:center;flex:none}
+.class-mark{flex:none;vertical-align:middle}
+.cnav .class-mark{color:var(--mark);align-self:center}
+.card .class-mark{width:14px;height:14px;margin-right:5px}
+.cnav .dot{width:12px;height:12px;margin:0 2px;border-radius:50%;align-self:center;flex:none}
 .cnav .tg::before{content:'';width:14px;height:14px;border-radius:4px;border:1.5px solid currentColor;align-self:center;flex:none;opacity:.5}
 .cnav .tg.on::before{background:#FF7122;border-color:#FF7122;opacity:1}
 @media(max-width:900px){.cfp{grid-template-columns:1fr;gap:0}.cside{position:sticky;top:56px;z-index:5;max-height:none;flex-direction:row;overflow-x:auto;background:var(--pap);padding:8px 0;gap:4px}.cside .box,.cside h4,.cside .cnav.sec2{display:none}.cnav{flex-direction:row;gap:4px}.cnav a,.cnav button{white-space:nowrap;background:var(--wh);padding:7px 12px}}
@@ -103,7 +106,11 @@ input[type=range]{accent-color:var(--ink)}
 .side .box .n{font-size:26px;line-height:1.05;letter-spacing:-.5px}
 .fsw{display:flex;flex-direction:column;gap:8px;border-top:1px solid rgba(241,239,234,.14);padding-top:12px}.fsw .mono{font-size:10px;letter-spacing:.06em;color:#A5A09B}
 .fsw>div{display:flex;flex-wrap:wrap;gap:4px}.fsw button{border:0;background:rgba(241,239,234,.1);color:var(--pap);border-radius:999px;padding:6px 11px;font-size:14px;cursor:pointer;line-height:1.1}.fsw button.on{background:var(--pap);color:var(--ink)}.fsw button:hover:not(.on){background:rgba(241,239,234,.2)}
-.cwr{margin:2px 0 -4px}.cws{display:flex;flex-wrap:wrap;gap:3px}.cws button{font:500 11px 'JetBrains Mono',monospace!important;letter-spacing:.02em}.cws button{border:0;background:transparent;color:inherit;font:inherit;padding:2px 6px;border-radius:999px;cursor:pointer;opacity:.6}.cws button:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}.cws button.on{opacity:1;background:var(--ink);color:var(--pap)}
+.cwr{margin:2px 0 -4px}.cws{display:flex;flex-wrap:wrap;gap:3px}.card .cws button{border:0;cursor:pointer;padding:0 7px;font-size:11.5px}
+.card .cws button:hover{background:rgba(12,11,13,.12);color:var(--ink)}
+.card .cws button.on{background:var(--ink);color:var(--pap)}
+.card .cws button:focus-visible{outline:none;background:#ff7122;color:var(--ink)}
+
 .side .box small{color:#A5A09B;font-size:12px}
 .side .box .lic{color:#9FE0B0;font-size:12px}
 .side .box .pill{text-align:center}
@@ -450,13 +457,29 @@ body.v-b .lic2 .a{color:var(--ink)}
 .h4rnd{position:absolute;right:0;bottom:-6px;width:34px;height:34px;padding:0;display:grid;place-items:center}
 .cfp{padding-top:14px}
 .cside{top:76px;gap:8px}
-.cside h4{margin-top:2px}
+.cside h4{margin:12px 0 0;line-height:24px}
+.cside h4:first-child{margin-top:0}
+/* PA Chip S · 24px, cut 6px, rounded joins r=1. Fixed caps preserve the cut at any width. */
+.cside .group-chip,.card .cmeta span,.card .cws button{
+ --cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M0 7Q0 6 .71 5.29L5.29 .71Q6 0 7 0H17Q18 0 18.71 .71L23.29 5.29Q24 6 24 7V17Q24 18 23.29 18.71L18.71 23.29Q18 24 17 24H7Q6 24 5.29 23.29L.71 18.71Q0 18 0 17Z'/%3E%3C/svg%3E");
+ --shape:var(--cap) left center/24px 24px no-repeat,linear-gradient(black,black) center/calc(100% - 22px) 100% no-repeat,var(--cap) right center/24px 24px no-repeat;
+ display:inline-flex;align-items:center;justify-content:center;vertical-align:top;white-space:nowrap;min-width:34px;height:24px;padding:0 10px;
+ background:rgba(22,20,16,.055);color:#605e59;border-radius:2px;
+ -webkit-mask:var(--shape);mask:var(--shape);font:500 12px/1 'Golos Text',sans-serif;letter-spacing:normal
+}
+.cside .group-chip{font-size:13px;color:#53514d}
+.cside h4:has(.csx:not([hidden])) .group-chip{color:var(--ink)}
+.cside h4 .csx{color:var(--ink);margin-right:12px;line-height:24px}
+.cside h4 .csx:hover{text-decoration:underline}
 .bays .bh{margin-bottom:8px}
 .bays .bh h2{font-size:clamp(22px,2.2vw,30px)}
 .dirn{margin:-6px 0 16px;font-size:15px;line-height:1.45;color:var(--mut);max-width:760px}.dirn .mono{font:10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;color:#FF7122;margin-right:8px}
 .bay .gl{transition:none!important}.bay.vf .gl{animation:none!important}.bay .ghost{display:none}.bay.inv{background:var(--fg);color:var(--bg)}.bay.inv .cnt{background:var(--bg);color:var(--fg)}.bay.inv .ar{background:var(--bg);color:var(--fg)}.bay.inv .ln{background:var(--bg)}
 .card{position:relative;overflow:hidden;transition:none}.card:hover{transform:none}
-.card .cmeta{display:flex;justify-content:space-between;gap:8px;font:10.5px 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.06em;color:var(--mut);margin:-4px 0 -6px}
+.card .cmeta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;margin:-4px 0 -6px}
+.card .cmeta span{font-size:11.5px;padding:0 8px;font-variant-numeric:tabular-nums}
+.card.hot .cmeta span,.card.hot .cws button:not(.on){color:inherit;background:color-mix(in srgb,currentColor 10%,transparent)}
+
 .card .cg{position:absolute;right:16px;top:30px;font-size:64px;line-height:1;opacity:0;pointer-events:none}
 .card.hot{background:var(--cbg);color:var(--cfg);box-shadow:none}.card.hot .cmeta,.card.hot .ft small{color:var(--cfg);opacity:.75}.card.hot .ft{border-color:currentColor}
 .card.hot .cg{opacity:1;color:var(--cfg)}.card.hot .pv{padding-right:60px}.card.hot .star{color:var(--cfg)}
@@ -625,8 +648,8 @@ body.tg .backb{display:none}
 .card .cbt .star.on{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%204l2.6%205.3%205.9.9-4.3%204.1%201%205.8L12%2017.4l-5.2%202.7%201-5.8-4.3-4.1%205.9-.9z%22/%3E%3C/svg%3E");background:#FF7122;border-color:#FF7122;color:#0C0B0D}
 .side .box .lic.lq{color:#FFC48A}.lic2 .a.lq{background:#FFE7CC!important;color:#0C0B0D}
 .cnav .pri{width:14px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;margin:0 4px 0 1px;opacity:.75}
-.csh{display:flex;flex-direction:column;gap:10px;margin:2px 0 6px;padding:12px 12px 10px;border-radius:calc(var(--rk,1)*16px);background:rgba(12,11,13,.04)}
-.csr .cst{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.csr .cst b{font-weight:500}.csr .cst span{font-size:12px;color:#FF7122}.csr.off .cst span{color:var(--mut)}
+.csh{display:flex;flex-direction:column;margin:2px 0 0;padding:4px 12px 12px;border-radius:calc(var(--rk,1)*16px);background:rgba(12,11,13,.04)}
+.csr .cst{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}.csr .cst b{font-weight:500}.csr .cst span{font-size:12px;color:#FF7122}.csr.off .cst span{display:none}
 .csr input[type=range]{width:100%;-webkit-appearance:none;appearance:none;background:transparent;height:22px;margin:2px 0 0;cursor:pointer;--v:50%}
 .csr input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#FF7122 0 var(--v),rgba(12,11,13,.14) var(--v) 100%)}
 .csr.off input[type=range]::-webkit-slider-runnable-track{background:rgba(12,11,13,.14)}
@@ -634,7 +657,7 @@ body.tg .backb{display:none}
 .csr input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #0C0B0D;margin-top:-6px}
 .csr input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #0C0B0D}
 .csr .cse{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:-2px}
-.csn{font-size:12px;color:var(--mut)}.csx{float:right;background:none;border:0;padding:0;font:inherit;font-size:11px;color:#FF7122;cursor:pointer;letter-spacing:.06em}
+.csn{font-size:12px;color:var(--mut)}.csx{float:right;background:none;border:0;padding:0;font:inherit;font-size:12px;color:#FF7122;cursor:pointer;letter-spacing:normal}
 .card .cbt>button:hover::before{transform:scale(1.18)}.card .cbt .star:hover::before{transform:scale(1.2) rotate(-14deg)}.card .cbt [data-cmp]:hover::before{transform:translateX(2px) scale(1.12)}
 .setp svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1);flex:none;display:block}
 .setp:hover svg{animation:setic .6s cubic-bezier(.3,1.4,.5,1)}
@@ -661,11 +684,13 @@ select{-webkit-appearance:none;-moz-appearance:none;appearance:none;border:0;bor
 #tourBtn{font:600 16px 'Golos Text',sans-serif;color:inherit;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.tour .tsp,.tour .tcard,.tour .tdm{transition:none}}
 @media(prefers-reduced-motion:reduce){.setp:hover svg{animation:none}.card .cbt>button:hover::before{transform:none}}
-.csh{gap:0!important;padding:4px 12px 10px!important}
 .csr{padding:9px 0;border-bottom:1px solid rgba(12,11,13,.07)}.csr:last-of-type{border-bottom:0}
-.csr .cst{margin-bottom:2px}.csr .cst b{font-size:14px}
+.csr .cst{margin-bottom:5px}.csr .cst b{font-size:15px;font-weight:400}
 .csl{display:flex;align-items:center;gap:8px}.csl svg{width:15px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;opacity:.55}
 .csr:not(.off) .csl svg{opacity:.8}.csl input[type=range]{flex:1;min-width:0;margin:0!important}
+.csr input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:0;border-radius:12px}
+.csr.off input[type=range]::-webkit-slider-thumb{border-color:var(--mut)}
+.csr.off input[type=range]::-moz-range-thumb{border-color:var(--mut)}
 .csr .cse{display:none}.csn{padding-top:8px}
 .h4cards{height:auto!important;min-height:0!important;margin-bottom:6px}.h4i .h4c{flex:none;height:min(34vh,340px);min-height:240px}
 @media(max-width:900px){.h4i .h4c{height:auto;min-height:0;aspect-ratio:3/4}}
@@ -851,6 +876,22 @@ body.tg .mbtn{display:none!important}
  .fp .sec,.fp #cover{scroll-margin-top:46px}
  .fp .sec>.sh{margin-bottom:16px;border-top:0;padding-top:0}
 }
+
+.ctf .phr{gap:8px;padding-block:7px;container-type:inline-size;flex-wrap:nowrap}
+#ph{display:block;resize:none;background:none;border:0;outline:none;padding:0;width:100%;font:16px/21px 'Golos Text',sans-serif;color:var(--ink);letter-spacing:normal;white-space:pre-wrap;overflow-wrap:anywhere;max-height:84px}
+#ph::selection{background:#ffcfac;color:#111}
+#crnd{display:grid;place-items:center;padding:0;flex:none}
+#crnd svg{width:19px;height:19px;stroke-width:1.75}
+#crnd:hover{background:var(--ink)}
+#crnd:hover svg{stroke:var(--wh)}
+.ctf .phr .sz{display:flex;gap:8px;padding:0 10px;height:36px;border-radius:22px;background:var(--wh);color:var(--ink)}
+#csize{font:500 13px 'Golos Text';font-variant-numeric:tabular-nums;letter-spacing:0}
+#csz{appearance:none;-webkit-appearance:none;flex:none;width:clamp(54px,16cqi,100px);height:32px;margin:0;cursor:pointer;background:linear-gradient(to right,var(--ink) var(--pct),var(--ln) var(--pct)) center/100% 3px no-repeat}
+#csz::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+#csz::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--ink);border:none}
+.ctf .phr:focus-within .sz,.phr:focus-within #crnd:not(:hover){background:var(--soft)}
+@container(max-width:385px){.phr .cfx .sz{display:none!important}}
+@media(min-width:701px) and (max-width:980px){.ctf{grid-template-columns:1fr auto;grid-template-areas:'s o' 't t'}}
 </style><link rel="stylesheet" href="dropdown.css"><script src="dropdown.js"></script></head><body>
 <header class="hd"><div class="wrap">
  <div class="logo"><button id="askAstra" aria-label="Подобрать пару с Астрой" title="Астра подберёт шрифтовую пару" aria-haspopup="dialog" aria-controls="astraPanel" aria-expanded="false"><canvas width="144" height="144"></canvas></button><a href="#/" aria-label="Астра Фонт — каталог шрифтов">Астра Фонт</a></div>
@@ -2087,7 +2128,7 @@ function quick(f){pageData().then(()=>{const q=document.querySelector('#qv .qhis
  const close=()=>{viewer?.stop();d.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{if(!d.classList.contains('on'))d.innerHTML=''},200);removeEventListener('keydown',esc2)};const esc2=e=>{if(e.key==='Escape')close()};addEventListener('keydown',esc2);
  d.onclick=e=>{if(e.target.closest('[data-close]'))close();if(e.target.closest('.qgo'))close()};
  const t=$('#qt');$('#qs').oninput=e=>t.style.fontSize=e.target.value+'px';t.style.fontSize='48px';if($('#qw'))$('#qw').oninput=e=>{t.style.fontWeight=e.target.value;t.style.fontVariationSettings=`'wght' ${e.target.value}`};
- t.oninput=()=>{setPhrase(t.value);viewer?.update();const ph=$('#ph');if(ph){ph.value=t.value;cardFit.refresh()}d.querySelectorAll('.qws b').forEach(b=>b.textContent=t.value||DEF)};
+ t.oninput=()=>{setPhrase(t.value);viewer?.update();const ph=$('#ph');if(ph){ph.value=t.value;ph.fitField?.();cardFit.refresh()}d.querySelectorAll('.qws b').forEach(b=>b.textContent=t.value||DEF)};
  $('#qdl').onclick=e=>dlFont(f,e.currentTarget);$('#qcmp').onclick=()=>{cmpToggle(f[0]);$('#qcmp').classList.toggle('on',CMP.includes(f[0]))};
  $('#qfav').onclick=()=>{toggleFav(f[0]);$('#qfav').textContent=isFav(f[0])?'★ В журнале':'☆ В журнал';document.querySelectorAll(`[data-fav="${CSS.escape(f[0])}"]`).forEach(b=>{b.classList.toggle('on',isFav(f[0]));b.textContent=isFav(f[0])?'★':'☆'})};
  const drawQ=()=>{if(!t.isConnected)return;viewer?.redraw();const k=F;F=f;const d=dirOf(f);const len=(PHRASE||DEF).length;const c=R(d.cover);if(hasPrint(f))showPrint($('#qcov'),f);else compose($('#qcov'),f,c,dirPal(false,[]));const u=[c];['qs1','qs2'].forEach((id,i)=>{const t=dirPick('r45',i===1,u,len);u.push(t);compose($('#'+id),f,t,dirPal(i===1,[]))});F=k};
@@ -2159,9 +2200,9 @@ function showPrint(el,f){
  art.replaceChildren(img);
  if(el.id==='cover')el.style.background=!code&&printExamples.get(f[7])===20?'#009958':bg;
 }
-function cardHTML(f){const bb=BAYS.find(b=>b.k===f[1])||BAYS[0];const vf=isVF(f);const P=esc(nb3(PHRASE||DEF));const no=String(FONTS.indexOf(f)+1).padStart(3,'0');
+function cardHTML(f){const bb=BAYS.find(b=>b.k===f[1])||BAYS[0];const vf=isVF(f);const P=esc(nb3(PHRASE||DEF));
  const cw=(()=>{let w=weightsOf(f).map(x=>x[0]);if(w.length>4){const k=w.length;w=[0,1,2,3].map(i=>w[Math.round(i*(k-1)/3)])}w=[...new Set(w)];if(w.length<2&&!hasItalic(f))return '';const bw=+(setStyle(f).match(/font-weight:\s*(\d+)/)||[0,baseW(f)])[1];return `<span class="cws" aria-label="Начертания">${w.map(x=>`<button type="button" data-cw="${x}" title="${x}" class="${Math.abs(x-bw)<50?'on':''}">${shortW(x)}</button>`).join('')}${hasItalic(f)?`<button type="button" data-ci="1" title="Курсив" style="font-style:italic">Курс</button>`:''}</span>`})();
- const meta=`<div class="cmeta"><span>№ ${no} · ${f[1].toUpperCase()}</span><span>${f[5]} НАЧ.${vf?' · VF':''}${f[6]?' · ITAL':''}</span></div>`;
+ const meta=`<div class="cmeta"><span>${classIcon(f[1])}${esc(f[1])}</span><span>${f[5]} нач.${vf?' · VF':''}${f[6]?' · курсив':''}</span></div>`;
  const cg=`<div class="cg" aria-hidden="true" style="font-family:${fam(f)};font-weight:${heavyW(f)}">${bb.g[0]}</div>`;
  const pv=(cls='')=>(PUR&&SCV&&typeof scRender==='function'&&VIEW!=='poster'&&VIEW!=='list'&&cls!=='small')?`<div class="pv scv ${cls}" data-n="${esc(f[0])}">${scRender(f,PUR)}</div>`:`<div class="pv ${cls}" data-n="${esc(f[0])}" style="font-family:${fam(f)};${setStyle(f)}">${P}</div>`;
  const btn=`<span class="cbt"><button class="cmpb qvb" type="button" data-qv="${esc(f[0])}" aria-label="Быстрый просмотр" title="Быстрый просмотр">◫</button><button class="cmpb ${CMP.includes(f[0])?'on':''}" type="button" data-cmp="${esc(f[0])}" aria-label="Сравнить" title="Сравнить">⇆</button><button class="star ${isFav(f[0])?'on':''}" type="button" data-fav="${esc(f[0])}" aria-label="В бортовой журнал">${isFav(f[0])?'★':'☆'}</button></span>`;
@@ -2174,7 +2215,7 @@ function cardHTML(f){const bb=BAYS.find(b=>b.k===f[1])||BAYS[0];const vf=isVF(f)
  if(VIEW==='alpha')return open+meta+`<div class="pv av" data-n="${esc(f[0])}" style="font-family:${fam(f)};font-weight:${baseW(f)}"><b style="font-weight:${heavyW(f)}">Аа Бб</b><span>АБВГДЕЁЖЗИЙКЛМНОП<br>абвгдеёжзийклмноп<br>0123456789 № ₽ «»</span></div>`+ft+'</a>';
  if(VIEW==='ladder'){const ws=weightsOf(f).map(w=>w[0]);const pick=ws.length>2?[ws[0],ws[Math.floor(ws.length/2)],ws[ws.length-1]]:ws;return open+meta+`<div class="pv lv" data-n="${esc(f[0])}" style="font-family:${fam(f)}">${pick.map(w=>`<span style="font-weight:${w}">${esc(nb((PHRASE||DEF).split(' ').slice(0,2).join(' ')))}</span>`).join('')}</div>`+ft+'</a>'}
  if(VIEW==='hard')return open+meta+`<div class="pv hv" data-n="${esc(f[0])}" style="font-family:${fam(f)};font-weight:${heavyW(f)}">${['Ёё','Щщ','Жж','Фф','Ыы','Юю'].map(x=>`<span>${x}</span>`).join('')}</div>`+ft+'</a>';
- if(VIEW==='list')return open+`<span class="ln">${esc(f[0])}<small>№ ${no} · ${CAT[f[1]]} · ${f[5]} ${plural(f[5])}${vf?' · VF':''}</small></span>`+pv()+btn+'</a>';
+ if(VIEW==='list')return open+`<span class="ln">${esc(f[0])}<small>${classIcon(f[1])}${CAT[f[1]]} · ${f[5]} ${plural(f[5])}${vf?' · VF':''}</small></span>`+pv()+btn+'</a>';
  return open+meta+cg+pv()+ft+'</a>'}
 function viewSwitch(){return `<div class="seg cvsw" id="vsw" aria-label="Вид карточек">${VIEWS.map(([k,n])=>`<button type="button" data-v="${k}" class="${k===VIEW?'on':''}">${n}</button>`).join('')}</div>`}
 function viewInit(){const v=$('#vsw');if(!v)return;v.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;VIEW=b.dataset.v;if(['phrase','glyph','alpha'].includes(VIEW))SCV=false;try{localStorage.setItem('pada_view',VIEW)}catch(e){}v.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderGrid()}}
@@ -2381,7 +2422,7 @@ function featHTML(f){const e=FEAT[f[0]];if(!e)return '';const rd=e.rd;const rl=r
 const TOUR=[
  {t:'Привет, экипаж!',d:'Это бесплатная библиотека кириллических шрифтов школы Perasperadastra. Покажу главное за 4 шага.'},
  {s:'.cside',t:'Фильтры',d:'Классы, пропорции, подборки, «Для чего» и настроение. Нажимай — каталог сразу подстроится.'},
- {s:'.phr',t:'Свой текст',d:'Впиши слово или фразу — она появится на всех образцах. Кнопка 🎲 придумает случайную.'},
+ {s:'.phr',t:'Свой текст',d:'Впиши слово или фразу — она появится на всех образцах. Кнопка со стрелками предложит случайную фразу.'},
  {s:'#grid .card',t:'Карточка шрифта',d:'Нажми на карточку — откроется страница с образцами, лицензией и кнопкой «Скачать». Звезда сохраняет шрифт в «Бортовой журнал».',last:1}
 ];
 let TI=-1,TEL=null,TRAF=0;
@@ -2819,7 +2860,7 @@ function heroHTML(df){const P=esc(PHRASE||DEF);
  <div class="h1ctl" style="justify-content:center"><input id="hph" type="text" value="${P}" aria-label="Свой текст"><button class="pill" type="button" id="rnd" style="background:#F1EFEA;color:#0C0B0D">Случайный шрифт</button></div></div></section>`}
 function fitLine(el){const W=el.parentElement.clientWidth;const H=el.parentElement.clientHeight;el.style.fontSize='100px';const w=el.scrollWidth||1;el.style.fontSize=Math.min(100*W/w*0.98,H*0.9)+'px'}
 function heroInit(df){clearInterval(heroTimer);
- const hp=$('#hph');if(hp)hp.oninput=e=>{setPhrase(e.target.value);const ph=$('#ph');if(ph)ph.value=e.target.value;document.querySelectorAll('.card .pv:not(.scv):not(.av):not(.lv):not(.hv)').forEach(x=>x.textContent=nb3(PHRASE||DEF));cardFit.refresh();heroPhrase()};
+ const hp=$('#hph');if(hp)hp.oninput=e=>{setPhrase(e.target.value);const ph=$('#ph');if(ph){ph.value=e.target.value;ph.fitField?.()}document.querySelectorAll('.card .pv:not(.scv):not(.av):not(.lv):not(.hv)').forEach(x=>x.textContent=nb3(PHRASE||DEF));cardFit.refresh();heroPhrase()};
  if(HERO===1){const VT=['spec','scale2','waterfall','editorial','plaque','swiss'];const used=new Set();
   const step=(ci,force)=>{const card=document.querySelector(`.h4c[data-i="${ci}"]`);if(!card)return;if(card._busy&&!force)return;card._busy=true;const tok=card._tok=(card._tok||0)+1;let f;do{f=R(SHOW)}while(used.has(f[0])&&used.size<SHOW.length-3);used.add(f[0]);if(used.size>6)used.delete([...used][0]);
    const on=card.querySelector('.h4l.on')||card.querySelector('.h4l.b');const off=on.classList.contains('a')?card.querySelector('.h4l.b'):card.querySelector('.h4l.a');
@@ -3505,15 +3546,23 @@ function baysInit(){clearInterval(BAYT);const els=[...document.querySelectorAll(
   // в покое отсеки меняются по одному, по очереди, с паузой ~2,5 с; при reduced motion — реже
   if(!st.some(s=>s.hov)&&!document.hidden&&tick%(RM?70:28)===0){const s=st[(BAYSEQ++)%st.length];frame(s,false)}},90)}
 let BAYSEQ=0;
+const classMarks={
+ 'Гротеск':'<path fill-rule="evenodd" d="M.8 14 6 2h4l5.2 12h-3.5l-1-2.6H5.2L4.1 14zm5.2-5h3.8L8 4.3Z"/>',
+ 'Антиква':'<path fill-rule="evenodd" d="M.4 14v-.7c1.4-.1 1.8-.5 2.4-1.9L7.2 1.5h1.2l5.1 10.8c.3.7.7.9 1.9 1v.7H8.5v-.7c1.7-.1 2-.3 1.6-1.2L9.2 10H4.6l-.7 1.7c-.4 1 0 1.5 1.9 1.6v.7zm4.6-5h3.8L6.9 4.7Z"/>',
+ 'Акцидентный':'<path d="M6.5 1h3l-.4 4.5 3.1-3.4 2.1 2.2-3.6 2.8 4.6-.4v3l-4.6-.6 3.5 3-2.1 2-3-3.5.4 4.4h-3l.4-4.4-3 3.5-2.1-2 3.5-3-4.6.6v-3l4.6.4-3.6-2.8 2.1-2.2 3.1 3.4Z"/>',
+ 'Моно':'<path d="M5 2H1v12h4v-1.6H2.7V3.6H5zm6 0h4v12h-4v-1.6h2.3V3.6H11zM5.5 4h5v1.5H9v5h1.5V12h-5v-1.5H7v-5H5.5Z"/>',
+ 'Рукописный':'<path d="M1 12C5 9 13-1 9 2S1 16 6.5 11Q12 5 10 10Q8 15 15 8.5" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round"/>'
+};
+function classIcon(c){return classMarks[c]?`<svg class="class-mark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor" style="--mark:${CDOT[c]}">${classMarks[c]}</svg>`:''}
 const CDOT={'Гротеск':'#2B3BE5','Антиква':'#C9A227','Акцидентный':'#FF7122','Моно':'#0C0B0D','Рукописный':'#E86FB0'};
 function cShown(){return FONTS.filter(catFilter).length}
 function csideHTML(cats){const favs=FONTS.filter(f=>isFav(f[0])).length;
  return `<aside class="cside" aria-label="Навигация по каталогу">
 
- <h4>КЛАССЫ</h4><nav class="cnav"><button type="button" data-c="all" class="${CATSEL==='all'?'on':''}"><span class="dot" style="background:conic-gradient(#2B3BE5 0 25%,#C9A227 0 50%,#FF7122 0 75%,#E86FB0 0)"></span>Все<i>${FONTS.length}</i></button>${cats.map(c=>`<button type="button" data-c="${c}" class="${CATSEL===c?'on':''}"><span class="dot" style="background:${CDOT[c]}"></span>${c}<i>${FONTS.filter(f=>f[1]===c).length}</i></button>`).join('')}</nav>
- <h4>ПРОПОРЦИИ <button type="button" class="csx" id="cshx" ${Object.keys(CSH).length?'':'hidden'}>сбросить</button></h4><div class="csh">${[['wid','Ширина','узкие','широкие'],['xH','Строчные','низкие','высокие'],['dens','Плотность','светлые','жирные'],['con','Контраст','ровные','контрастные']].map(([k,n,a,b])=>`<div class="csr ${CSH[k]==null?'off':''}" data-k="${k}"><div class="cst"><b>${n}</b><span>${CSH[k]==null?'любая':(CSH[k]<35?a:CSH[k]>65?b:'средние')}</span></div><div class="csl"><svg viewBox="0 0 16 18" aria-label="${a}"><title>${a}</title>${CSI[k][0]}</svg><input type="range" min="0" max="100" value="${CSH[k]??50}" data-cr="${k}" aria-label="${n}: ${a} — ${b}" style="--v:${CSH[k]??50}%"><svg viewBox="0 0 16 18" aria-label="${b}"><title>${b}</title>${CSI[k][1]}</svg></div></div>`).join('')}<div class="csn" id="cshn"></div></div>
- <h4>ПОДБОРКИ</h4><nav class="cnav">${SETS.map(([k,n,d])=>`<button type="button" data-set="${k}" class="${SET===k?'on':''}" title="${d}">${n}<i>${setFonts(k).length}</i></button>`).join('')}</nav>
- <h4>СВОЙСТВА</h4><nav class="cnav"><button type="button" class="tg ${FLT.vf?'on':''}" data-f="vf">Вариативные<i>${FONTS.filter(f=>isVF(f)).length}</i></button><button type="button" class="tg ${FLT.it?'on':''}" data-f="it">С курсивом<i>${FONTS.filter(f=>f[6]).length}</i></button></nav>
+ <h4><span class="group-chip" data-chip="oct">Классы</span></h4><nav class="cnav"><button type="button" data-c="all" class="${CATSEL==='all'?'on':''}"><span class="dot" style="background:conic-gradient(#2B3BE5 0 25%,#C9A227 0 50%,#FF7122 0 75%,#E86FB0 0)"></span>Все<i>${FONTS.length}</i></button>${cats.map(c=>`<button type="button" data-c="${c}" class="${CATSEL===c?'on':''}">${classIcon(c)}${c}<i>${FONTS.filter(f=>f[1]===c).length}</i></button>`).join('')}</nav>
+ <h4><span class="group-chip" data-chip="oct">Пропорции</span> <button type="button" class="csx" id="cshx" ${Object.keys(CSH).length?'':'hidden'}>сбросить</button></h4><div class="csh">${[['wid','Ширина','узкие','широкие'],['xH','Строчные','низкие','высокие'],['dens','Плотность','светлые','жирные'],['con','Контраст','ровные','контрастные']].map(([k,n,a,b])=>`<div class="csr ${CSH[k]==null?'off':''}" data-k="${k}"><div class="cst"><b>${n}</b><span>${CSH[k]==null?'любая':(CSH[k]<35?a:CSH[k]>65?b:'средние')}</span></div><div class="csl"><svg viewBox="0 0 16 18" aria-label="${a}"><title>${a}</title>${CSI[k][0]}</svg><input type="range" min="0" max="100" value="${CSH[k]??50}" data-cr="${k}" aria-label="${n}: ${a} — ${b}" style="--v:${CSH[k]??50}%"><svg viewBox="0 0 16 18" aria-label="${b}"><title>${b}</title>${CSI[k][1]}</svg></div></div>`).join('')}<div class="csn" id="cshn"></div></div>
+ <h4><span class="group-chip" data-chip="oct">Подборки</span></h4><nav class="cnav">${SETS.map(([k,n,d])=>`<button type="button" data-set="${k}" class="${SET===k?'on':''}" title="${d}">${n}<i>${setFonts(k).length}</i></button>`).join('')}</nav>
+ <h4><span class="group-chip" data-chip="oct">Свойства</span></h4><nav class="cnav"><button type="button" class="tg ${FLT.vf?'on':''}" data-f="vf">Вариативные<i>${FONTS.filter(f=>isVF(f)).length}</i></button><button type="button" class="tg ${FLT.it?'on':''}" data-f="it">С курсивом<i>${FONTS.filter(f=>f[6]).length}</i></button></nav>
 </aside>`}
 function cCount(){const n=cShown();const a=$('#cN'),b=$('#cBar');if(a)a.textContent=n;if(b)b.style.width=n/FONTS.length*100+'%'}
 function refreshCat(fromSide){
@@ -3546,8 +3595,8 @@ function catalog(){
   <div class="ctf">
    <label class="cfield csearch" for="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="cfl"><input id="q" type="search" placeholder="Найти шрифт" title="Поиск по названию или автору" value="${esc(Q)}" autocomplete="off"></span><a class="cimg" href="#/find" title="Найти шрифт по картинке" aria-label="По картинке"><span>По картинке</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 18l5-4 3 2 5-6 4 5"/></svg></a></label>
    <div class="csort"><select id="catalogSort" data-trigger="so" aria-label="Сортировка шрифтов">${sortOptions.map(([id,text])=>`<option value="${id}">${text}</option>`).join('')}</select></div>
-   <div class="cfield phr"><span class="cfi" aria-hidden="true">Аа</span><label class="cfl" for="ph"><input id="ph" type="text" value="${esc(PHRASE)}" placeholder="Свой текст для карточек"></label>
-    <div class="cfx"><button type="button" class="cib" id="crnd" title="Случайная фраза" aria-label="Случайная фраза">🎲</button><label class="sz" title="Размер образцов"><span aria-hidden="true">A</span><input id="csz" type="range" min="24" max="96" value="${lsGet('pada_csz',40)}" aria-label="Размер образцов"><span aria-hidden="true" style="font-size:17px">A</span></label></div></div>
+   <div class="cfield phr"><label class="cfl" for="ph"><textarea id="ph" rows="1" aria-label="Текст для карточек" placeholder="Свой текст для карточек">${esc(PHRASE)}</textarea></label>
+    <div class="cfx"><button type="button" class="cib" id="crnd" title="Случайная фраза" aria-label="Случайная фраза"><svg viewBox="0 0 24 24" aria-hidden="true" stroke-linejoin="round"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c1.5-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg></button><label class="sz" title="Размер образцов"><input id="csz" type="range" min="24" max="96" value="${lsGet('pada_csz',40)}" aria-label="Размер образцов"><output for="csz" id="csize"></output></label></div></div>
   </div>
  </div>
  <div class="grid" id="grid"></div></div></div></div>`;
@@ -3556,10 +3605,19 @@ function catalog(){
  baysInit();
  $('#pairAstra').onclick=()=>$('#askAstra').click();
  renderGrid();
- $('#ph').oninput=e=>{setPhrase(e.target.value);document.querySelectorAll('.card .pv:not(.scv):not(.av):not(.lv):not(.hv)').forEach(x=>x.textContent=nb3(PHRASE||DEF));cardFit.refresh();heroPhrase()};
- const setC=x=>{setPhrase(x);$('#ph').value=x;document.querySelectorAll('.card .pv:not(.scv):not(.av):not(.lv):not(.hv)').forEach(e=>e.textContent=nb3(x));cardFit.refresh();heroPhrase()};
+ const field=$('#ph'),size=$('#csz');
+ const fitField=()=>{field.style.height='auto';field.style.height=Math.min(84,field.scrollHeight)+'px'};
+ field.fitField=fitField;
+ const syncSize=()=>{size.style.setProperty('--pct',(size.value-24)/72*100+'%');$('#csize').textContent=size.value+' px'};
+ syncSize();fitField();
+ let fieldWidth=field.clientWidth;
+ const watchField=new ResizeObserver(()=>{if(fieldWidth!==field.clientWidth){fieldWidth=field.clientWidth;fitField()}});
+ watchField.observe(field);
+ document.fonts.ready.then(fitField);
+ $('#ph').oninput=e=>{fitField();setPhrase(e.target.value);document.querySelectorAll('.card .pv:not(.scv):not(.av):not(.lv):not(.hv)').forEach(x=>x.textContent=nb3(PHRASE||DEF));cardFit.refresh();heroPhrase()};
+ const setC=x=>{setPhrase(x);$('#ph').value=x;fitField();document.querySelectorAll('.card .pv:not(.scv):not(.av):not(.lv):not(.hv)').forEach(e=>e.textContent=nb3(x));cardFit.refresh();heroPhrase()};
  $('#crnd').onclick=()=>setC(genPhrase());
- $('#csz').oninput=e=>{lsSet('pada_csz',+e.target.value);document.documentElement.style.setProperty('--csz',e.target.value+'px');cardFit.refresh()};
+ $('#csz').oninput=e=>{syncSize();lsSet('pada_csz',+e.target.value);document.documentElement.style.setProperty('--csz',e.target.value+'px');cardFit.refresh()};
  document.querySelectorAll('.chip[data-c],.cnav [data-c]').forEach(b=>b.onclick=()=>{CATSEL=b.dataset.c;refreshCat(b.closest('.cnav'))});{const L={wid:['узкие','широкие'],xH:['низкие','высокие'],dens:['светлые','жирные'],con:['ровные','контрастные']};let tm;const cnt=()=>{const n=$('#cshn');if(n)n.textContent=Object.keys(CSH).length?'Подходит: '+FONTS.filter(f=>shOk(f)).length:'Двигай шкалы — каталог подстроится';const x=$('#cshx');if(x)x.hidden=!Object.keys(CSH).length};cnt();
  document.querySelectorAll('[data-cr]').forEach(i=>i.oninput=()=>{const k=i.dataset.cr,v=+i.value;CSH[k]=v;i.style.setProperty('--v',v+'%');const r=i.closest('.csr');r.classList.remove('off');r.querySelector('.cst span').textContent=v<35?L[k][0]:v>65?L[k][1]:'средние';cnt();clearTimeout(tm);tm=setTimeout(()=>refreshCat(false),250)});
  const x=$('#cshx');if(x)x.onclick=()=>{CSH={};document.querySelectorAll('.csr').forEach(r=>{r.classList.add('off');const i=r.querySelector('input');i.value=50;i.style.setProperty('--v','50%');r.querySelector('.cst span').textContent='любая'});cnt();refreshCat(false)}}
