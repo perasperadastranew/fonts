@@ -768,6 +768,21 @@ body.tg .mbtn{display:none!important}
 #proofset .sample span{font-synthesis:none;overflow-wrap:anywhere;line-height:1.28}
 @media(max-width:640px){#proofset img{height:auto;max-height:68vh}}
 .hd .wrap>.logo{gap:7px;letter-spacing:-1px;font-size:23px;font-weight:650}
+.astra-tip{display:flex;align-items:center;gap:14px;padding:13px 14px 13px 16px;margin:0 0 16px;background:#ece8fb;color:#201933;font:15px/1.35 'Golos Text',sans-serif;border-radius:20px;overflow-wrap:anywhere}
+.tester .astra-tip{margin:0}
+.astra-tip canvas{width:40px;height:40px;flex:none}
+.astra-tip [role=status]{flex:1;min-width:0}
+.astra-tip b{display:block;color:#6443bd;font-size:13px;margin-bottom:2px}
+.astra-tip .go{background:white;color:#39267a;padding:10px 16px;font-weight:500;max-width:36%;white-space:normal}
+.astra-tip .go:hover{background:#39267a;color:white}
+.astra-tip .dismiss{border:none;background:none;color:#625b78;width:34px;height:34px;flex:none;font:24px/1 sans-serif;padding:0;border-radius:50%}
+.astra-tip .dismiss:hover{background:#ddd5f7}
+@media(max-width:750px){
+.astra-tip{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;gap:10px;align-items:start;padding:14px 10px 14px 14px;font-size:14px}
+.astra-tip canvas{width:32px;height:32px}
+.astra-tip .go{grid-column:2/4;justify-self:start;max-width:100%;font-size:14px}
+.astra-tip .dismiss{grid-area:1/3}
+}
 #askAstra{position:relative;display:grid;place-items:center;padding:0;background:none;border:0;cursor:pointer;width:40px;height:40px}
 #askAstra canvas{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 5px #663beb26)}
 #askAstra.fresh:after{content:'';position:absolute;right:-1px;top:-1px;background:#ff722b;border:2px solid var(--pap);border-radius:50%;width:10px;height:10px}
@@ -1874,7 +1889,7 @@ const isCat=h=>h===''||h==='#/'||h.startsWith('#/?');
 // сравнение
 let CMP=(()=>{try{return JSON.parse(localStorage.getItem('pada_cmp')||'[]')}catch(e){return []}})();
 function cmpSave(){try{localStorage.setItem('pada_cmp',JSON.stringify(CMP))}catch(e){}cmpTray()}
-function cmpToggle(n){const i=CMP.indexOf(n);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=4){toast('В сравнении уже 4 шрифта — убери один');return}CMP.push(n)}cmpSave();document.querySelectorAll(`[data-cmp="${CSS.escape(n)}"]`).forEach(b=>b.classList.toggle('on',CMP.includes(n)))}
+function cmpToggle(n){astraHints.hideComparison();const i=CMP.indexOf(n);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=4){toast('В сравнении уже 4 шрифта — убери один');return}CMP.push(n)}cmpSave();document.querySelectorAll(`[data-cmp="${CSS.escape(n)}"]`).forEach(b=>b.classList.toggle('on',CMP.includes(n)))}
 function cmpTray(){let t=document.getElementById('cmpTray');if(!CMP.length||location.hash==='#/compare'){t&&t.remove();return}
  if(!t){t=document.createElement('div');t.id='cmpTray';document.body.appendChild(t)}
  t.innerHTML=`<span class="mono">СРАВНЕНИЕ</span>${CMP.map(n=>{const f=FONTS.find(x=>x[0]===n);return `<button type="button" class="ct" data-x="${esc(n)}" title="Убрать" style="font-family:${f?fam(f):'inherit'}">${esc(n)} ×</button>`}).join('')}<a class="pill dark" href="#/compare">Сравнить${CMP.length>1?' '+CMP.length:''} →</a>`;
@@ -3411,9 +3426,85 @@ function cardHover(g){if(g._ch)return;g._ch=1;let cur=null,t=null,d=null;
  g.addEventListener('mouseover',e=>{const c=e.target.closest('.card');if(!c||c===cur)return;stop();cur=c;const f=FONTS.find(x=>x[0]===c.dataset.n);if(!f)return;
   d=setTimeout(()=>{if(cur!==c)return;loadFont(f).catch(()=>{}).then(()=>{if(cur===c)show(c,f)})},220)});
  g.addEventListener('mouseleave',stop);g.addEventListener('mouseout',e=>{if(cur&&!cur.contains(e.relatedTarget))stop()})}
+// Подсказки живут рядом с действием. В историю просмотров не попадают поисковые запросы.
+const astraHints=(()=>{
+ const seen=new Set(),opened=[];
+ let timer,active,quietUntil=0;
+ const name=k=>'astra_tip_'+k;
+ function clear(){clearTimeout(timer);active?._stop();active?.remove();active=null}
+
+ function offer(host,key,text,action,run,delay=0){
+  clear();
+  if(!host||seen.has(key)||Date.now()<quietUntil||lsGet(name(key),0)>Date.now())return;
+  try{if(sessionStorage.getItem(name(key)))return}catch{}
+  const show=()=>{
+   if(!host.isConnected||document.hidden||document.querySelector('dialog[open]'))return;
+   const tip=document.createElement('aside');
+   tip.className='astra-tip';tip.dataset.reason=key;tip.setAttribute('aria-label','Совет Астры');
+   tip.innerHTML='<canvas aria-hidden="true" width="100" height="100"></canvas><div role="status"><b>Астра</b><div></div></div><button type="button" class="pill go"></button><button type="button" class="dismiss" title="Скрыть этот совет на неделю" aria-label="Скрыть этот совет на неделю">×</button>';
+   tip.querySelector('[role=status] div').textContent=text;
+   const go=tip.querySelector('.go');go.textContent=action;
+   go.onclick=()=>{clear();run()};
+   tip.querySelector('.dismiss').onclick=()=>{lsSet(name(key),Date.now()+7*86400000);clear()};
+   host.after(tip);active=tip;
+   const canvas=tip.querySelector('canvas');
+   window.Astra?.draw(canvas,2,.1,{flat:false});
+   const observer=new IntersectionObserver(entries=>{
+    if(!tip.isConnected||entries.some(e=>e.isIntersecting)){
+     observer.disconnect();
+     if(!tip.isConnected)return;
+     seen.add(key);quietUntil=Date.now()+60000;
+     try{sessionStorage.setItem(name(key),'1')}catch{}
+    }
+   });
+   observer.observe(tip);
+   tip._stop=()=>observer.disconnect();
+  };
+  if(delay)timer=setTimeout(show,delay);else show();
+ }
+ function near(query){
+  const q=query.trim().toLowerCase();
+  if(q.length<4||q.length>48)return;
+  const oneAway=f=>{
+   const n=f[0].toLowerCase();
+   if(Math.abs(q.length-n.length)>1)return false;
+   let i=0;while(i<Math.min(q.length,n.length)&&q[i]===n[i])i++;
+   if(n.length===q.length)return n!==q&&(n.slice(i+1)===q.slice(i+1)||n.slice(i,i+2)===q[i+1]+q[i]&&n.slice(i+2)===q.slice(i+2));
+   return n.length>q.length?n.slice(i+1)===q.slice(i):q.slice(i+1)===n.slice(i);
+  };
+  const hits=FONTS.filter(oneAway);
+  return hits.length===1?hits[0]:null;
+ }
+ function catalogHint(list){
+  clear();
+  const host=document.querySelector('.ctb');
+  if(!host||SET||CATSEL!=='all'||PUR||FMOOD||FLT.vf||FLT.it||Object.keys(CSH).length)return;
+  if(!list.length){
+   const f=near(Q);
+   if(f)offer(host,'typo','Вы искали '+f[0]+'?','Открыть шрифт',()=>{location.hash='#/font/'+slug(f[0])},650);
+  }else if(!Q&&opened.length===2&&!CMP.length){
+   const [x,y]=opened;
+   offer(host,'compare','Показать '+x+' и '+y+' рядом на одной фразе?','Сравнить',()=>{
+    if(CMP.length)return;
+    CMP=[x,y];cmpSave();lsSet('pada_cmpst',{...lsGet('pada_cmpst',{}),mode:'phrase'});location.hash='#/compare';
+   });
+  }
+ }
+ return {
+  visit(f){clear();const i=opened.indexOf(f[0]);if(i>=0)opened.splice(i,1);opened.unshift(f[0]);opened.length=Math.min(2,opened.length)},
+  catalogHint,
+  hideComparison(){if(active?.dataset.reason==='compare')clear()},
+  size(f,v){
+   if(+v>20||!isDisp(f)){clear();return}
+   if(active)return;
+   offer(document.querySelector('#ts').closest('.tctl'),'small','Оставим '+f[0]+' для заголовка? Подберу шрифт для мелкого текста.','Показать пару',()=>document.querySelector('#askAstra').click(),550);
+  }
+ };
+})();
 function renderGrid(list){
  let a=list||FONTS.filter(catFilter);
  if(!list){if(SORT==='best')a=forReader(bestSort(a));if(SORT==='editor'){a=bestSort(a);if(!Q)a=[...a.filter(frontEligible),...a.filter(f=>!frontEligible(f))]};if(SORT==='fresh')a.sort((x,y)=>freshScore(y)-freshScore(x));if(SORT==='az')a.sort((x,y)=>x[0].localeCompare(y[0]));if(SORT==='w')a.sort((x,y)=>y[5]-x[5]);if(SORT==='cat')a.sort((x,y)=>x[1].localeCompare(y[1]))}
+ if(!list)astraHints.catalogHint(a);
  const g=$('#grid');if(!a.length){const on=[CATSEL!=='all'&&CAT[CATSEL],SET&&(SETS.find(x=>x[0]===SET)||[])[1],PUR&&(PURS.find(x=>x[0]===PUR)||[])[1],FMOOD&&(FMOODS.find(x=>x[0]===FMOOD)||[])[1],Object.keys(CSH).length&&'пропорции',FLT.vf&&'VF',FLT.it&&'курсив',Q&&'«'+esc(Q)+'»'].filter(Boolean);g.className='grid';g.innerHTML=`<div class="empty">На этом участке неба пока пусто${on.length?`<small>Одновременно включено: ${on.join(' + ')}. Таких шрифтов нет.</small><button type="button" class="pill dark" id="eRst">Сбросить фильтры</button>`:''}</div>`;const r=$('#eRst');if(r)r.onclick=()=>{CATSEL='all';SET='';PUR='';FMOOD='';FLT={vf:false,it:false};Q='';const qi=$('#q');if(qi)qi.value='';const cx=$('#cshx');if(Object.keys(CSH).length&&cx)cx.click();CSH={};refreshCat(true)};return}
  g.className='grid v-'+VIEW;g.innerHTML=a.map(cardHTML).join('');cardHover(g);
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const f=FONTS.find(x=>x[0]===e.target.dataset.n);const poster=()=>{const t=e.target.closest('.card')?.querySelector('.ctile');if(t&&!t._d){t._d=1;const k=F;F=f;const tp=R(dirOf(f).fit.filter(x=>TPL_BY_SLOT.r45.includes(x)&&ruleOk(x,(PHRASE||DEF).length)))||'glyph';compose(t,f,tp,dirPal(false,[]));F=k}};const pv=e.target.querySelector('.pv');loadFont(f).then(()=>{pv&&pv.classList.add('ld');poster()}).catch(()=>{pv&&pv.classList.add('ld');poster()})}),{rootMargin:'300px'});
@@ -3523,7 +3614,7 @@ function mountProof(f){
  return ()=>render('type');
 }
 function fontPage(f){
- rememberFont(f);
+ rememberFont(f);astraHints.visit(f);
  F=f;const ws=weightsOf(f),vf=isVF(f);const gl=f[7]?`${REPO}#/font/${f[7]}`:`https://fonts.google.com/specimen/${f[0].replace(/ /g,'+')}`;
  app.innerHTML=`<div class="wrap"><a class="backb" href="${BACKH||'#/'}" id="backb"><span aria-hidden="true">←</span> ${backLbl(BACKH)}</a><div class="fp">
  <aside class="side"><div class="box"><div class="n" style="font-family:${fam(f)}">${esc(f[0])}</div><small>${CAT[f[1]]} · ${f[5]} ${plural(f[5])}</small>${(ws.length>1||hasItalic(f))?`<div class="fsw" id="fsw" aria-label="Начертание"><span class="mono">НАЧЕРТАНИЕ — МЕНЯЕТ ТЕСТЕР И БУКВЫ</span><div>${ws.map(w=>`<button type="button" data-sw="${w[0]}" class="${w[0]===baseW(f)?'on':''}" title="${w[0]} · ${w[1]}" style="font-family:${fam(f)};font-weight:${w[0]}">${w[1]}</button>`).join('')}${hasItalic(f)?`<button type="button" data-si="1" title="Курсив" style="font-family:${fam(f)};font-style:italic">Курсив</button>`:''}</div></div>`:''}${basedHTML(f)}${featHTML(f)}<div class="lic ${licInfo(f).ok?'':'lq'}">● ${licInfo(f).ok?licInfo(f).b+' · ':''}${esc(f[10]||'SIL OFL 1.1')}</div><a class="pill lt" href="${gl}" target="_blank" rel="noopener" data-dl="1">Скачать</a><button class="pill" type="button" data-tg="1" style="background:rgba(241,239,234,.14);color:var(--pap)">✈ Отправить в Telegram</button></div>
@@ -3605,7 +3696,7 @@ function fontPage(f){
  $('#sa').onclick=()=>{shuffle2('all');drawTiles()};$('#sp').onclick=()=>{shuffle2('pal');drawTiles()};
  // тестер
  const to=$('#tout');const bind=(id,fn)=>{const e=$('#'+id);if(e)e.oninput=()=>fn(e.value)};
- bind('ts',v=>{to.style.fontSize=v+'px';$('#tsv').textContent=v});const tfv=()=>{const w=$('#tw'),d=$('#twd');to.style.fontVariationSettings=[w?`'wght' ${w.value}`:'',d?`'wdth' ${d.value}`:''].filter(Boolean).join(', ')||'normal'};
+ bind('ts',v=>{astraHints.size(f,v);to.style.fontSize=v+'px';$('#tsv').textContent=v});const tfv=()=>{const w=$('#tw'),d=$('#twd');to.style.fontVariationSettings=[w?`'wght' ${w.value}`:'',d?`'wdth' ${d.value}`:''].filter(Boolean).join(', ')||'normal'};
  {const fp=document.getElementById('fpairs');if(fp)pairWire(fp)}
  $('#vtz').onclick=e=>{e.preventDefault();const on=$('#vtalk').classList.toggle('zone');e.currentTarget.textContent=on?'Скрыть поля':'Безопасная зона'};
  bind('tw',v=>{to.style.fontWeight=v;tfv();$('#twv').textContent=v});
