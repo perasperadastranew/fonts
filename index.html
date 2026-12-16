@@ -529,6 +529,8 @@ body:has(#qv.on) #tourAsk{display:none}
 .qp .qabc{font-size:22px;line-height:1.45;background:var(--wh);border-radius:16px;padding:14px 16px;overflow-wrap:anywhere}.qp .qgo{text-align:center;margin-top:4px}
 .grid .cv-phrase .pv.wideWords:not(.scv),.qp .wideWords{display:flex;flex-direction:column;gap:4px;white-space:normal;min-width:0}
 .grid .cv-phrase .pv.wideWords{text-align:center}
+.grid .cv-phrase .pv.roomy{margin-inline:-6px}
+.grid .cv-phrase .pv.roomy.wideWords{gap:1px}
 .wideWords>span{display:block;white-space:nowrap;padding-block:.28em;margin-block:-.15em -.22em;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;hyphens:none}
 .qp .wideQuick{background:var(--wh);border-radius:20px;padding:16px;flex:none;min-width:0}
 @media(max-width:380px){.qp .wideQuick{margin-inline:-12px}}
@@ -3689,7 +3691,9 @@ const cardFit=(()=>{
  let frame=0;
  const ctx=document.createElement('canvas').getContext('2d');
  function fit(el){
-  const style=getComputedStyle(el),space=el.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-3;
+  const style=getComputedStyle(el);
+  // Measure the normal column even after borrowing space from its margins.
+  const space=el.clientWidth+parseFloat(style.marginLeft)+parseFloat(style.marginRight)-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)-3;
   if(space<1)return;
   const initial=parseFloat(style.fontSize),upper=style.textTransform==='uppercase';
   ctx.font=style.fontStyle+' '+style.fontWeight+' 100px '+style.fontFamily;
@@ -3731,6 +3735,13 @@ const cardFit=(()=>{
     }
    }
   }
+  // For short mobile samples do not shrink every line to fit one long word.
+  if(!demo&&size<24&&lines.length>=2&&lines.length<=6&&matchMedia('(max-width:900px)').matches){
+   const rows=wideLayout(el,lines,space+15,Math.min(initial,34));
+   if(rows.every(row=>row.size>=12&&width(row.word)*row.size/100<=space+12)){
+    return {rows,roomy:true};
+   }
+  }
   // Prefer one extra line to a tiny sample. Keep long, indivisible input readable.
   size=Math.max(12,Math.floor(size*10)/10);
   let leading=1.13;
@@ -3750,10 +3761,13 @@ const cardFit=(()=>{
   const sizes=nodes.map(fit);
   nodes.forEach((el,i)=>{
    const result=sizes[i];if(!result)return;
+   el.classList.toggle('roomy',!!result.roomy);
+   el.classList.toggle('wideWords',!!result.rows);
    if(result.rows){
-    el.classList.add('wideWords');writeWide(el,result.rows);return;
+    el.style.removeProperty('line-height');
+    writeWide(el,result.rows);return;
    }
-   if(el.textContent!==result.text)el.textContent=result.text;
+   if(el.childElementCount||el.textContent!==result.text)el.textContent=result.text;
    el.style.fontSize=result.size+'px';el.style.lineHeight=result.leading.toFixed(3);
   });
  }
