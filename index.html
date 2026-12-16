@@ -1072,10 +1072,10 @@ use(p){const w=heavyW(F);const ws=words();
  <div style="display:grid;grid-template-rows:1fr 1fr;gap:1.2cqw">
  <div style="border:.2cqw solid ${p[2]};padding:4cqmin;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:${ff()};font-size:4cqmin">Карточка товара</span><span style="font-family:${ff()};font-weight:${lightW(F)};font-size:min(15cqmin,calc(((100cqw - 3.6cqw) * .435 - 8.4cqmin) * ${(100/tw100('1 490 ₽',lightW(F))).toFixed(4)}));line-height:1;white-space:nowrap">1 490 ₽</span></div>
  <div style="background:${p[2]};color:${p[1]};padding:4cqmin;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:${ff()};font-weight:${w};font-size:${hSize(ws.slice(-2).join(' '),w,8,'(100cqw - 3.6cqw) * .435 - 8.4cqmin')};line-height:1">${esc(ws.slice(-2).join(' '))}</span><span style="font-family:${tf()};font-size:3.2cqmin">Обложка рилс · @perasperaschool</span></div></div></div>`}},
-plaque(p){const ws=nb(words().join(' ')).split(/ +/);/* в плашку — самое длинное слово, не предлог */const k=ws.length<2?0:ws.reduce((m,x,i)=>x.replace(/[^\p{L}\p{N}]/gu,'').length>ws[m].replace(/[^\p{L}\p{N}]/gu,'').length?i:m,ws.length>2?1:0);const w=baseW(F);const pz=fitPx([[ws.join(' '),0]],w,CW*.2,CW*.86,CH-CW*.24,1.1)/CW*100;
+plaque(p){const ws=nb(words().join(' ')).split(/ +/);/* в плашку — самое длинное слово, не предлог */const k=ws.length<2?0:ws.reduce((m,x,i)=>x.replace(/[^\p{L}\p{N}]/gu,'').length>ws[m].replace(/[^\p{L}\p{N}]/gu,'').length?i:m,ws.length>2?1:0);const w=baseW(F);const lh=inkLeading(ws.join(''),w,1.3,.24);const pz=fitPx([[ws.join(' '),0]],w,CW*.2,CW*.755,CH-CW*.24,lh)/CW*100;
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:5cqw;display:flex;flex-direction:column;justify-content:space-between">
  <div style="display:flex;justify-content:space-between;font:1.6cqw 'JetBrains Mono';letter-spacing:.06em;text-transform:uppercase;opacity:.8"><span>[ ${esc(CAT[F[1]])} ]</span><span>[ ${esc(F[0])} ]</span></div>
- <div data-box style="flex:1;min-height:0;overflow:hidden;align-content:center;text-wrap:balance;font-family:${ff()};font-weight:${w};font-size:${pz.toFixed(2)}cqw;line-height:1.32;letter-spacing:-.02em">${ws.map((x,i)=>i===k?`<span style="background:${accFill(p)};color:${onA([0,p[1],p[2],accFill(p)])};padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone">${esc(x)}</span>`:esc(x)).join(' ')}</div>
+ <div data-box style="flex:1;min-height:0;overflow:hidden;align-content:center;text-wrap:balance;font-family:${ff()};font-weight:${w};font-size:${pz.toFixed(2)}cqw;line-height:${lh};padding:1cqw 6cqw;letter-spacing:-.02em">${ws.map((x,i)=>i===k?`<span style="display:inline-block;vertical-align:top;white-space:nowrap;line-height:${lh};background:${accFill(p)};color:${onA([0,p[1],p[2],accFill(p)])};padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone"><span style="display:block;translate:0 ${inkShift(x,w)}em">${esc(x)}</span></span>`:`<span style="display:inline-block;vertical-align:top;translate:0 ${inkShift(x,w)}em">${esc(x)}</span>`).join(' ')}</div>
  <div></div></div>`}},
 catalogcard(p){const f=weightsOf(F);const stages=['СТАРТ','ОРБИТА','СТЫКОВКА','ПОСАДКА'];const st={'Акцидентный':0,'Гротеск':1,'Антиква':2,'Моно':3,'Рукописный':1}[F[1]]??0;const ws=words();
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:4cqw;font-family:${ff()};display:flex;flex-direction:column;gap:2cqw">
@@ -1156,7 +1156,14 @@ function opticalSpace(root){root.querySelectorAll('.lww').forEach(el=>{const S=1
   const cl=(v)=>Math.max(-.12,Math.min(.12,v/S/p.e)).toFixed(3)+'em';
   if(i>0){const g=junction(parts[i-1].pr,p.pr,S);if(g!=null)p.el.style.marginLeft=cl(tgt-g)}
   if(i+1<parts.length&&!parts[i+1].el){const g=junction(p.pr,parts[i+1].pr,S);if(g!=null)p.el.style.marginRight=cl(tgt-g)}}})}
-function fitCoverText(root){if(root.dataset.layout==='plaque')fitBoxes(root);root.querySelectorAll('[data-fit]').forEach(el=>{const P=el.parentElement,cs=getComputedStyle(P);const W=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const H=P.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const n=P.querySelectorAll(':scope>[data-fit]').length;el.style.fontSize='100px';const w=el.scrollWidth||1;el.style.fontSize=Math.max(8,Math.min(100*W/w*0.995,H/n/1.04))+'px'});const ps=new Set([...root.querySelectorAll('[data-fit]')].map(e=>e.parentElement));ps.forEach(P=>{for(let k=0;k<6&&P.scrollHeight>P.clientHeight+2;k++){const f=P.clientHeight/P.scrollHeight;P.querySelectorAll(':scope>[data-fit]').forEach(e=>e.style.fontSize=parseFloat(e.style.fontSize)*f*0.98+'px')}})}
+function fitCoverRows(root){
+ for(const row of root.querySelectorAll('[data-cover-row]')){
+  for(let i=0;i<3&&row.clientWidth&&row.scrollWidth>row.clientWidth+1;i++){
+   row.style.fontSize=(parseFloat(getComputedStyle(row).fontSize)*row.clientWidth/row.scrollWidth*.97)+'px'
+  }
+ }
+}
+function fitCoverText(root){fitCoverRows(root);if(root.dataset.layout==='plaque')fitBoxes(root);root.querySelectorAll('[data-fit]').forEach(el=>{const P=el.parentElement,cs=getComputedStyle(P);const W=P.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);const H=P.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);const n=P.querySelectorAll(':scope>[data-fit]').length;el.style.fontSize='100px';const w=el.scrollWidth||1;el.style.fontSize=Math.max(8,Math.min(100*W/w*0.995,H/n/1.04))+'px'});const ps=new Set([...root.querySelectorAll('[data-fit]')].map(e=>e.parentElement));ps.forEach(P=>{for(let k=0;k<6&&P.scrollHeight>P.clientHeight+2;k++){const f=P.clientHeight/P.scrollHeight;P.querySelectorAll(':scope>[data-fit]').forEach(e=>e.style.fontSize=parseFloat(e.style.fontSize)*f*0.98+'px')}})}
 function annotate(root,p){const box=root.querySelector('[data-ann]');if(!box)return;const art=root.querySelector('.art');const ar=art.getBoundingClientRect();
  const sp=[...box.querySelectorAll('span')].filter(s=>/\S/.test(s.textContent));
  let picks=[];const pri=sp.filter(s=>NOTES[s.textContent]);const rest=sp.filter(s=>!NOTES[s.textContent]&&/[а-яё]/i.test(s.textContent));
@@ -1365,30 +1372,30 @@ Object.assign(T,{
 editorial(p){const ph=phrase();const w=baseW(F),lw=airW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;const port=!cov&&CH>CW*1.05;
  /* сверху мелкая сетка текста с крестами на пересечениях, ниже — крупный тонкий заголовок и одна строка подписи; середина пустая */
  const ss=BODY.split('. ');const col=t=>`<p style="margin:0;text-wrap:pretty">${esc(t)}.</p>`;
- const ez=fitPx([[ph,0]],lw,CH*.24,CW-14*cm,CH*(cov?.3:.36),1);
+ const lh=inkLeading(ph,lw,1.04);const ez=fitPx([[ph,0]],lw,CH*.24,CW-16*cm,CH*.38,lh);
  const X=(l,t)=>`<span style="position:absolute;left:${l};top:${t};transform:translate(-50%,-50%);font:300 2.4cqmin ${MONO};color:${muted(p)}">+</span>`;
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
  ${X('7cqmin','6cqmin')}${X('50%','6cqmin')}${X('calc(100% - 7cqmin)','6cqmin')}${X('7cqmin',cov?'calc(83cqh)':'calc(100% - 6cqmin)')}${X('calc(100% - 7cqmin)',cov?'calc(83cqh)':'calc(100% - 6cqmin)')}
- <div style="position:absolute;left:7cqmin;right:7cqmin;top:10cqmin;display:grid;grid-template-columns:${port?'1fr 1fr':'1fr 1fr 1fr'};gap:4cqmin;font-family:${tf()};font-weight:${tfw(w)};font-size:1.9cqmin;line-height:1.45;color:${muted(p)}">
+ <div style="position:absolute;left:7cqmin;right:7cqmin;top:10cqmin;display:grid;grid-template-columns:${port?'1fr 1fr':'1fr 1fr 1fr'};gap:4cqmin;font-family:'Golos Text',sans-serif;font-size:1.9cqmin;line-height:1.45;color:${muted(p)}">
   <p style="margin:0;font:500 1.9cqmin ${MONO};letter-spacing:.08em;text-transform:uppercase;color:${p[2]}">${esc(F[0])}<br>${esc(CAT[F[1]])}</p>${col(ss[0])}${port?'':col(ss[1])}</div>
- <div style="position:absolute;left:7cqmin;right:7cqmin;bottom:${cov?'24cqh':'16cqmin'};font-family:${ff()};font-weight:${lw};font-size:${(ez/cm).toFixed(2)}cqmin;line-height:1;letter-spacing:-.035em;text-wrap:balance">${esc(ph)}</div>
- <div style="position:absolute;left:7cqmin;bottom:${cov?'18cqh':'6cqmin'};display:flex;align-items:flex-start;gap:1.6cqmin;max-width:${port?'86%':'56%'};font-family:${tf()};font-weight:${tfw(w)};font-size:2.1cqmin;line-height:1.4;color:${p[2]};text-wrap:pretty"><i style="flex:none;width:1.6cqmin;height:1.6cqmin;margin-top:.5cqmin;background:${accFill(p)}"></i>${esc(ss[2]||'')}</div></div>`}},
+ <div style="position:absolute;left:7cqmin;right:7cqmin;bottom:24cqh;font-family:${ff()};font-weight:${lw};font-size:${(ez/cm).toFixed(2)}cqmin;line-height:${lh};letter-spacing:-.035em;text-wrap:balance">${esc(ph)}</div>
+ <div style="position:absolute;left:7cqmin;bottom:8cqh;display:flex;align-items:flex-start;gap:1.6cqmin;max-width:${port?'86%':'56%'};font-family:'Golos Text',sans-serif;font-size:2.1cqmin;line-height:1.4;color:${p[2]};text-wrap:pretty"><i style="flex:none;width:1.6cqmin;height:1.6cqmin;margin-top:.5cqmin;background:${accFill(p)}"></i>${esc(ss[2]||'')}</div></div>`}},
 quiet(p){const ph=phrase();const hw=heavyW(F),w=baseW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;
  /* тишина (реф «Thank you», красное поле с эмблемой): почти пустое поле, фраза по центру среднего кегля, мелкие подписи сверху и снизу */
- const z=fitPx([[ph,0]],hw,CH*.13,CW*.62,CH*.3,1.02);const s0=BODY.split('. ')[0];
+ const lh=inkLeading(ph,hw,1.1,.16);const z=fitPx([[ph,0]],hw,CH*.13,CW*.62,CH*.3,lh);const s0=BODY.split('. ')[0];
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
- <div style="position:absolute;left:0;right:0;top:${cov?'30%':'50%'};transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3.4cqmin;text-align:center;padding:0 10cqmin">
+ <div style="position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:3.4cqmin;text-align:center;padding:0 10cqmin">
   <div style="font:500 1.9cqmin ${MONO};letter-spacing:.14em;text-transform:uppercase;color:${muted(p)}">${esc(F[0])}</div>
-  <div style="font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:1.02;letter-spacing:-.02em;text-wrap:balance">${esc(ph)}</div>
+  <div style="translate:0 ${inkShift(ph,hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh};letter-spacing:-.02em;text-wrap:balance">${esc(ph)}</div>
   <div style="width:9cqmin;height:1px;background:${p[2]}"></div>
   <div style="font-family:${tf()};font-weight:${tfw(w)};font-size:2.1cqmin;line-height:1.45;color:${muted(p)};max-width:42ch;text-wrap:balance">${esc(s0)}.</div></div>
  <i style="position:absolute;left:50%;bottom:${cov?'18cqh':'6cqmin'};width:1.4cqmin;height:1.4cqmin;margin-left:-.7cqmin;background:${accFill(p)}"></i></div>`}},
 archive(p){const ph=phrase();const lw=airW(F),w=baseW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;const port=!cov&&CH>CW*1.05;
  /* архив (реф «Case is in the archive ©2015»): тонкие прописные справа сверху, под ними узкий абзац; левый низ — год; остальное пусто */
- const bw=port?CW-14*cm:CW*.52;const z=fitPx([[ph,0]],lw,CH*.14,bw,CH*.36,1,1);const ss=BODY.split('. ');
+ const bw=port?CW-14*cm:CW*.52;const lh=inkLeading(ph.toUpperCase(),lw,1.09);const z=fitPx([[ph,0]],lw,CH*.14,bw*.95,CH*.31,lh,1);const ss=BODY.split('. ');
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
  <div style="position:absolute;right:7cqmin;top:7cqmin;width:${(bw/cm).toFixed(1)}cqmin;display:flex;flex-direction:column;align-items:flex-end;gap:2.6cqmin">
-  <div style="text-align:right;font-family:${ff()};font-weight:${lw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:.98;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance">${esc(ph)}</div>
+  <div style="text-align:right;translate:0 ${inkShift(ph.toUpperCase(),lw).toFixed(3)}em;font-family:${ff()};font-weight:${lw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh};letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance">${esc(ph)}</div>
   <div style="width:${port?'70%':'46%'};font-family:${tf()};font-weight:${tfw(w)};font-size:1.9cqmin;line-height:1.5;color:${muted(p)};text-wrap:pretty">${esc(ss[0])}. ${esc(ss[1]||'')}.</div></div>
  <div style="position:absolute;left:7cqmin;bottom:${cov?'18cqh':'6cqmin'};display:flex;align-items:center;gap:1.6cqmin;font:500 1.9cqmin ${MONO};letter-spacing:.1em;text-transform:uppercase"><i style="width:1.4cqmin;height:1.4cqmin;background:${accFill(p)}"></i>${esc(F[0])} ©2026</div>
  <div style="position:absolute;right:7cqmin;bottom:${cov?'18cqh':'6cqmin'};font:400 3cqmin ${MONO};color:${muted(p)}">↓</div></div>`}},
@@ -1396,34 +1403,34 @@ quote(p){const hw=heavyW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;
  /* цитата во весь лист (реф «They'll be here till they die»): каждая строка подогнана под ширину, прописные, вплотную */
  const n=ws.length,L=n<=2?n:n<=4?2:n<=7?3:4;const lines=[];for(let i=0;i<L;i++)lines.push(ws.slice(Math.round(i*n/L),Math.round((i+1)*n/L)).join(' '));
  lines[0]='«'+lines[0];lines[L-1]+='»';const aw=CW-12*cm,ah=CH*(cov?.62:.8)-6*cm;
- let zs=lines.map(l=>Math.min(aw*100/tw100(l,hw),CH*.34));const tot=zs.reduce((a,z)=>a+z*.9,0);if(tot>ah)zs=zs.map(z=>z*ah/tot);
+ const lh=inkLeading(lines.join(""),hw,.95); let zs=lines.map(l=>Math.min(aw*93/tw100(l,hw),CH*.34));const tot=zs.reduce((a,z)=>a+z*lh,0);if(tot>ah)zs=zs.map(z=>z*ah/tot);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
  ${meta(p,esc(F[0]),esc(CAT[F[1]]))}
- <div style="position:absolute;left:6cqmin;right:6cqmin;top:${cov?'10cqmin':'50%'};${cov?'':'transform:translateY(-46%);'}font-family:${ff()};font-weight:${hw};line-height:.9;letter-spacing:-.01em">${lines.map((l,i)=>`<div style="font-size:${(zs[i]/cm).toFixed(2)}cqmin;white-space:nowrap">${esc(l)}</div>`).join('')}</div>
+ <div style="position:absolute;left:6cqmin;right:6cqmin;top:${cov?'10cqmin':'50%'};${cov?'':'transform:translateY(-46%);'}font-family:${ff()};font-weight:${hw};line-height:${lh};letter-spacing:-.01em">${lines.map((l,i)=>`<div style="font-size:${(zs[i]/cm).toFixed(2)}cqmin;white-space:nowrap">${esc(l)}</div>`).join('')}</div>
  <i style="position:absolute;right:7cqmin;bottom:${cov?'18cqh':'6cqmin'};width:1.6cqmin;height:1.6cqmin;background:${accFill(p)}"></i></div>`}},
 slog(p){const hw=heavyW(F),w=baseW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;const port=!cov&&CH>CW*1.05;
  /* слово по слогам (рефы «FRUS/TRA/TION», «PER/HAPS»): самое длинное слово фразы режется на части, каждая — во всю ширину; сбоку узкая колонка */
  const ws=phrase().split(/[\s ]+/).filter(Boolean);const big=ws.reduce((a,x)=>x.replace(/[^\p{L}]/gu,'').length>a.replace(/[^\p{L}]/gu,'').length?x:a,ws[0]).replace(/[«»"!?.,:]/g,'').toUpperCase();
  const k=big.length<=8?2:big.length<=12?3:4;const V='АЕЁИОУЫЭЮЯAEIOUY';const cuts=[];for(let i=1;i<k;i++){const ideal=Math.round(i*big.length/k);let best=ideal,bd=99;for(let j=2;j<=big.length-2;j++){const ok=V.includes(big[j-1])&&!V.includes(big[j])||(!V.includes(big[j-1])&&!V.includes(big[j])&&V.includes(big[j-2]||''));if(ok&&Math.abs(j-ideal)<bd&&(!cuts.length||j>cuts[cuts.length-1]+1)){bd=Math.abs(j-ideal);best=j}}cuts.push(best)}const parts=[];let pv=0;for(const c of [...cuts,big.length]){parts.push(big.slice(pv,c));pv=c}
- const side=port?0:CW*.24;const aw=CW-11*cm-side,ah=CH-(cov?CH*.17:0)-8*cm;
- let zs=parts.map(x=>Math.min(aw*100/tw100(x,hw),ah/k/.94));const tot=zs.reduce((a,z)=>a+z*.94,0);if(tot>ah)zs=zs.map(z=>z*ah/tot);
+ const side=port?0:CW*.24;const aw=CW-14*cm-side,ah=CH-(cov?CH*.17:0)-18*cm;
+ const lh=inkLeading(parts.join(""),hw,.99); let zs=parts.map(x=>Math.min(aw*100/tw100(x,hw),ah/k/lh));const tot=zs.reduce((a,z)=>a+z*lh,0);if(tot>ah)zs=zs.map(z=>z*ah/tot);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
- <div style="position:absolute;left:5cqmin;top:${cov?'4cqmin':'50%'};${cov?'':'transform:translateY(-50%);'}font-family:${ff()};font-weight:${hw};line-height:.94;letter-spacing:-.02em">${parts.map((x,i)=>`<div style="font-size:${(zs[i]/cm).toFixed(2)}cqmin;white-space:nowrap">${esc(x)}</div>`).join('')}</div>
+ <div style="position:absolute;left:7cqmin;top:${cov?'8cqmin':port?'46%':'50%'};${cov?'':'transform:translateY(-50%);'}translate:0 ${inkShift(big,hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};line-height:${lh};letter-spacing:-.02em">${parts.map((x,i)=>`<div style="font-size:${(zs[i]/cm).toFixed(2)}cqmin;white-space:nowrap">${esc(x)}</div>`).join('')}</div>
  ${port?`<div style="position:absolute;left:7cqmin;right:7cqmin;bottom:6cqmin;font:500 2cqmin ${MONO};letter-spacing:.1em;text-transform:uppercase;color:${muted(p)};display:flex;justify-content:space-between"><span>${esc(F[0])}</span><span>${esc(phrase())}</span></div>`
  :`<div style="position:absolute;right:6cqmin;top:6cqmin;bottom:${cov?'18cqh':'6cqmin'};width:${(side/cm-4).toFixed(1)}cqmin;display:flex;flex-direction:column;justify-content:space-between;border-left:1px solid ${p[2]};padding-left:2.4cqmin">
-  <div style="font:500 1.9cqmin ${MONO};letter-spacing:.1em;text-transform:uppercase">${esc(F[0])}</div>
-  <div style="font-family:${ff()};font-weight:${w};font-size:2.8cqmin;line-height:1.15;text-wrap:balance">${esc(phrase())}</div>
+  <div style="overflow-wrap:anywhere;font:500 1.9cqmin ${MONO};letter-spacing:.1em;text-transform:uppercase">${esc(F[0])}</div>
+  <div style="font-family:${ff()};font-weight:${w};font-size:${posterSize(phrase().split(/ +/),w,2.8,side/cm-7)}cqmin;line-height:1.28;text-wrap:balance">${esc(phrase())}</div>
   <i style="width:1.6cqmin;height:1.6cqmin;background:${accFill(p)}"></i></div>`}</div>`}},
 afisha(p){const hw=heavyW(F),w=baseW(F),lw=airW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;const ph=phrase();
  /* афиша (реф «Babylon · Paris showroom · FW24»): сверху таблица события шрифтом в один кегль, внизу гигантские цифры во всю ширину */
  const rows=[['12.04','19:00'],['Планетарий','Москва'],['Вход','свободный']];const aw=CW-14*cm;
- const yr='2026';const zy=Math.min(aw*100/tw100(yr,lw),CH*(cov?.3:.42));const zr=Math.min(5.4*cm,aw*.46*100/Math.max(...rows.flat().map(x=>tw100(x,w))));
- const zh=fitPx([[ph,0]],hw,zr*1.7,aw,CH*.22,1);
+ const yr='2026';const zy=Math.min(aw*100/tw100(yr,lw),CH*(cov?.21:.28)/inkLeading(yr,lw));const zr=Math.min(5.4*cm,aw*.46*100/Math.max(...rows.flat().map(x=>tw100(x,w))));
+ const zh=fitPx([[ph,0]],hw,zr*1.7,aw,CH*.18,1.14);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
  <div style="position:absolute;left:7cqmin;right:7cqmin;top:6cqmin;font-family:${ff()};font-weight:${w};font-size:${(zr/cm).toFixed(2)}cqmin;line-height:1.08">
-  <div style="font-weight:${hw};font-size:${(zh/cm).toFixed(2)}cqmin;line-height:1;margin-bottom:2.2cqmin;text-wrap:balance">${esc(ph)}</div>
+  <div style="font-weight:${hw};font-size:${(zh/cm).toFixed(2)}cqmin;line-height:${inkLeading(ph,hw,1.14)};margin-bottom:2.2cqmin;text-wrap:balance">${esc(ph)}</div>
   ${rows.map(r=>`<div style="display:flex;justify-content:space-between;border-top:1px solid ${p[2]};padding-top:.25em">${r.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div>
- <div style="position:absolute;left:6cqmin;bottom:${cov?'17cqh':'5cqmin'};font-family:${ff()};font-weight:${lw};font-size:${(zy/cm).toFixed(2)}cqmin;line-height:.8;letter-spacing:-.04em;white-space:nowrap">${yr}</div>
+ <div style="position:absolute;left:6cqmin;bottom:${cov?'17cqh':'5cqmin'};font-family:${ff()};font-weight:${lw};font-size:${(zy/cm).toFixed(2)}cqmin;line-height:1.1;letter-spacing:-.04em;white-space:nowrap">${yr}</div>
  <i style="position:absolute;right:7cqmin;bottom:${cov?'18cqh':'6cqmin'};width:1.6cqmin;height:1.6cqmin;background:${accFill(p)}"></i></div>`}},
 light(p){const hw=heavyW(F),w=baseW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;const ph=phrase();
  /* прожектор: луч сверху, фраза внизу, последняя строка тает в темноте */
@@ -1446,11 +1453,11 @@ cut(p){const hw=heavyW(F),w=baseW(F),lw=airW(F);const cov=window.COVER;const cm=
 stack(p){const hw=heavyW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;const ws=nb(phrase()).toUpperCase().split(/ +/).filter(Boolean);
  /* стопка: строки во всю ширину вплотную; последняя строка отражена ниже и растворяется */
  const n=ws.length,L=n<=2?n:n<=5?2:3;const lines=[];for(let i=0;i<L;i++)lines.push(ws.slice(Math.round(i*n/L),Math.round((i+1)*n/L)).join(' '));
- const aw=CW-12*cm,ah=CH*(cov?.5:.6);let zs=lines.map(l=>aw*100/tw100(l,hw));const tot=zs.reduce((a,z)=>a+z*.86,0)+zs[L-1]*.5;if(tot>ah)zs=zs.map(z=>z*ah/tot);
+ const lh=inkLeading(lines.join(""),hw,.96); const aw=CW-12*cm,ah=CH*(cov?.5:.6);let zs=lines.map(l=>aw*92/tw100(l,hw));const tot=zs.reduce((a,z)=>a+z*lh,0)+zs[L-1]*lh*.7;if(tot>ah)zs=zs.map(z=>z*ah/tot);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
- <div style="position:absolute;left:6cqmin;right:6cqmin;top:${cov?'8cqmin':'10cqmin'};font-family:${ff()};font-weight:${hw};line-height:.86;letter-spacing:-.01em">
-  ${lines.map((l,i)=>`<div style="font-size:${(zs[i]/cm).toFixed(2)}cqmin;white-space:nowrap">${esc(l)}</div>`).join('')}
-  <div style="font-size:${(zs[L-1]/cm).toFixed(2)}cqmin;white-space:nowrap;transform:scaleY(-1);margin-top:.04em;color:${muted(p)};-webkit-mask-image:linear-gradient(transparent 20%,rgba(0,0,0,.6));mask-image:linear-gradient(transparent 20%,rgba(0,0,0,.6))">${esc(lines[L-1])}</div></div>
+ <div style="position:absolute;left:6cqmin;right:6cqmin;top:${cov?'8cqmin':'10cqmin'};font-family:${ff()};font-weight:${hw};line-height:${lh};letter-spacing:-.01em">
+  ${lines.map((l,i)=>`<div data-cover-row style="font-size:${(zs[i]/cm).toFixed(2)}cqmin;white-space:nowrap">${esc(l)}</div>`).join('')}
+  <div data-cover-row style="font-size:${(zs[L-1]/cm).toFixed(2)}cqmin;white-space:nowrap;transform:scaleY(-1);margin-top:.04em;color:${muted(p)};-webkit-mask-image:linear-gradient(transparent 20%,rgba(0,0,0,.6));mask-image:linear-gradient(transparent 20%,rgba(0,0,0,.6))">${esc(lines[L-1])}</div></div>
  <div style="position:absolute;left:6cqmin;right:6cqmin;bottom:${cov?'18cqh':'6cqmin'};display:flex;justify-content:space-between;align-items:center;font:500 2cqmin ${MONO};letter-spacing:.1em;text-transform:uppercase;color:${muted(p)}"><span>${esc(F[0])}</span><i style="width:1.6cqmin;height:1.6cqmin;background:${accFill(p)}"></i><span>${esc(CAT[F[1]])}</span></div></div>`}},
 lineup(p){const cov=window.COVER;const cm=Math.min(CW,CH)/100;let ws=weightsOf(F);
  /* состав: строки-начертания как лайн-ап фестиваля, каждая — своим весом, во всю ширину */
@@ -1471,29 +1478,29 @@ nav(p){const w=baseW(F),lw=airW(F);const cov=window.COVER;const cm=Math.min(CW,C
  <div style="position:absolute;right:7cqmin;bottom:${cov?'18cqh':'6cqmin'};font:500 2cqmin ${MONO};letter-spacing:.1em;color:${muted(p)}">+</div></div>`}},
 corners(p){const hw=heavyW(F),w=baseW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;
  /* углы: крупные числа по верхним углам, между ними строки-данные; внизу фраза узким центрированным блоком */
- const zn=Math.min(CW*.3*100/tw100('20',hw),CH*.16);const ss=BODY.split('. ');
+ const zn=Math.min(CW*.24*100/Math.max(...['12','20','26'].map(x=>tw100(x,hw))),CH*.143);const ss=BODY.split('. ');
  const row=t=>`<div style="display:flex;gap:1.4cqmin"><span>—</span><span>${esc(t)}</span></div>`;
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
- <div style="position:absolute;left:6cqmin;top:8cqmin;font-family:${ff()};font-weight:${hw};font-size:${(zn/cm).toFixed(1)}cqmin;line-height:.82;letter-spacing:-.03em">12</div>
- <div style="position:absolute;right:6cqmin;top:8cqmin;text-align:right;font-family:${ff()};font-weight:${hw};font-size:${(zn/cm).toFixed(1)}cqmin;line-height:.82;letter-spacing:-.03em">20<br>26</div>
+ <div style="position:absolute;left:6cqmin;top:8cqmin;font-family:${ff()};font-weight:${hw};font-size:${(zn/cm).toFixed(1)}cqmin;line-height:${inkLeading("2026",hw,1.07)};letter-spacing:-.03em">12</div>
+ <div style="position:absolute;right:6cqmin;top:8cqmin;text-align:right;font-family:${ff()};font-weight:${hw};font-size:${(zn/cm).toFixed(1)}cqmin;line-height:${inkLeading("2026",hw,1.07)};letter-spacing:-.03em">20<br>26</div>
  <div style="position:absolute;left:calc(9cqmin + ${(zn*tw100('12',hw)/100/cm).toFixed(1)}cqmin);top:6cqmin;font:500 1.9cqmin/1.55 ${MONO};letter-spacing:.06em;text-transform:uppercase">${row(F[0])}${row(CAT[F[1]])}${row(famWeights(F).length+' '+plural(famWeights(F).length))}</div>
  <div style="position:absolute;left:18%;right:18%;bottom:${cov?'18cqh':'7cqmin'};text-align:center;display:flex;flex-direction:column;align-items:center;gap:2cqmin">
-  <div style="font-family:${ff()};font-weight:${w};font-size:${(fitPx([[phrase(),0]],w,6.4*cm,CW*.64,CH*.22,1.1,1)/cm).toFixed(2)}cqmin;line-height:1.1;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance">${esc(phrase())}</div>
+  <div style="font-family:${ff()};font-weight:${w};font-size:${(fitPx([[phrase(),0]],w,6.4*cm,CW*.59,CH*.22,1.19,1)/cm).toFixed(2)}cqmin;line-height:1.19;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance">${esc(phrase())}</div>
   <i style="width:1.6cqmin;height:1.6cqmin;background:${accFill(p)}"></i>
   <div style="font-family:${tf()};font-weight:${tfw(w)};font-size:1.9cqmin;line-height:1.45;color:${muted(p)};text-wrap:balance">${esc(ss[0])}.</div></div></div>`}},
 wall(p){const hw=heavyW(F),w=baseW(F);const cov=window.COVER;const cm=Math.min(CW,CH)/100;const ph=phrase();
  /* стена: мелкий текст заполняет лист, крупная фраза лежит поверх на полосах фона */
- const z=fitPx([[ph,0]],hw,CH*.2,CW*.84,CH*.4,1.04);const txt=(BODY+' ').repeat(8);
+ const lh=inkLeading(ph,hw,1.12,.2);const z=fitPx([[ph,0]],hw,CH*.2,CW*.76,CH*.43,lh);const txt=(BODY+' ').repeat(8);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
  <div style="position:absolute;inset:6cqmin;column-count:${CW>CH*1.3?4:3};column-gap:3cqmin;font-family:${tf()};font-weight:${tfw(w)};font-size:1.7cqmin;line-height:1.45;color:${muted(p)};overflow:hidden;text-align:justify;hyphens:auto">${esc(txt)}</div>
- <div style="position:absolute;left:6cqmin;right:10cqmin;top:${cov?'22%':'34%'};font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:1.04;letter-spacing:-.025em"><span style="background:${p[1]};box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .12em">${esc(ph)}</span></div>
+ <div style="position:absolute;left:6cqmin;right:10cqmin;top:${cov?'22%':'34%'};font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh};background:${p[1]};padding:.15em .12em;width:fit-content;max-width:84%;text-wrap:balance;letter-spacing:-.025em">${esc(ph)}</div>
  <i style="position:absolute;right:6cqmin;top:${cov?'22%':'34%'};width:1.6cqmin;height:1.6cqmin;background:${accFill(p)}"></i></div>`}},
 stamps(p){const cov=window.COVER;const cm=Math.min(CW,CH)/100;const ws=famWeights(F);const pick=ws.length>=3?[ws[0],ws[Math.floor(ws.length/2)],ws[ws.length-1]]:[ws[0],ws[0],ws[ws.length-1]];const G=['Аа','Жж','Яя'];
  /* марки: три перфорированные марки с буквами разных начертаний, подпись к каждой; заголовок над ними */
  const sw=(CW-14*cm-6*cm)/3,sh=Math.min(sw*1.28,CH*(cov?.46:.56));const paper=p[4]||`color-mix(in srgb,${p[2]} 8%,${p[1]})`;const h=.9*cm;
  const mask=`linear-gradient(#000 0 0) content-box,radial-gradient(circle ${(h*.55).toFixed(1)}px at ${h}px ${h}px,#0000 96%,#000) -${h}px -${h}px/${(h*2).toFixed(1)}px ${(h*2).toFixed(1)}px`;
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
- <div style="position:absolute;left:7cqmin;right:7cqmin;top:6cqmin;display:flex;justify-content:space-between;align-items:baseline;gap:3cqmin"><div style="font-family:${ff()};font-weight:${heavyW(F)};font-size:4.6cqmin;line-height:1.02;letter-spacing:-.02em;text-wrap:balance;max-width:70%">${esc(phrase())}</div><span style="font:500 1.9cqmin ${MONO};letter-spacing:.1em;text-transform:uppercase;color:${muted(p)}">${esc(F[0])}</span></div>
+ <div style="position:absolute;left:7cqmin;right:7cqmin;top:6cqmin;display:flex;justify-content:space-between;align-items:baseline;gap:3cqmin"><div style="font-family:${ff()};font-weight:${heavyW(F)};font-size:${posterSize(phrase().split(/ +/),heavyW(F),4.6,53)}cqmin;line-height:${inkLeading(phrase(),heavyW(F),1.16)};letter-spacing:-.02em;text-wrap:balance;max-width:70%">${esc(phrase())}</div><span style="font:500 1.9cqmin ${MONO};letter-spacing:.1em;text-transform:uppercase;color:${muted(p)}">${esc(F[0])}</span></div>
  <div style="position:absolute;left:7cqmin;right:7cqmin;bottom:${cov?'18cqh':'7cqmin'};display:flex;justify-content:space-between;align-items:flex-end">
  ${pick.map((w,i)=>`<div style="width:${(sw/cm).toFixed(1)}cqmin;height:${(sh/cm).toFixed(1)}cqmin;padding:${(h/cm*1.4).toFixed(2)}cqmin;background:${i===1?accFill(p):paper};color:${i===1?onA([0,p[1],p[2],accFill(p)]):p[2]};-webkit-mask:${mask};mask:${mask};transform:rotate(${[-2.5,1.5,-1][i]}deg);display:flex;flex-direction:column;justify-content:space-between">
   <span style="font:500 1.7cqmin ${MONO};letter-spacing:.08em;padding:1.4cqmin 1.4cqmin 0">0${i+1}</span>
@@ -1535,24 +1542,24 @@ rRaw(p){const w=baseW(F),hw=heavyW(F);const cm=Math.min(CW,CH)/100;const BG=p[1]
  <div style="position:absolute;right:6cqw;bottom:6cqh;font-family:${tf()};font-size:1.6cqmin">${esc(F[0])}</div></div>`}},
 rInertia(p){const lw=airW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const BG=p[1],INK=p[2],OR=accFill(p);const WH=mix(p[1],'#fff',70);
  /* реф «inertia»: размытая тёмная фигура и оранжевый мазок за огромным светлым словом; капсулы вместо слов в абзаце */
- const big=phrase().split(/\s+/).reduce((a,x)=>x.length>a.length?x:a,'').replace(/[«»"!?.,:]/g,'').toLowerCase();const z=fitLines([big],lw,CW*.94,CH*.36);
+ const big=phrase().split(/\s+/).reduce((a,x)=>x.length>a.length?x:a,'').replace(/[«»"!?.,:]/g,'').toLowerCase();const z=fitLines([big],lw,CW*.86,CH*.36);
  const pill=`<i style="display:inline-block;width:3.6cqmin;height:1.5cqmin;border-radius:1cqmin;background:${OR};vertical-align:-.1em"></i>`;
  return {html:`<div style="position:absolute;inset:0;background:${BG};color:${INK};overflow:hidden">
  <div style="position:absolute;left:34cqw;top:4cqh;width:30cqw;height:70cqh;background:radial-gradient(closest-side,${p[2]} 30%,${mix(p[2],p[1],70)} 60%,transparent);filter:blur(3cqmin);border-radius:40%"></div>
  <div style="position:absolute;left:14cqw;top:38cqh;width:72cqw;height:3cqh;background:linear-gradient(90deg,transparent,${OR} 30%,${mix(OR,'#fff',55)} 60%,transparent);filter:blur(1.2cqmin)"></div>
  <div style="position:absolute;left:5cqmin;top:4cqmin;font-size:2.6cqmin">←</div>
- <div style="position:absolute;left:5cqmin;top:10cqmin;width:26cqw;font-family:${ff()};font-weight:${w};font-size:2.8cqmin;line-height:1.05"><span>${esc(F[0])}</span><br><span style="color:${muted(p)}">${pickN(['держит ритм','задаёт темп','не стоит на месте'],1)[0]}</span></div>
+ <div style="position:absolute;left:5cqmin;top:10cqmin;width:26cqw;font-family:${ff()};font-weight:${w};font-size:${posterSize([F[0],"держит ритм"],w,2.8,25)}cqmin;line-height:1.05"><span>${esc(F[0])}</span><br><span style="color:${muted(p)}">${pickN(['держит ритм','задаёт темп','не стоит на месте'],1)[0]}</span></div>
  <div style="position:absolute;right:5cqmin;top:5cqmin;width:20cqw;height:11cqh;border-radius:1cqmin;background:linear-gradient(135deg,${dk(p)},${OR} 55%,${dk(p)});box-shadow:0 1cqmin 2cqmin rgba(0,0,0,.25)"><div style="position:absolute;left:1.2cqmin;bottom:1cqmin;${tiny(lt(p),1.1)}">Новый · ${esc(CAT[F[1]])}</div></div>
- <div style="position:absolute;left:3cqw;top:30cqh;font-family:${ff()};font-weight:${lw};font-size:${(z/cm).toFixed(1)}cqmin;line-height:1;letter-spacing:-.03em;color:${lum(p[1])>.4?WH:lt(p)};white-space:nowrap">${esc(big)}</div>
- <div style="position:absolute;left:34cqw;right:8cqw;bottom:9cqh;font-family:${tf()};font-weight:${tfw(w)};font-size:2.9cqmin;line-height:1.25;color:${muted(p)}"><b style="color:${OR};font-weight:400">✱</b> <span style="color:${INK}">${esc(F[0])} — шрифт для беспокойных</span> ${pill} <span style="color:${INK}">людей,</span> который задаёт ритм с ${pill} первой строки до последней.</div></div>`}},
+ <div style="position:absolute;left:0;right:0;text-align:center;top:30cqh;font-family:${ff()};font-weight:${lw};font-size:${(z/cm).toFixed(1)}cqmin;line-height:1;letter-spacing:-.03em;color:${lum(p[1])>.4?WH:lt(p)};white-space:nowrap;text-shadow:0 .025em .13em ${dk(p)}">${esc(big)}</div>
+ <div style="position:absolute;left:34cqw;right:8cqw;bottom:9cqh;font-family:'Golos Text',sans-serif;overflow-wrap:anywhere;font-size:2.9cqmin;line-height:1.25;color:${muted(p)}"><b style="color:${OR};font-weight:400">✱</b> <span style="color:${INK}">${esc(F[0])} — шрифт для беспокойных</span> ${pill} <span style="color:${INK}">людей,</span> который задаёт ритм с ${pill} первой строки до последней.</div></div>`}},
 rHud(p){const hw=heavyW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),INK=lt(p),A=accFill(p);const vt=true;
  /* реф «Хороший шрифт / OCTO»: ночной градиент интерфейса, строка заливкой и строка контуром, прицел по центру, засечки по краям */
- const L=splitN(phrase(),2);const z=fitLines(L,hw,CW*.6,CH*.1);
+ const L=splitN(phrase().toUpperCase(),2);const lh=inkLeading(L.join(""),hw,1.06);const z=fitLines(L,hw,CW*.6,CH*.115/lh);
  const tk=(st)=>`<div style="position:absolute;${st};${tiny(mix(INK,D,60),1.3)}">◻◻ ● ◻◻</div>`;
  return {html:`<div style="position:absolute;inset:0;background:linear-gradient(${vt?'180deg':'0deg'},${D} 0%,${mix(D,A,85)} 42%,${mix(A,D,70)} 82%,${mix(A,INK,60)} 100%);color:${INK};overflow:hidden">
  <div style="position:absolute;inset:2.4cqmin;border-top:1px dashed color-mix(in srgb,${INK} 35%,transparent);border-bottom:1px dashed color-mix(in srgb,${INK} 35%,transparent)"></div>
  ${tk('left:50%;top:5cqmin;transform:translateX(-50%)')}${tk('left:50%;bottom:5cqmin;transform:translateX(-50%)')}
- <div style="position:absolute;left:8cqw;right:8cqw;top:12cqh;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:.92;letter-spacing:-.01em;text-transform:uppercase;text-align:center"><div>${esc(L[0])}</div><div style="color:${mix(INK,D,45)}">${esc(L[1]||'')}</div></div>
+ <div style="position:absolute;left:8cqw;right:8cqw;top:12cqh;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh};letter-spacing:-.01em;text-transform:uppercase;text-align:center"><div>${esc(L[0])}</div><div style="color:${mix(INK,D,45)}">${esc(L[1]||'')}</div></div>
  <div style="position:absolute;left:50%;top:60%;width:34cqmin;height:34cqmin;transform:translate(-50%,-50%);border:1px solid ${mix(INK,D,30)};border-radius:50%">
   <div style="position:absolute;left:50%;top:-4cqmin;bottom:-4cqmin;width:1px;background:${mix(INK,D,25)}"></div><div style="position:absolute;top:50%;left:-4cqmin;right:-4cqmin;height:1px;background:${mix(INK,D,25)}"></div>
   <div style="position:absolute;left:50%;top:18%;transform:translateX(-50%)">${pxSvg(pxPick(1)[0],A,6)}</div><div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:${ff()};font-weight:${hw};font-size:3.4cqmin;letter-spacing:.12em;white-space:nowrap;background:${mix(D,'transparent',55)};padding:.2em .5em">'${esc(F[0].split(' ')[0].toUpperCase())},</div></div>
@@ -1561,14 +1568,14 @@ rHud(p){const hw=heavyW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),INK=lt(p),
  <div style="position:absolute;left:6cqmin;bottom:5cqmin;${tiny(mix(INK,D,70),1.3)}">${esc(CAT[F[1]])}</div><div style="position:absolute;right:6cqmin;bottom:5cqmin;${tiny(mix(INK,D,70),1.3)}">2026</div></div>`}},
 rForms(p){const hw=heavyW(F);const cm=Math.min(CW,CH)/100;const BG=p[1],MU=mix(p[2],p[1],38),INK=p[2],A=accFill(p),ON=onA([0,p[1],p[2],A]);
  /* реф «Unpredictable forms»: серый заголовок стопкой, колонка мелкого моно справа, растровые плитки, перевёрнутое эхо заголовка внизу */
- const L=splitN(phrase().toUpperCase(),3);const z=fitLines(L,hw,CW*.62,CH*.11);const mono=t=>`<div style="${tiny(INK,1.25)};text-transform:none">${t}</div>`;
+ const L=splitN(phrase().toUpperCase(),3);const lh=inkLeading(L.join(""),hw,1.07);const z=fitLines(L,hw,CW*.62,CH*.105/lh);const mono=t=>`<div style="${tiny(INK,1.25)};text-transform:none">${t}</div>`;
  const tile=(l,t,w,h,c)=>`<div style="position:absolute;left:${l};top:${t};width:${w};height:${h};background:radial-gradient(circle,${c} 38%,transparent 44%) 0 0/1.1cqmin 1.1cqmin,linear-gradient(135deg,${mix(p[2],p[1],12)},${mix(p[2],p[1],45)})"></div>`;
  return {html:`<div style="position:absolute;inset:0;background:${BG};overflow:hidden">
- <div style="position:absolute;left:4cqmin;top:3cqmin;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:.9;color:${MU};letter-spacing:-.01em">${L.map(esc).join('<br>')}</div>
+ <div style="position:absolute;left:4cqmin;top:6cqmin;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh};color:${MU};letter-spacing:-.01em">${L.map(esc).join('<br>')}</div>
  <div style="position:absolute;right:4cqmin;top:4cqmin;width:28cqw;display:flex;flex-direction:column;gap:2cqmin">${mono('[ХАРАКТЕР] ШРИФТ<br>КАК ПОСТОЯННАЯ<br>ФОРМА — '+esc(F[0].toUpperCase()))}${mono('[A] 01 — ИСТОКИ<br>'+esc(CAT[F[1]].toUpperCase())+', '+famWeights(F).length+' НАЧ.')}${mono('[B] 02 — СИСТЕМА<br>КИРИЛЛИЦА · ЦИФРЫ · ЗНАКИ')}</div>
  ${tile('34cqw','46cqh','16cqw','24cqh',INK)}${tile('4cqw','66cqh','12cqw','16cqh',INK)}
  <div style="position:absolute;left:52cqw;top:47cqh;${tiny(INK,1.2)}">[B] 02</div><div style="position:absolute;left:20cqw;top:60cqh;${tiny(INK,1.2)}">●● ОСНОВАНО</div>
- <div style="position:absolute;left:3cqmin;bottom:5cqmin;transform:rotate(180deg);transform-origin:50% 50%;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:.9;color:${MU};white-space:nowrap">${L.slice(-2).map(esc).join('<br>')}</div>
+ <div style="position:absolute;left:3cqmin;bottom:5cqmin;transform:rotate(180deg);transform-origin:50% 50%;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh};color:${MU};white-space:nowrap">${L.slice(-2).map(esc).join('<br>')}</div>
  <div style="position:absolute;right:0;bottom:0;width:26cqw;height:24cqh;background:${A}"><div style="position:absolute;left:50%;top:56%;width:12cqmin;height:12cqmin;transform:translate(-50%,-50%);border:2.4cqmin solid ${ON};border-radius:50%"></div><div style="position:absolute;left:1.4cqmin;top:1.4cqmin;${tiny(ON,1.3)};text-transform:none">● ${esc(F[0])}</div></div></div>`}},
 rOne(p){const w=baseW(F),hw=heavyW(F);const cm=Math.min(CW,CH)/100;const INK=p[2],A=accFill(p),D=dk(p);
  /* реф «Everything in one place»: серебристый градиент, крестик и капсула-метка, заголовок по центру, строка данных, внизу светящаяся буква-объект */
@@ -1584,28 +1591,28 @@ rOne(p){const w=baseW(F),hw=heavyW(F);const cm=Math.min(CW,CH)/100;const INK=p[2
  <div style="position:absolute;left:50%;bottom:4cqmin;transform:translateX(-50%);font-family:${ff()};font-weight:${w};font-size:2cqmin;color:${lt(p)}">Астрофонд</div></div>`}},
 rInvite(p){const hw=heavyW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const BG=p[1],INK=p[2],A=accFill(p);
  /* реф «Community Restoration Initiative»: стопка заголовка сверху, растровый «пейзаж» по центру, подписи по сторонам, приглашение внизу */
- const L=splitN(phrase(),3);const z=fitLines(L,hw,CW*.6,CH*.08);const B=pickN([['Твоё','приглашение','в космос'],['Твой','билет','на орбиту'],['Место','на борту','за тобой']],1)[0];const zb=fitLines(B,hw,CW*.6,CH*.075);
+ const L=splitN(phrase(),3);const lh=inkLeading(L.join(""),hw);const z=fitLines(L,hw,CW*.78,CH*.23/(L.length*lh));const B=pickN([['Твоё','приглашение','в космос'],['Твой','билет','на орбиту'],['Место','на борту','за тобой']],1)[0];const bh=inkLeading(B.join(""),hw);const zb=fitLines(B,hw,CW*.6,CH*.2/(3*bh));
  return {html:`<div style="position:absolute;inset:0;background:${BG};color:${INK};overflow:hidden">
- <div style="position:absolute;left:0;right:0;top:6cqh;text-align:center;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:.9;letter-spacing:-.02em">${L.map(esc).join('<br>')}</div>
- <div style="position:absolute;left:31cqw;right:31cqw;top:${(3+L.length*z*.9/CH*100+2).toFixed(1)}cqh;height:26cqh;background:radial-gradient(circle,${dk(p)} 34%,transparent 40%) 0 0/1cqmin 1cqmin,radial-gradient(ellipse at ${30+Math.floor(Math.random()*40)}% 60%,${mix(A,'#fff',60)},${A} 40%,${mix(A,dk(p),45)} 75%)"></div>
- <div style="position:absolute;left:5cqmin;right:5cqmin;top:${(3+L.length*z*.9/CH*100+30).toFixed(1)}cqh;${tiny(muted(p),1.1)};text-align:justify;line-height:1.3">${esc((BODY+' ').repeat(2).toUpperCase().slice(0,260))}</div>
- <div style="position:absolute;left:5cqmin;top:${(3+L.length*z*.9/CH*100+37).toFixed(1)}cqh;font-family:${ff()};font-weight:${w};font-size:5.6cqmin;letter-spacing:-.03em">${esc(F[0].split(' ')[0])}<sup style="font-size:.35em">®</sup></div>
- <div style="position:absolute;right:5cqmin;top:${(3+L.length*z*.9/CH*100+36).toFixed(1)}cqh;text-align:right;font-family:${ff()};font-weight:${w};font-size:3.6cqmin;line-height:.95;letter-spacing:-.02em">${pickN(['Туда<br>и обратно','Старт<br>и посадка','Взлёт<br>в 9:30'],1)[0]}</div>
- <div style="position:absolute;left:0;right:0;bottom:7cqh;text-align:center;font-family:${ff()};font-weight:${hw};font-size:${(zb/cm).toFixed(2)}cqmin;line-height:.9;letter-spacing:-.02em">${B.map(esc).join('<br>')}</div>
+ <div style="position:absolute;left:0;right:0;top:17cqh;transform:translateY(-50%);text-align:center;translate:0 ${inkShift(L.join(""),hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh};letter-spacing:-.02em">${L.map(esc).join('<br>')}</div>
+ <div style="position:absolute;left:31cqw;right:31cqw;top:33cqh;height:26cqh;background:radial-gradient(circle,${dk(p)} 34%,transparent 40%) 0 0/1cqmin 1cqmin,radial-gradient(ellipse at ${30+Math.floor(Math.random()*40)}% 60%,${mix(A,'#fff',60)},${A} 40%,${mix(A,dk(p),45)} 75%)"></div>
+ <div style="position:absolute;left:5cqmin;right:5cqmin;top:61cqh;${tiny(muted(p),1.1)};text-align:justify;line-height:1.3">${esc((BODY+' ').repeat(2).toUpperCase().slice(0,260))}</div>
+ <div style="position:absolute;left:5cqmin;top:67cqh;translate:0 ${inkShift(F[0],w).toFixed(3)}em;font-family:${ff()};font-weight:${w};font-size:${posterSize([F[0].split(" ")[0]],w,4,36)}cqmin;letter-spacing:-.03em">${esc(F[0].split(' ')[0])}<sup style="font-size:.35em">®</sup></div>
+ <div style="position:absolute;right:5cqmin;top:67cqh;text-align:right;translate:0 ${inkShift("Старт",w).toFixed(3)}em;font-family:${ff()};font-weight:${w};font-size:${posterSize(["и обратно","и посадка"],w,3,33)}cqmin;line-height:1.12;letter-spacing:-.02em">${pickN(['Туда<br>и обратно','Старт<br>и посадка','Взлёт<br>в 9:30'],1)[0]}</div>
+ <div style="position:absolute;left:0;right:0;bottom:3cqh;text-align:center;translate:0 ${inkShift(B.join(""),hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};font-size:${(zb/cm).toFixed(2)}cqmin;line-height:${bh};letter-spacing:-.02em">${B.map(esc).join('<br>')}</div>
  <div style="position:absolute;left:5cqmin;bottom:12cqh">${pxSvg(pxPick(1)[0],A,7)}</div><div style="position:absolute;right:5cqmin;bottom:12cqh;${tiny(INK,1.1)};text-align:left">● 12.04<br>● Планетарий<br>● вход свободный</div></div>`}},
 rLineup(p){const hw=heavyW(F);const cm=Math.min(CW,CH)/100;
- /* реф «Other People @ Rewire»: белый лист на чёрном, список участников одним кеглем, рассыпанные метки «АФ» */
+ /* реф «Other People @ Rewire»: белый лист на чёрном, список участников одним кеглем, боковые метки «АФ» */
  const N=pickN(['АННА ОРЛОВА (ЖИВЬЁМ)','ИЛЬЯ КОТОВ &','МАРИЯ ЛЕБЕДЕВА (А/В)','ПЁТР СОКОЛОВ','ЕВА ЗИМИНА (ЖИВЬЁМ)','ОЛЕГ КИМ & ЭКИПАЖ','ЛУНОХОД (DJ)','ВЕРА ЛУНИНА','КОМЕТА (ЖИВЬЁМ)','ГЛЕБ СОЛНЦЕВ &','ДАША ЗВЁЗДНАЯ (DJ)'],7);
- const aw=CW-16*cm;const z=fitLines([...N,'НОЧЬ ШРИФТОВ @ АФАСТРО','ПЛАНЕТАРИЙ, МОСКВА'],hw,aw*.87,CH*.06);const mk=(l,t)=>`<b style="position:absolute;left:${l};top:${t};font-family:${ff()};font-weight:${hw};font-size:${(z*.55/cm).toFixed(2)}cqmin">АФ</b>`;
+ const aw=CW-16*cm;const lh=inkLeading(N.join(""),hw,1.08);const z=fitLines([...N,'НОЧЬ ШРИФТОВ @ АФАСТРО','ПЛАНЕТАРИЙ, МОСКВА'],hw,aw*.87,CH*.058/lh);const mk=(l,t)=>`<b style="position:absolute;left:${l};top:${t};font-family:${ff()};font-weight:${hw};font-size:${(z*.55/cm).toFixed(2)}cqmin">АФ</b>`;
  const IC=pxPick(3);let bi=0;const box=(st)=>`<div style="position:absolute;${st};width:4.4cqmin;height:4.4cqmin;background:${p[2]};border-radius:1cqmin;display:grid;place-items:center">${pxSvg(IC[bi++%3],p[1],3)}</div>`;
  return {html:`<div style="position:absolute;inset:0;background:${p[2]};overflow:hidden"><div style="position:absolute;inset:3cqmin;background:${p[1]};color:${p[2]};overflow:hidden">
  <div style="position:absolute;left:5cqmin;right:5cqmin;top:3cqmin;font-family:${ff()};font-weight:${hw};font-size:${(z*1.02/cm).toFixed(2)}cqmin;white-space:nowrap">${pickN(['ДРУГИЕ ЛЮДИ @','НОЧЬ ШРИФТОВ @','ЭКИПАЖ @'],1)[0]} <sup style="font-size:.5em">АФ</sup>АСТРО</div>${box('right:3cqmin;top:3cqmin')}
- <div style="position:absolute;left:5cqmin;right:5cqmin;top:${(3+z*1.6/cm).toFixed(1)}cqmin;text-align:center;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:1.02">12 & 13 АПРЕЛЯ 2026<br>ПЛАНЕТАРИЙ, МОСКВА</div>
- <div style="position:absolute;left:5cqmin;right:5cqmin;top:${(3+z*4.4/cm).toFixed(1)}cqmin;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:1.02;white-space:nowrap">${N.map(esc).join('<br>')}</div>
- ${mk('70%','34%')}${mk('22%','58%')}${mk('72%','66%')}${mk('48%','80%')}${mk('6%','92%')}${mk('68%','92%')}
- <div style="position:absolute;left:50%;top:72%;font-family:${ff()};font-weight:${hw};font-size:${(z*.8/cm).toFixed(2)}cqmin">${esc(F[0].toLowerCase())}</div>
+ <div style="position:absolute;left:5cqmin;right:5cqmin;top:${(3+z*lh*1.6/cm).toFixed(1)}cqmin;text-align:center;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh}">12 & 13 АПРЕЛЯ 2026<br>ПЛАНЕТАРИЙ, МОСКВА</div>
+ <div style="position:absolute;left:5cqmin;right:5cqmin;top:${(3+z*lh*4.4/cm).toFixed(1)}cqmin;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh};white-space:nowrap">${N.map(esc).join('<br>')}</div>
+ ${mk('87%','32%')}${mk('87%','54%')}${mk('87%','76%')}
+ <div style="position:absolute;left:10cqmin;white-space:nowrap;bottom:10cqmin;font-family:${ff()};font-weight:${hw};font-size:${(z*.8/cm).toFixed(2)}cqmin">${esc(F[0].toLowerCase())}</div>
  ${box('left:3cqmin;bottom:3cqmin')}${box('right:3cqmin;bottom:3cqmin')}
- <div style="position:absolute;right:9cqmin;bottom:3.4cqmin;font-family:${ff()};font-weight:${hw};font-size:${(z*.6/cm).toFixed(2)}cqmin">FONTS.PERASPERADASTRA.RU</div></div></div>`}},
+ <div style="position:absolute;right:10cqmin;bottom:4cqmin;${tiny(p[2],1.6)}">FONTS.PERASPERADASTRA.RU</div></div></div>`}},
 rArch(p){const w=baseW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),INK=lt(p),A=accFill(p);
  /* реф «Invisible Architect»: тёмная панель с синим небом, строки заголовка наезжают друг на друга, скобки по краям, три колонки и штрихкод */
  const ws=phrase().split(/\s+/);const a=ws.slice(0,Math.ceil(ws.length/2)).join(' '),b=ws.slice(Math.ceil(ws.length/2)).join(' ');
@@ -1647,8 +1654,8 @@ rCoffee(p){const hw=heavyW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const BG=p
  const zn=Math.min(CW*.22*100/tw100('20',hw),CH*.12);const D=['03','09','17','23'];
  const glob=`<svg viewBox="0 0 20 20" style="width:9cqmin;height:9cqmin"><g fill="none" stroke="${INK}" stroke-width=".6"><circle cx="10" cy="10" r="9"/><ellipse cx="10" cy="10" rx="4" ry="9"/><path d="M1 10h18M2.5 5.5h15M2.5 14.5h15"/></g></svg>`;
  return {html:`<div style="position:absolute;inset:0;background:${BG};color:${INK};overflow:hidden">
- <div style="position:absolute;left:4cqmin;top:10cqmin;font-family:${ff()};font-weight:${hw};font-size:${(zn/cm).toFixed(1)}cqmin;line-height:.9;letter-spacing:-.03em">${DY}</div>
- <div style="position:absolute;right:4cqmin;top:10cqmin;text-align:right;font-family:${ff()};font-weight:${hw};font-size:${(zn/cm).toFixed(1)}cqmin;line-height:.9;letter-spacing:-.03em">20<br>26</div>
+ <div style="position:absolute;left:4cqmin;top:10cqmin;font-family:${ff()};font-weight:${hw};font-size:${(zn/cm).toFixed(1)}cqmin;line-height:${inkLeading("2026",hw,1.07)};letter-spacing:-.03em">${DY}</div>
+ <div style="position:absolute;right:4cqmin;top:10cqmin;text-align:right;font-family:${ff()};font-weight:${hw};font-size:${(zn/cm).toFixed(1)}cqmin;line-height:${inkLeading("2026",hw,1.07)};letter-spacing:-.03em">20<br>26</div>
  <div style="position:absolute;left:4cqmin;top:${(11+zn*.9/cm+2).toFixed(1)}cqmin;${tiny(INK,1.1)};font-weight:700">Астро&nbsp;&nbsp;фонд<br>шрифт&nbsp;&nbsp;класс</div>
  <div style="position:absolute;left:4cqmin;top:${(11+zn*.9/cm+6).toFixed(1)}cqmin;${tiny(INK,1.1)};font-weight:700;line-height:1.25">${D.map(d=>`${d}&nbsp;&nbsp;ДЕК.&nbsp;&nbsp;9:30`).join('<br>')}</div>
  <div style="position:absolute;left:36cqw;top:3cqmin;${tiny(INK,1.6)};font-weight:700;line-height:1.5">— ${esc(F[0])}<br>— ${famWeights(F).length} ${plural(famWeights(F).length)}<br>— кириллица целиком<br>—<br>— ${esc(CAT[F[1]])}<br>&nbsp;&nbsp;&nbsp;для вёрстки</div>
@@ -1685,17 +1692,17 @@ rVert(p){const hw=heavyW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const A=accF
  const t='+'+F[0];const zv=Math.min(CH*.62*100/tw100(t,hw),CW*.1);const ss=BODY.split('. ');const yb=34+Math.floor(Math.random()*16);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
  <div style="position:absolute;left:5cqmin;right:5cqmin;top:4cqmin;display:flex;gap:6cqmin;${tiny(muted(p),1.2)}"><span>${esc(CAT[F[1]])}</span><span>№ ${famWeights(F).length}</span><span>2026</span></div>
- <div style="position:absolute;right:8cqmin;top:7cqmin;writing-mode:vertical-rl;font-family:${ff()};font-weight:${hw};font-size:${(zv/cm).toFixed(2)}cqmin;line-height:1;letter-spacing:-.02em">${esc(t)}<sup style="font-size:.3em">®</sup></div>
- <div style="position:absolute;left:5cqmin;top:14cqh;width:46%;font-family:${ff()};font-weight:${w};font-size:${(fitPx([[phrase(),0]],w,6*cm,CW*.46,CH*.2,1.08)/cm).toFixed(2)}cqmin;line-height:1.08;letter-spacing:-.02em">${esc(phrase())}</div>
- <div style="position:absolute;left:0;right:${(zv*1.25/cm+6).toFixed(1)}cqmin;top:${yb}cqh;height:16cqh;background:${A}"><div style="position:absolute;left:5cqmin;bottom:1.4cqmin;${tiny(ON,1.2)}">Набрано ${esc(F[0])}</div></div>
- <div style="position:absolute;left:5cqmin;right:${(zv*1.25/cm+6).toFixed(1)}cqmin;bottom:6cqmin;display:grid;grid-template-columns:1fr 1fr;gap:3cqmin;font-family:${tf()};font-weight:${tfw(w)};font-size:1.5cqmin;line-height:1.45;color:${muted(p)}"><div>${esc(ss[0])}.</div><div>${esc(ss[1]||'')}.</div></div></div>`}},
+ <div style="position:absolute;right:8cqmin;top:7cqmin;writing-mode:vertical-rl;text-orientation:sideways;white-space:nowrap;font-family:${ff()};font-weight:${hw};font-size:${(zv/cm).toFixed(2)}cqmin;line-height:1;letter-spacing:-.02em">${esc(t)}<sup style="font-size:.3em">®</sup></div>
+ <div style="position:absolute;left:5cqmin;top:11cqh;width:46%;translate:0 ${inkShift(phrase(),w).toFixed(3)}em;font-family:${ff()};font-weight:${w};font-size:${(fitPx([[phrase(),0]],w,6*cm,CW*.46,CH*.19,inkLeading(phrase(),w,1.14))/cm).toFixed(2)}cqmin;line-height:${inkLeading(phrase(),w,1.14)};letter-spacing:-.02em">${esc(phrase())}</div>
+ <div style="position:absolute;left:0;right:${(zv*1.5/cm+12).toFixed(1)}cqmin;top:${yb}cqh;height:16cqh;background:${A}"><div style="position:absolute;left:5cqmin;bottom:1.4cqmin;${tiny(ON,1.2)}">Набрано ${esc(F[0])}</div></div>
+ <div style="position:absolute;left:5cqmin;right:${(zv*1.5/cm+12).toFixed(1)}cqmin;bottom:6cqmin;display:grid;grid-template-columns:1fr 1fr;gap:3cqmin;font-family:${tf()};font-weight:${tfw(w)};font-size:1.5cqmin;line-height:1.45;color:${muted(p)}"><div>${esc(ss[0])}.</div><div>${esc(ss[1]||'')}.</div></div></div>`}},
 rPeak(p){const w=baseW(F);const cm=Math.min(CW,CH)/100;const A=accFill(p),D=dk(p),L=lt(p);
  /* реф «Peak Output»: длинный градиент рассвета, по центру наклонная капсула-объект, две короткие подписи по бокам */
  const W=pickN([['Максимум формы','Ноль шума'],['Чистый ритм','Без лишнего'],['Полный ход','Тихий набор']],1)[0];const ang=-(30+Math.floor(Math.random()*30));
  return {html:`<div style="position:absolute;inset:0;background:linear-gradient(${mix(A,L,40)} 0%,${mix(A,D,55)} 30%,${mix(D,A,85)} 65%,${D} 100%);color:${L};overflow:hidden">
  ${Math.random()<.7?`<div style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(${Math.round(-ang/4)}deg);filter:drop-shadow(0 1.6cqmin 2cqmin ${mix(D,'transparent',50)})">${znSvg(znPick(1)[0],L,36,{sw:2.8})}</div>`:`<div style="position:absolute;left:50%;top:52%;width:6cqmin;height:34cqmin;transform:translate(-50%,-50%) rotate(${-ang}deg);border-radius:4cqmin;background:linear-gradient(90deg,${mix(L,D,55)},${L} 40%,${mix(L,D,70)} 80%);box-shadow:0 2cqmin 4cqmin ${mix(D,'transparent',70)}"></div>`}
- <div style="position:absolute;right:66%;top:52%;transform:translateY(-50%);font-family:${ff()};font-weight:${w};font-size:2.6cqmin;white-space:nowrap">${W[0]}.</div>
- <div style="position:absolute;left:66%;top:52%;transform:translateY(-50%);font-family:${ff()};font-weight:${w};font-size:2.6cqmin;white-space:nowrap">${W[1]}</div>
+ <div style="position:absolute;right:66%;top:52%;transform:translateY(-50%);font-family:${ff()};font-weight:${w};font-size:${posterSize([W[0]+".",W[1]],w,2.6,30)}cqmin;white-space:nowrap">${W[0]}.</div>
+ <div style="position:absolute;left:66%;top:52%;transform:translateY(-50%);font-family:${ff()};font-weight:${w};font-size:${posterSize([W[0]+".",W[1]],w,2.6,30)}cqmin;white-space:nowrap">${W[1]}</div>
  <div style="position:absolute;left:50%;bottom:6cqmin;transform:translateX(-50%);${tiny(mix(L,D,70),1.2)};white-space:nowrap">${esc(F[0])} · ${esc(CAT[F[1]])}</div></div>`}},
 rBall(p){const hw=heavyW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),L=lt(p),A=accFill(p);
  /* реф «Malbon»: тёмное поле, огромный шар с ямками, по нему крупное слово с наклоном, мелкий центрированный текст внизу */
@@ -1720,11 +1727,11 @@ rCard(p){const hw=heavyW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const D=dk(p
  <div style="position:absolute;left:0;right:0;bottom:3.2cqmin;text-align:center;font-family:${ff()};font-weight:${w};font-size:2cqmin">${esc(F[0])}</div></div></div>`}},
 rTaste(p){const lw=airW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),L=lt(p),A=accFill(p);
  /* реф «Taste the notes»: тёмная «живопись» с виньеткой и светом, высокое тонкое название вразрядку по центру */
- const t=pickN(['СЛУШАЙ ЗВЁЗДЫ','ВКУС НОЧИ','ТИХИЙ КОСМОС','ПОСЛЕДНИЙ СВЕТ'],1)[0];const z=fitLines([t],lw,CW*.8,CH*.16);
+ const t=pickN(['СЛУШАЙ ЗВЁЗДЫ','ВКУС НОЧИ','ТИХИЙ КОСМОС','ПОСЛЕДНИЙ СВЕТ'],1)[0];const z=Math.min(CH*.16,CW*.84*100/(tw100(t,lw)+12*t.length));
  return {html:`<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% ${30+Math.floor(Math.random()*30)}%,${mix(A,L,60)} 0%,${mix(A,D,55)} 28%,${D} 70%);color:${L};overflow:hidden">
  <div style="position:absolute;inset:0;background:radial-gradient(circle,rgba(0,0,0,.25) 1px,transparent 1.5px) 0 0/.7cqmin .7cqmin;mix-blend-mode:multiply"></div>
  <div style="position:absolute;left:50%;top:20%;bottom:0;width:1px;background:linear-gradient(${mix(L,'transparent',60)},transparent)"></div>
- <div style="position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);text-align:center;font-family:${ff()};font-weight:${lw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:1;letter-spacing:.12em;transform:translateY(-50%);text-shadow:0 0 2cqmin ${mix(D,'transparent',60)}">${t}</div>
+ <div style="position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);text-align:center;font-family:${ff()};font-weight:${lw};font-size:${(z/cm).toFixed(2)}cqmin;white-space:nowrap;line-height:1;letter-spacing:.12em;transform:translateY(-50%);text-shadow:0 0 2cqmin ${mix(D,'transparent',60)}">${t}</div>
  <div style="position:absolute;left:0;right:0;bottom:7cqmin;text-align:center;font-family:${tf()};font-weight:${tfw(w)};font-size:1.8cqmin;color:${mix(L,D,75)}">${esc(phrase())} · ${esc(F[0])}</div></div>`}},
 rUI(p){const w=baseW(F),lw=airW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),L=lt(p),A=accFill(p);
  /* реф «Fix. Learn / Blue Ocean»: светлая страница-интерфейс слева, тёмная колонка-навигация справа, слова-команды шрифтом */
@@ -1736,9 +1743,9 @@ rUI(p){const w=baseW(F),lw=airW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),L=
  <div style="position:absolute;left:30%;top:34cqh;width:11cqmin;height:11cqmin;border-radius:2cqmin;background:${D};display:grid;place-items:center">${pxSvg(pxPick(1)[0],cr(A,D)<1.6?L:A,7)}</div>
  <div style="position:absolute;right:42%;top:56cqh;font-family:${ff()};font-weight:${lw};font-size:${posterSize(C,lw,5,50,.04)}cqmin;letter-spacing:.04em">${C[1]}</div>
  <div style="position:absolute;right:42%;top:64cqh;background:${A};color:${onA([0,p[1],p[2],A])};border-radius:1cqmin;padding:.6cqmin 1.4cqmin;font-family:${tf()};font-size:1.5cqmin">Скачать шрифт</div>
- <div style="position:absolute;left:4cqmin;right:42%;bottom:4cqmin;font-family:${ff()};font-weight:${w};font-size:${posterSize([...words(),F[0]],w,2.6,50)}cqmin;line-height:1.15">${esc(phrase())}<br><span style="color:${mix(D,L,50)}">${esc(F[0])} — ${esc(CAT[F[1]])}</span></div>
+ <div style="position:absolute;left:4cqmin;right:42%;bottom:4cqmin;font-family:'Golos Text',sans-serif;font-size:2.5cqmin;line-height:1.3">${esc(phrase())}<br><span style="color:${mix(D,L,50)}">${esc(F[0])} — ${esc(CAT[F[1]])}</span></div>
  <div style="position:absolute;top:0;right:0;bottom:0;width:36%;background:${D};color:${L}">
-  <div style="position:absolute;left:3cqmin;top:4cqmin;font-family:${ff()};font-weight:${lw};font-size:${posterSize(["55°45′","37°35′"],lw,5.6,29,.02)}cqmin;line-height:1.05;letter-spacing:.02em">55°45′<br>37°35′</div>
+  <div style="position:absolute;left:3cqmin;top:4cqmin;font-family:${ff()};font-weight:${lw};font-size:${posterSize(["55°45′","37°35′"],lw,5.6,29,.02)}cqmin;line-height:${inkLeading("55°45′37°35′",lw,1.35,.2)};letter-spacing:.02em">55°45′<br>37°35′</div>
   <div style="position:absolute;left:3cqmin;top:34cqh;display:flex;gap:1.2cqmin"><i style="width:2cqmin;height:12cqh;background:${A}"></i><i style="width:2cqmin;height:12cqh;background:${L}"></i></div>
   <div style="position:absolute;left:3cqmin;top:52cqh;${tiny(L,1.4)};line-height:1.35">Синий<br>океан<br>шрифтов<br><br>ведём<br>вперёд</div></div></div>`}},
 rXray(p){const hw=heavyW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),L=lt(p),A=accFill(p);
@@ -1794,9 +1801,9 @@ rPatches(p){const hw=heavyW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const D=d
  <div style="position:absolute;left:5cqmin;right:5cqmin;bottom:5cqmin;display:grid;grid-template-columns:repeat(${cols},1fr);gap:2cqmin">
  ${IC.map((k,i)=>`<div style="display:flex;flex-direction:column;gap:1cqmin"><div style="aspect-ratio:1;border-radius:${(cw*.22/cm).toFixed(1)}cqmin;background:radial-gradient(circle at 50% 45%,${mix(D,L,88)},${D} 72%);display:grid;place-items:center">${pxSvg(k,i===0?A:mix(L,A,70),cw*.55/cm)}</div><div style="font-family:${ff()};font-weight:${i%2?w:hw};font-size:${Math.min(2.4,(cw*.9)*100/tw100(NM[k]||k,hw)/cm).toFixed(2)}cqmin;text-align:center">${esc(NM[k]||k)}</div></div>`).join('')}</div></div>`}},
 rMerch(p){const hw=heavyW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),L=lt(p),A=accFill(p);
- /* реф «OKOK merch»: сетка 3×2 из карточек-паспортов, в центре — слово узким кеглем во всю высоту, вокруг технические подписи */
- const word=(F[0].split(/\s+/)[0]).toUpperCase().slice(0,5);const IC=pxPick(4);const cells=[0,1,2,3,4,5];
- const cell=i=>{if(i===1)return `<div style="background:${D};color:${L};display:grid;place-items:center;overflow:hidden"><div style="font-family:${ff()};font-weight:${hw};font-size:${(Math.min(CH*.42,CW*.3*100/tw100(word,hw)*1.6)/cm).toFixed(1)}cqmin;line-height:.8">${esc(word)}</div></div>`;
+ /* реф «OKOK merch»: сетка 3×2 из карточек-паспортов, в центре — слово в границах ячейки, вокруг технические подписи */
+ const word=fitWords(phrase(),hw,CW*.06,CW*.27).toUpperCase();const IC=pxPick(4);const cells=[0,1,2,3,4,5];
+ const cell=i=>{if(i===1)return `<div style="background:${D};color:${L};display:grid;place-items:center;overflow:hidden"><div style="font-family:${ff()};font-weight:${hw};font-size:${(Math.min(CH*.32,CW*.275*100/tw100(word,hw))/cm).toFixed(1)}cqmin;line-height:1.15;white-space:nowrap">${esc(word)}</div></div>`;
   if(i===3)return `<div style="background:${A};display:grid;place-items:center">${pxSvg(IC[0],onA([0,p[1],p[2],A]),12)}</div>`;
   const lab=['ФУТБОЛКА','','ЗНАК','','КЕПКА','ПЛАКАТ'][i];return `<div style="background:${L};color:${D};position:relative;border:1px solid ${mix(D,L,15)}"><div style="position:absolute;left:1.2cqmin;top:1.2cqmin;${tiny(D,1)}">${lab}<br>${esc(F[0])} · 0${i}</div><div style="position:absolute;left:50%;top:55%;transform:translate(-50%,-50%)">${pxSvg(IC[(i%3)+1],D,9)}</div><div style="position:absolute;left:1.2cqmin;right:1.2cqmin;bottom:1.2cqmin;display:flex;justify-content:space-between;${tiny(muted(p),.9)}"><span>2026</span><span>астрофонд</span></div></div>`};
  return {html:`<div style="position:absolute;inset:0;background:${L};display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:1px">${cells.map(cell).join('')}</div>`}},
@@ -1844,14 +1851,14 @@ rRow(p){const w=baseW(F),hw=heavyW(F);const cm=Math.min(CW,CH)/100;const D=dk(p)
  <div style="position:absolute;left:5cqmin;right:5cqmin;bottom:5cqmin;display:flex;justify-content:space-between;${tiny(mix(L,D,60),1.2)}"><span>♡ 58</span><span>↻ 13</span><span>✉ 1,5 тыс.</span><span>⤴</span></div></div>`}},
 rSplit(p){const hw=heavyW(F),w=baseW(F);const cm=Math.min(CW,CH)/100;const D=dk(p),L=lt(p),A=accFill(p);
  /* реф «This year, start with»: лист разрезан по диагонали, сверху — «коллаж» из плашек, снизу крупный заголовок в две строки */
- const T=pickN([['В этом году,','начни с'],['Этой зимой,','набери'],['Сегодня,','выбери']],1)[0];const z=fitLines(T,hw,CW*.62,CH*.1);
+ const T=pickN([['В этом году,','начни с'],['Этой зимой,','набери'],['Сегодня,','выбери']],1)[0];const z=fitLines([...T,words()[0]].map(t=>t.toUpperCase()),hw,CW*.79,CH*.1);
  return {html:`<div style="position:absolute;inset:0;background:${L};color:${D};overflow:hidden">
  <div style="position:absolute;inset:0;background:${mix(D,L,8)};clip-path:polygon(0 0,100% 0,100% 30%,0 72%)"></div>
  <div style="position:absolute;left:8%;top:8%;width:30%;height:30%;background:${A};transform:rotate(-4deg)"></div>
- <div style="position:absolute;left:34%;top:6%;width:30%;height:24%;background:${D};transform:rotate(3deg);display:grid;place-items:center;font-family:${ff()};font-weight:${hw};font-size:9cqmin;color:${L}">Аа</div>
+ <div style="position:absolute;left:34%;top:6%;width:30%;height:24%;background:${D};transform:rotate(3deg);display:grid;place-items:center;font-family:${ff()};font-weight:${hw};font-size:${posterSize(["Аа"],hw,9,25)}cqmin;color:${L}">Аа</div>
  <div style="position:absolute;right:8%;top:14%;width:22%;height:30%;background:${L};border:1px solid ${mix(D,L,25)};transform:rotate(-2deg);display:grid;place-items:center">${pxSvg(pxPick(1)[0],D,9)}</div>
  <div style="position:absolute;right:10%;top:46%;font-family:${ff()};font-weight:${w};${F[6]?'font-style:italic;':''}font-size:3cqmin;transform:rotate(-6deg)">${esc(F[0].toLowerCase())}</div>
- <div style="position:absolute;left:5cqmin;bottom:7cqmin;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:.95;letter-spacing:-.02em;text-transform:uppercase">${T.map(esc).join('<br>')}<br><span style="color:${A}">${esc(phrase().split(/\s+/)[0])}</span></div>
+ <div style="position:absolute;left:5cqmin;bottom:7cqmin;font-family:${ff()};font-weight:${hw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:1.13;white-space:nowrap;letter-spacing:-.02em;text-transform:uppercase">${T.map(esc).join('<br>')}<br><span style="color:${cr(A,L)<2.7?mix(A,D,55):A}">${esc(phrase().split(/\s+/)[0])}</span></div>
  <div style="position:absolute;right:3cqmin;bottom:5cqmin;writing-mode:vertical-rl;${tiny(muted(p),1.1)}">астрофонд · 2026</div></div>`}},
 terminal(p){const ph=phrase();const w=baseW(F),hw=heavyW(F);const cov=window.COVER;const n=weightsOf(F).length;
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
@@ -1898,13 +1905,33 @@ const splitN=(t,L)=>{const ws=t.split(/\s+/).filter(Boolean);const n=ws.length;L
 const fitLines=(lines,w,aw,cap)=>Math.min(cap,...lines.map(l=>aw*100/tw100(l,w)));
 const meta=(p,a,b)=>`<div style="position:absolute;left:7cqmin;right:7cqmin;top:6cqmin;display:flex;justify-content:space-between;gap:4cqmin;font:500 2cqmin ${MONO};letter-spacing:.1em;text-transform:uppercase;color:${muted(p)}"><span>${a}</span><span>${b}</span></div>`;
 // ширина текста при кегле 100px этим шрифтом — чтобы строку уместить в формат, а не обрезать
-const _tw=document.createElement('canvas').getContext('2d');function tw100(t,w,f){_tw.font=`${w} 100px ${fam(f||F)}`;const m=_tw.measureText(t);/* по реальным краям букв: росчерки рукописных выходят за ширину знака */return Math.max(1,m.width,(m.actualBoundingBoxLeft||0)+(m.actualBoundingBoxRight||0))*1.04}
+const _tw=document.createElement('canvas').getContext('2d');
+// Учитываем реальный регистр, боковые выносы и высоту краски, включая диакритику.
+function coverText(t,f){return CAPS.has(f[0])?t.toUpperCase():t}
+function coverMetrics(t,w,f=F){
+ _tw.font=`${w} 100px ${fam(f)}`;
+ return _tw.measureText(coverText(t,f))
+}
+function inkWidth(m){
+ return m.width+2*Math.max(0,m.actualBoundingBoxLeft||0,(m.actualBoundingBoxRight||0)-m.width)
+}
+function tw100(t,w,f){return Math.max(1,inkWidth(coverMetrics(t,w,f||F)))*1.04}
+function inkLeading(t,w,min=1,gap=.11){
+ const m=coverMetrics(t,w);
+ return Math.max(min,((m.actualBoundingBoxAscent||0)+(m.actualBoundingBoxDescent||0))/100+gap)
+}
+// Компенсируем смещение базовой линии у гарнитур с асимметричными метриками.
+function inkShift(t,w){
+ const m=coverMetrics(t,w);
+ if(!Number.isFinite(m.fontBoundingBoxAscent))return 0;
+ return ((m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)-(m.fontBoundingBoxAscent-m.fontBoundingBoxDescent))/200
+}
 /* сколько слов фразы влезает строкой в полном кегле (px), чтобы широкие шрифты не ужимались до нечитаемого */
 function fitWords(ph,w,fontPx,availPx){const ws=ph.split(/\s+/);const clean=a=>{while(a.length>1&&a[a.length-1].replace(/[^а-яёa-z]/gi,'').length<=2)a=a.slice(0,-1);return a.join(' ')};/* без висячего предлога в конце */for(let n=ws.length;n>1;n--){const t=clean(ws.slice(0,n));if(tw100(t,w)*fontPx/100<=availPx)return t}return ws[0]}
 /* кегль заголовка с переносами: самое длинное слово должно влезть в ширину (CSS-выражение) */
 /* подбирает кегль (px), при котором текст (части с отступом в em) помещается в рамку aw×ah с переносом по словам */
-function fitPx(parts,w,maxPx,aw,ah,lh,up){const sp=.3;const P=parts.map(([t,ind])=>[(up?t.toUpperCase():t).split(/\s+/).filter(Boolean).map(x=>tw100(x,w)/100),ind||0]);
- let z=maxPx;for(let k=0;k<60&&z>6;k++,z*=.95){let L=0,ok=true;for(const [ws,ind] of P){const a=aw-ind*z;let cur=0;L++;for(const x of ws){const ww=x*z;if(ww>a){ok=false;break}if(cur&&cur+sp*z+ww>a){L++;cur=ww}else cur+=(cur?sp*z:0)+ww}if(!ok)break}if(ok&&L*lh*z<=ah)break}return z}
+function fitPx(parts,w,maxPx,aw,ah,lh,up){const sp=tw100(" ",w)/100;const P=parts.map(([t,ind])=>[(up?t.toUpperCase():t).split(/ +/).filter(Boolean).map(x=>tw100(x,w)/100),ind||0]);
+ let z=maxPx;for(let k=0;k<60&&z>.5;k++,z*=.95){let L=0,ok=true;for(const [ws,ind] of P){const a=aw-ind*z;let cur=0;L++;for(const x of ws){const ww=x*z;if(ww>a){ok=false;break}if(cur&&cur+sp*z+ww>a){L++;cur=ww}else cur+=(cur?sp*z:0)+ww}if(!ok)break}if(ok&&L*lh*z<=ah)break}return z}
 function hSize(text,w,maxCq,availExpr,upper){const lw=Math.max(...text.split(/\s+/).map(x=>tw100(upper?x.toUpperCase():x,w)));return `min(${maxCq}cqmin,calc((${availExpr}) * ${(100/lw).toFixed(4)}))`}
 Object.assign(T,{
 spec(p){const w=baseW(F),hw=heavyW(F),cov=window.COVER,caps=CAPS.has(F[0]);const n=famWeights(F).length||F[5]||1;const cm=Math.min(CW,CH)/100;const port=!cov&&CH>CW*1.05;
@@ -1924,22 +1951,22 @@ scale2(p){const cov=window.COVER;const cm=Math.min(CW,CH)/100;const lw=airW(F),w
  const n=ws.length,L=n<=3?n:n<=6?3:4;const lines=[];for(let i=0;i<L;i++)lines.push(ws.slice(Math.round(i*n/L),Math.round((i+1)*n/L)));
  const aw=CW-14*cm,ah=CH*(cov?.5:.62);const gap=.6;
  const wid=l=>l.reduce((a,x)=>a+tw100(x,lw)/100,0)+(l.length-1)*gap;const mw=Math.max(...lines.map(wid));
- const z=Math.min(aw/mw,ah/(L*1.0),CH*.3);
+ const lh=inkLeading(ws.join(""),lw,1.13,.16);const z=Math.min(aw/mw,ah/(L*lh),CH*.3);
  const al=['flex-start','flex-end','center','flex-start'];
  const ss=BODY.split('. ');
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};overflow:hidden">
  ${meta(p,esc(F[0]),`${esc(CAT[F[1]])} · ${lw}`)}
- <div data-box style="position:absolute;left:7cqmin;right:7cqmin;top:${cov?'12cqmin':'15cqmin'};font-family:${ff()};font-weight:${lw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:1;letter-spacing:-.03em">
-  ${lines.map((l,i)=>`<div style="display:flex;justify-content:${l.length>1?'space-between':al[i%4]};gap:${gap}em">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div>
+ <div data-box style="position:absolute;left:7cqmin;right:7cqmin;top:${cov?'12cqmin':'15cqmin'};translate:0 ${inkShift(ws.join(""),lw).toFixed(3)}em;font-family:${ff()};font-weight:${lw};font-size:${(z/cm).toFixed(2)}cqmin;line-height:${lh};letter-spacing:-.03em">
+  ${lines.map((l,i)=>`<div style="display:flex;justify-content:${l.length>1?'space-between':al[i%4]};gap:${gap}em">${l.map(x=>`<span style="white-space:nowrap">${esc(x)}</span>`).join('')}</div>`).join('')}</div>
  <div style="position:absolute;left:7cqmin;bottom:${cov?'18cqh':'6cqmin'};font:500 2cqmin ${MONO};letter-spacing:.1em;color:${muted(p)}">01 —</div>
- <div style="position:absolute;right:7cqmin;bottom:${cov?'18cqh':'6cqmin'};width:${cov?'26%':'34%'};font-family:${tf()};font-weight:${tfw(w)};font-size:2cqmin;line-height:1.45;color:${muted(p)};text-wrap:pretty">${esc(ss[0])}.</div></div>`}},
+ <div style="position:absolute;right:7cqmin;bottom:${cov?'18cqh':'6cqmin'};width:${cov?'26%':'34%'};font-family:'Golos Text',sans-serif;font-size:2cqmin;line-height:1.45;color:${muted(p)};text-wrap:pretty">${esc(ss[0])}.</div></div>`}},
 waterfall(p){const w=baseW(F),cov=window.COVER;const cm=Math.min(CW,CH)/100;let S=cov?[15,9.5,6,3.8]:[15,9.5,6,3.8,2.5];if(!cov&&CH>CW*1.05){S=[];let z=17,h=0;const av=(CH-10*cm)/cm;while(z>=2.2){const r=z*1.12+3.2;if(h+r>av)break;S.push(+z.toFixed(1));h+=r;z*=.74}}if(F[1]==="Рукописный")S=S.map(v=>v*.8);const ph=fitWords(phrase(),w,S[0]*cm*.85,CW-23*cm);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:5cqmin 6.5cqmin ${cov?'21cqh':'5cqmin'};display:flex;flex-direction:column;justify-content:${CH>CW*1.05&&!cov?'center':'space-between'};gap:${CH>CW*1.05&&!cov?'2.4cqmin':'0'};overflow:hidden">
- ${S.map((z,i)=>`<div style="display:grid;grid-template-columns:8cqmin minmax(0,1fr);align-items:baseline;gap:2cqmin;border-top:${i?'1px solid':'0'} color-mix(in srgb,currentColor 25%,transparent);padding-top:${i?'.8cqmin':'0'}"><span style="font:600 1.8cqmin ${MONO};opacity:.55">${Math.round(z*6)}</span><span style="font-family:${ff()};font-weight:${w};font-size:min(${z}cqmin,calc((100cqw - 23cqmin) * ${(100/tw100(ph,w)).toFixed(4)}*${(z/S[0]).toFixed(3)}));line-height:${F[1]==="Рукописный"?1.5:1.15};white-space:nowrap;">${esc(ph)}</span></div>`).join('')}</div>`}},
+ ${S.map((z,i)=>`<div style="display:grid;grid-template-columns:8cqmin minmax(0,1fr);align-items:baseline;gap:2cqmin;border-top:${i?'1px solid':'0'} color-mix(in srgb,currentColor 25%,transparent);padding-top:${i?'.8cqmin':'0'}"><span style="font:600 1.8cqmin ${MONO};opacity:.55">${Math.round(z*6)}</span><span data-cover-row style="min-width:0;font-family:${ff()};font-weight:${w};font-size:min(${z}cqmin,calc((100cqw - 23cqmin) * ${(96/tw100(ph,w)).toFixed(4)}*${(z/S[0]).toFixed(3)}));line-height:${F[1]==="Рукописный"?1.5:1.15};white-space:nowrap;">${esc(ph)}</span></div>`).join('')}</div>`}},
 weights(p){const cov=window.COVER;let ws=famWeights(F);if(ws.length>7){const k=ws.length;ws=[0,1,2,3,4,5,6].map(i=>ws[Math.round(i*(k-1)/6)]).filter((v,i,a)=>a.indexOf(v)===i)}if(typeof loadFont==='function')loadFont(F).catch(()=>{});
  const n=ws.length,z=Math.min(12,(cov?64:80)/n/1.25);const cm=Math.min(CW,CH)/100;const ph=fitWords(phrase(),ws[ws.length-1],z*cm*.85,CW-31*cm);const WM=Math.max(...ws.map(x=>tw100(ph,x)));
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:5cqmin 6.5cqmin ${cov?'17cqh':'5cqmin'};display:flex;flex-direction:column;justify-content:center;gap:${z*.28}cqmin;overflow:hidden">
- ${ws.map(w=>`<div style="display:grid;grid-template-columns:16cqmin 1fr;align-items:baseline;gap:2cqmin"><span style="font:600 1.8cqmin ${MONO};opacity:.55;letter-spacing:.06em">${w} · ${esc(wName(w).toUpperCase())}</span><span style="font-family:${ff()};font-weight:${w};font-size:min(${z}cqmin,calc((100cqw - 31cqmin) * ${(100/WM).toFixed(4)}));line-height:1.1;white-space:nowrap;overflow:hidden">${esc(ph)}</span></div>`).join('')}</div>`}}
+ ${ws.map(w=>`<div style="display:grid;grid-template-columns:16cqmin minmax(0,1fr);align-items:baseline;gap:2cqmin"><span style="font:600 1.8cqmin ${MONO};opacity:.55;letter-spacing:.06em">${w} · ${esc(wName(w).toUpperCase())}</span><span data-cover-row style="min-width:0;font-family:${ff()};font-weight:${w};font-size:min(${z}cqmin,calc((100cqw - 31cqmin) * ${(95/WM).toFixed(4)}));line-height:1.1;white-space:nowrap;overflow:hidden">${esc(ph)}</span></div>`).join('')}</div>`}}
 });
 Object.assign(TPL_NAME,{spec:'Образец',scale2:'Разлёт',editorial:'Одиссея',waterfall:'Каскад',weights:'Начертания'});
 TPL_BY_SLOT.r169.push('editorial','terminal','note','spec','waterfall','scale2');TPL_BY_SLOT.r45.push('spec','waterfall','scale2');TPL_BY_SLOT.r21.push('spec','waterfall');TPL_BY_SLOT.r45.push('editorial','terminal','note');TPL_BY_SLOT.r11.push('terminal','note');TPL_BY_SLOT.r21.push('editorial','terminal');
@@ -2139,10 +2166,10 @@ sizes(p){const ph=phrase();const w=baseW(F);const S=[[1.4,'9'],[1.9,'12'],[2.6,'
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:3.4cqmin 4cqmin;display:flex;flex-direction:column;gap:1.4cqmin;overflow:hidden">
  <div style="display:flex;justify-content:space-between;font:600 2.2cqmin 'JetBrains Mono',monospace;letter-spacing:.08em;opacity:.8"><span>РАЗМЕРНЫЙ РЯД · ${esc(F[0].toUpperCase())}</span><span style="color:${p[3]}">ЧИТАЕТСЯ?</span></div>
  ${S.map(([z,l])=>`<div style="display:grid;grid-template-columns:7cqmin 1fr;align-items:baseline;gap:2cqmin;border-top:1px solid ${p[2]}26;padding-top:.8cqmin"><span style="font:2cqmin 'JetBrains Mono',monospace;opacity:.55">${l} pt</span><span style="font-family:${ff()};font-weight:${w};font-size:${z}cqmin;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:clip">${esc(ph)}</span></div>`).join('')}</div>`}},
-hardletters(p){const hw=heavyW(F);const L=['Ж','Д','Л','Ы','Щ','Й','Ф','Ю','Я','Ё','Ъ','Ц'];
- return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:3.6cqmin;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto repeat(3,1fr);gap:1.2cqmin;overflow:hidden">
+hardletters(p){const hw=heavyW(F);const L=['Ж','Д','Л','Ы','Щ','Й','Ф','Ю','Я','Ё','Ъ','Ц'];const glyphSize=posterSize(L,hw,Math.min(11,17/inkLeading(L.join(""),hw)),19);
+ return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:3.6cqmin;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(3,minmax(0,1fr));gap:1.2cqmin;overflow:hidden">
  <div style="grid-column:1/-1;display:flex;justify-content:space-between;font:600 2.2cqmin 'JetBrains Mono',monospace;letter-spacing:.08em;opacity:.8"><span>ТРУДНЫЕ БУКВЫ КИРИЛЛИЦЫ</span><span>${esc(F[0].toUpperCase())}</span></div>
- ${L.map((c,i)=>`<div style="position:relative;border:1px solid ${p[2]}30;border-radius:1.6cqmin;display:grid;place-items:center;${i===0?`background:${p[3]};color:${p[1]};border-color:transparent`:''}"><span style="font-family:${ff()};font-weight:${hw};font-size:11cqmin;line-height:1">${c}</span><span style="position:absolute;left:1.2cqmin;bottom:.9cqmin;right:1cqmin;font:1.55cqmin 'JetBrains Mono',monospace;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((NOTES[c]||'').replace(/^[^:]*:\s*/,''))}</span></div>`).join('')}</div>`}},
+ ${L.map((c,i)=>`<div style="position:relative;border:1px solid ${p[2]}30;border-radius:1.6cqmin;display:grid;place-items:center;${i===0?`background:${p[3]};color:${p[1]};border-color:transparent`:''}"><span style="translate:0 ${inkShift(c,hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};font-size:${glyphSize}cqmin;line-height:1;margin-bottom:2cqmin">${c}</span><span style="position:absolute;left:1.2cqmin;bottom:.9cqmin;right:1cqmin;font:1.55cqmin 'JetBrains Mono',monospace;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((NOTES[c]||'').replace(/^[^:]*:\s*/,''))}</span></div>`).join('')}</div>`}},
 pairing(p){const ph=phrase();const hw=heavyW(F);const pr=(typeof pairsFor==='function'?pairsFor(F,1):[]).map(x=>x&&(x.b||x[2])).find(x=>x&&x!==F);const b=pr||tPart()||F;if(b!==F)loadFont(b).catch(()=>{});
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};color:${p[2]};padding:5cqmin;display:flex;flex-direction:column;gap:2.4cqmin;overflow:hidden">
  <div style="font:600 2.2cqmin 'JetBrains Mono',monospace;letter-spacing:.08em;opacity:.8">ПАРА · ${esc(F[0].toUpperCase())} + ${esc(b[0].toUpperCase())}</div>
@@ -2186,9 +2213,10 @@ const printCaptions={
 };
 const artByFont={"anton": ["40a", "40b", 8, 9, 31], "balhattan": ["40a", "40b"], "bebas-neue": ["40a", "40b"], "oswald": ["40a", "40b", 31], "inter-tight": [8, 9], "russo-one": [8, 9], "dela-gothic-one": [8, 46], "unbounded": [9, 31], "playfair-display": [30], "literata": [30], "sofia-sans-extra-condensed": [30], "fira-sans-extra-condensed": [30], "prata": [31, 46], "neonic": [46], "doto-cyrillic": [46]};
 const artLabels={64:'Набор',8:'Дубль',9:'Город',30:'Курсив',31:'Фотодневник','40a':'Газета','40b':'Афиша',46:'Буквица',61:'Эхо',62:'Рассеяние',63:'Ось'};
+const weakThumbnails=new Set(['rubik-puddles','rubik-scribble','znikomit','znikomitno25']);
 function printsFor(f){
  const s=f[7];
- return [...(printExamples.has(s)?['previous']:[]),...(artByFont[s]||[]),...(coverChoice[s]?[coverChoice[s]]:[])];
+ return [...(printExamples.has(s)?['previous']:[]),...(artByFont[s]||[]),...(coverChoice[s]&&!weakThumbnails.has(s)?[coverChoice[s]]:[])];
 }
 function printPath(s,key){
  if(key==='previous')return 'covers/'+s+'.webp';
@@ -2504,8 +2532,8 @@ function posterSize(lines,weight,maxSize,room,tracking=0){
  _tw.font=(WOV?.s===F[7]&&document.getElementById('smp')?.style.fontStyle==='italic'?'italic ':'')+weight+' 100px '+fam(F);
  let width=1;
  for(const t of lines){
-  const m=_tw.measureText(t);
-  width=Math.max(width,m.width+2*Math.max(0,m.actualBoundingBoxLeft||0,(m.actualBoundingBoxRight||0)-m.width)+100*tracking*t.length)
+  const m=_tw.measureText(coverText(t,F));
+  width=Math.max(width,inkWidth(m)+100*tracking*t.length)
  }
  return Math.min(maxSize,room*95/width).toFixed(2)
 }
@@ -2520,13 +2548,13 @@ tape(p){const ws=nb(phrase()).split(/ +/).slice(0,5);const r=RS('tape');const hw
 // 2. Мазки кистью за каждой строкой
 brush(p){const ws=posterWords(5);const r=RS('brush');const hw=heavyW(F);
  const bar=()=>{const a=[];for(let i=0;i<=10;i++)a.push(`${i*10}% ${(r()*18).toFixed(0)}%`);for(let i=10;i>=0;i--)a.push(`${i*10}% ${(82+r()*18).toFixed(0)}%`);return a.join(',')};
- return {html:`<div style="position:absolute;inset:0;background:${p[1]};display:flex;flex-direction:column;justify-content:center;padding:6cqmin 7cqmin;gap:.6cqmin;overflow:hidden">
- ${ws.map((w,i)=>`<div style="position:relative;align-self:${i%2?'flex-end':'flex-start'};padding:.4cqmin 3cqmin"><i style="position:absolute;inset:0 -2cqmin;background:${p[3]};clip-path:polygon(${bar()})"></i><span class="sw" style="position:relative;display:inline-block;font-family:${ff()};font-weight:${hw};font-size:13cqmin;line-height:.95;color:${p[1]};text-transform:uppercase;white-space:nowrap">${esc(w)}</span></div>`).join('')}
+ return {html:`<div style="position:absolute;inset:0;background:${p[1]};display:flex;flex-direction:column;justify-content:center;padding:6cqmin 7cqmin;gap:1.3cqmin;overflow:hidden">
+ ${ws.map((w,i)=>`<div style="position:relative;align-self:${i%2?'flex-end':'flex-start'};padding:1cqmin 3cqmin"><i style="position:absolute;inset:0 -2cqmin;background:${p[3]};clip-path:polygon(${bar()})"></i><span class="sw" style="position:relative;display:inline-block;translate:0 ${inkShift(w.toUpperCase(),hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};font-size:${Math.min(12,82/ws.length/inkLeading(w.toUpperCase(),hw,1.24,.4))}cqmin;line-height:${inkLeading(w.toUpperCase(),hw,1.24,.4)};color:${p[1]};text-transform:uppercase;white-space:nowrap">${esc(w)}</span></div>`).join('')}
  <div style="display:flex;justify-content:space-between;margin-top:3cqmin;font:500 1.9cqmin 'JetBrains Mono',monospace;color:${p[2]};opacity:.75"><span>ПЛАСТИНКА</span><span>${esc(F[0])}</span><span>СТОРОНА А</span></div></div>`,after(el){shrinkW(el,.78)}}},
 // 3. Перечёркнуто: плотный блок + слово-граффити поверх
 graffiti(p){const ws=posterWords(4);const hw=heavyW(F);const tag=(words().slice(-1)[0]||'ДА').replace(/[,.!?]/g,'');
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};display:grid;place-items:center;overflow:hidden">
- <div class="sw" style="width:max-content;font-family:${ff()};font-weight:${hw};color:${p[2]};font-size:15cqmin;line-height:.86;text-align:center;text-transform:uppercase;letter-spacing:-.02em">${ws.map(esc).join('<br>')}</div>
+ <div class="sw" style="width:max-content;font-family:${ff()};font-weight:${hw};color:${p[2]};font-size:${posterSize(ws.map(x=>x.toUpperCase()),hw,15,80)}cqmin;line-height:${inkLeading(ws.join("").toUpperCase(),hw,1,.08)};text-align:center;text-transform:uppercase;letter-spacing:-.02em">${ws.map(esc).join('<br>')}</div>
  <div style="position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%) rotate(-14deg);font-family:${ff()};font-weight:${hw};font-style:${F[6]?'italic':'normal'};font-size:${posterSize([tag],hw,22,82)}cqmin;line-height:1;color:${p[3]};text-align:center;mix-blend-mode:${p[1]<'#8'?'screen':'multiply'};opacity:.92;filter:blur(.15cqmin)">${esc(tag)}</div></div>`,after(el){shrinkW(el,.88)}}},
 // 4. Бейдж «Привет, меня зовут»
 nametag(p){const ws=posterWords(2);const hw=heavyW(F);
@@ -2542,9 +2570,9 @@ justify(p){const ws=RW(5);const hw=heavyW(F);
  ${ws.map((w,i)=>`<div class="jl" style="font-family:${ff()};font-weight:${hw};font-size:12cqmin;line-height:.92;white-space:nowrap;text-transform:uppercase;transform-origin:left center;${i===ws.length-1?`color:${p[3]}`:''}">${i===Math.floor(ws.length/2)?'⊕ ':''}${esc(w)}${i===Math.floor(ws.length/2)?' ⊕':''}</div>`).join('')}</div>`,
  after(el){const box=el.querySelector('.art>div');if(!box)return;const W=box.clientWidth-parseFloat(getComputedStyle(box).paddingLeft)*2;el.querySelectorAll('.jl').forEach(l=>{const w=l.scrollWidth;if(w>0)l.style.transform=`scaleX(${Math.min(3,W/w).toFixed(3)})`})}}},
 // 6. Повтор: слово снова и снова, последнее — в акценте
-repeat(p){const w=RW(1)[0];const hw=heavyW(F);const n=7;
+repeat(p){const w=RW(1)[0];const hw=heavyW(F);const n=7;const lh=inkLeading(w,hw,1.08,.14);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};display:flex;flex-direction:column;justify-content:center;padding:4cqmin 7cqmin;overflow:hidden">
- ${Array.from({length:n},(_,i)=>`<div style="font-family:${ff()};font-weight:${hw};font-size:${posterSize([w],hw,12,83)}cqmin;line-height:1.04;color:${i===n-1?p[3]:p[2]};opacity:${i===n-1?1:(.18+i*.11).toFixed(2)};white-space:nowrap">${esc(w)}</div>`).join('')}</div>`}},
+ ${Array.from({length:n},(_,i)=>`<div style="font-family:${ff()};font-weight:${hw};font-size:${posterSize([w],hw,Math.min(12,86/n/lh),83)}cqmin;line-height:${lh};color:${i===n-1?p[3]:p[2]};opacity:${i===n-1?1:(.18+i*.11).toFixed(2)};white-space:nowrap">${esc(w)}</div>`).join('')}</div>`}},
 // 7. Тоннель: слово рамками уходит вглубь
 tunnel(p){const w=RW(2).join(' ').toUpperCase();const hw=heavyW(F);const n=6;
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};overflow:hidden">
@@ -2585,21 +2613,21 @@ sticky(p){const ws=posterWords(5);const hw=heavyW(F);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};display:grid;place-items:center;overflow:hidden">
  <div style="width:62cqmin;height:62cqmin;background:#FBE98A;transform:rotate(2.5deg);box-shadow:0 2.4cqmin 3cqmin -1cqmin rgba(0,0,0,.35);padding:6cqmin 5cqmin;display:flex;flex-direction:column;justify-content:center;gap:1cqmin;position:relative">
   <div style="position:absolute;left:0;right:0;top:0;height:9cqmin;background:linear-gradient(#F3DC6F,#FBE98A)"></div>
-  ${ws.map((w,i)=>`<div style="position:relative;font-family:${ff()};font-weight:${hw};font-size:${posterSize(ws,hw,Math.min(14,42/ws.length),46)}cqmin;white-space:nowrap;line-height:1.08;color:#2A2A2A;transform:translateX(${i%2?4:0}cqmin)">${esc(w)}</div>`).join('')}</div></div>`}},
+  ${ws.map((w,i)=>`<div style="position:relative;font-family:${ff()};font-weight:${hw};font-size:${posterSize(ws,hw,Math.min(14,42/ws.length/inkLeading(ws.join(""),hw)),46)}cqmin;white-space:nowrap;line-height:${inkLeading(w,hw,1.08)};color:#2A2A2A;transform:translateX(${i%2?4:0}cqmin)">${esc(w)}</div>`).join('')}</div></div>`}},
 // 14. Вышитая нашивка-облачко
 patch(p){const ws=posterWords(2);const hw=heavyW(F);
  return {html:`<div style="position:absolute;inset:0;background:${PAPER};display:grid;place-items:center;overflow:hidden">
  <div style="position:relative;padding:7cqmin 9cqmin;background:${p[3]==='#F4EFE6'||p[3]==='#FFF4DC'?'#2F6FD6':p[3]};border-radius:12cqmin;box-shadow:inset 0 0 0 1.4cqmin rgba(255,255,255,.18),0 1.6cqmin 3cqmin rgba(0,0,0,.25);max-width:84%">
   <i style="position:absolute;inset:1.6cqmin;border:.6cqmin dashed rgba(255,255,255,.85);border-radius:10cqmin"></i>
   <i style="position:absolute;right:8%;bottom:-5cqmin;width:10cqmin;height:10cqmin;background:inherit;clip-path:polygon(0 0,100% 0,90% 100%)"></i>
-  <span style="position:relative;display:block;text-align:center;font-family:${ff()};font-weight:${hw};font-size:${posterSize(ws,hw,12,62)}cqmin;line-height:1.11;color:#fff;text-shadow:0 .3cqmin 0 rgba(0,0,0,.25);white-space:nowrap">${ws.map(esc).join('<br>')}</span></div></div>`}},
+  <span style="position:relative;display:block;text-align:center;font-family:${ff()};font-weight:${hw};font-size:${posterSize(ws,hw,12,62)}cqmin;line-height:${inkLeading(ws.join(""),hw,1.12,.15)};color:#fff;text-shadow:0 .3cqmin 0 rgba(0,0,0,.25);white-space:nowrap">${ws.map(esc).join('<br>')}</span></div></div>`}},
 // 15. Приглашение в конверте
 invite(p){const ph=phrase();const w=baseW(F),hw=heavyW(F);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};display:grid;place-items:center;overflow:hidden">
  <div style="position:relative;width:74cqmin;height:56cqmin;margin-top:14cqmin">
   <div style="position:absolute;left:5%;right:5%;bottom:30%;height:92%;background:#FBF7EC;box-shadow:0 1cqmin 2cqmin rgba(0,0,0,.15);padding:5cqmin 5cqmin;text-align:center;color:#1C2A6B">
-   <div style="font-family:${ff()};font-weight:${hw};font-size:${posterSize(["приглашён"],hw,9,55)}cqmin;line-height:1.12;margin-bottom:2.4cqmin">Ты приглашён</div>
-   <div style="font-family:${tf()};font-weight:${tfw(w)};font-size:${posterSize(ph.split(/ +/),tfw(w),3.2,54)}cqmin;line-height:1.3;opacity:.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(ph)}</div></div>
+   <div data-cover-row style="translate:0 ${inkShift("Ты приглашён",hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};font-size:${posterSize(["Ты приглашён"],hw,8,49)}cqmin;line-height:${inkLeading("Ты приглашён",hw,1.2)};white-space:nowrap;margin-bottom:2.4cqmin">Ты приглашён</div>
+   <div style="font-family:'Golos Text',sans-serif;font-size:3cqmin;line-height:1.3;opacity:.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(ph)}</div></div>
   <div style="position:absolute;inset:auto 0 0 0;height:62%;background:#E8DCC4;clip-path:polygon(0 0,50% 48%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -1cqmin 2cqmin rgba(0,0,0,.08)"></div>
   <div style="position:absolute;left:50%;bottom:16%;transform:translateX(-50%);width:9cqmin;height:9cqmin;border-radius:50%;background:${p[3]};box-shadow:0 .4cqmin .8cqmin rgba(0,0,0,.3)"></div></div></div>`}},
 // 16. Объявление с отрывными язычками
@@ -2621,9 +2649,9 @@ badge(p){const nm=RW(2).join(' ');const hw=heavyW(F),bw=baseW(F);const code=Stri
  <div style="position:absolute;top:0;left:50%;width:2.4cqmin;height:16%;background:${p[3]};transform:translateX(-50%)"></div>
  <div style="width:54cqmin;background:#F4F4F1;border-radius:2.4cqmin;box-shadow:0 2cqmin 4cqmin rgba(0,0,0,.3);padding:4cqmin;color:${INK};margin-top:6cqmin">
   <div style="width:12cqmin;height:2.4cqmin;border-radius:2cqmin;background:#ccc;margin:0 auto 3.6cqmin"></div>
-  <div style="font-family:${ff()};font-weight:${hw};font-size:${posterSize(["ЭКИПАЖ"],hw,8,45,.06)}cqmin;letter-spacing:.06em;text-align:center">ЭКИПАЖ</div>
+  <div style="translate:0 ${inkShift("ЭКИПАЖ",hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};font-size:${posterSize(["ЭКИПАЖ"],hw,8,45,.06)}cqmin;line-height:${inkLeading("ЭКИПАЖ",hw,1.1)};letter-spacing:.06em;text-align:center">ЭКИПАЖ</div>
   <div style="font:500 2.2cqmin 'Golos Text',sans-serif;opacity:.6;margin-top:3cqmin">привет, меня зовут</div>
-  <div style="font-family:${ff()};font-weight:${bw};font-size:${posterSize(nm.split(/ +/),bw,5.2,45)}cqmin;line-height:1.05;margin:.6cqmin 0 2cqmin">${esc(nm)}</div>
+  <div style="translate:0 ${inkShift(nm,bw).toFixed(3)}em;font-family:${ff()};font-weight:${bw};font-size:${posterSize(nm.split(/ +/),bw,5.2,45)}cqmin;line-height:${inkLeading(nm,bw,1.22,.2)};margin:2cqmin 0 2.4cqmin">${esc(nm)}</div>
   <div style="display:flex;justify-content:space-between;font:500 2cqmin 'JetBrains Mono',monospace"><span>код ${code}</span><span>доступ: борт</span></div>
   <div style="height:5cqmin;margin-top:2.4cqmin;background:repeating-linear-gradient(90deg,${INK} 0 .4cqmin,transparent .4cqmin .9cqmin,${INK} .9cqmin 1.6cqmin,transparent 1.6cqmin 2cqmin)"></div></div></div>`}},
 // 19. Кинопостер с блоком титров
@@ -2635,15 +2663,15 @@ movie(p){const t=RW(2).join(' ').toUpperCase();const hw=heavyW(F),bw=baseW(F);co
  <div style="font-family:${tf()};font-weight:${tfw(bw)};font-size:1.7cqmin;line-height:1.25;opacity:.75;text-transform:uppercase;letter-spacing:.02em">фильм экипажа ${esc(F[0])} в ролях ${names} оператор Ю. Гагарин художник по шрифтам ${esc(F[0])} монтаж и звук бортовой отдел продюсеры Perasperadastra</div></div>`,after(el){fitX(el,.88,.3)}}},
 // 20. Пилюли: текст с цветными капсулами и точками между словами
 pills(p){const ws=RW(8);const hw=heavyW(F);const r=RS('pl');
- return {html:`<div style="position:absolute;inset:0;background:${PAPER};padding:6cqmin;display:flex;flex-direction:column;justify-content:center;overflow:hidden;color:${INK}">
- <div style="font-family:${ff()};font-weight:${hw};font-size:${posterSize(ws.map(w=>w.toUpperCase()),hw,9,84)}cqmin;line-height:1.02;text-transform:uppercase;text-align:${R(['left','right','center'])}">${ws.map((w,i)=>{const k=r();return esc(w)+(i<ws.length-1?(k<.35?` <i style="display:inline-block;width:${(8+r()*14).toFixed(0)}cqmin;height:.62em;border-radius:1em;background:${p[3]};vertical-align:.05em"></i> `:k<.6?` <i style="display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#F2C230;vertical-align:.05em"></i> `:' '):'')}).join('')}</div></div>`}},
+ return {html:`<div style="position:absolute;inset:0;background:${PAPER};padding:6cqmin 10cqmin;display:flex;flex-direction:column;justify-content:center;overflow:hidden;color:${INK}">
+ <div style="font-family:${ff()};font-weight:${hw};font-size:${posterSize(ws.map(w=>w.toUpperCase()),hw,8.4,74)}cqmin;line-height:${inkLeading(ws.join("").toUpperCase(),hw,1.18)};text-transform:uppercase;text-wrap:balance;text-align:${R(['left','right','center'])}">${ws.map((w,i)=>{const k=r();return esc(w)+(i<ws.length-1?(k<.35?` <i style="display:inline-block;width:${(8+r()*14).toFixed(0)}cqmin;height:.62em;border-radius:1em;background:${p[3]};vertical-align:.05em"></i> `:k<.6?` <i style="display:inline-block;width:.6em;height:.6em;border-radius:50%;background:#F2C230;vertical-align:.05em"></i> `:' '):'')}).join('')}</div></div>`}},
 // 21. Системное окно «100% готово»
 dialog(p){const ph=phrase();const hw=heavyW(F),bw=baseW(F);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};display:grid;place-items:center;overflow:hidden">
  <div style="width:72cqmin;background:#D4D0C8;border:.5cqmin solid;border-color:#fff #555 #555 #fff;box-shadow:1cqmin 1cqmin 0 rgba(0,0,0,.3)">
   <div style="background:linear-gradient(90deg,#0A246A,#3A6EA5);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1cqmin 1.6cqmin;font-family:${tf()};font-weight:${tfw(hw)};font-size:3cqmin">ЖИЗНЬ.EXE<span style="background:#D4D0C8;color:#000;padding:0 1.2cqmin;border:.3cqmin solid;border-color:#fff #555 #555 #fff;font:700 2.4cqmin sans-serif">×</span></div>
   <div style="padding:4cqmin;text-align:center;color:#000">
-   <div style="font-family:${ff()};font-weight:${hw};font-size:${posterSize(posterWords(4),hw,6,61)}cqmin;line-height:1.05;margin-bottom:2.4cqmin;text-wrap:balance">${esc(RW(4).join(' '))}</div>
+   <div style="translate:0 ${inkShift(ph,hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};font-size:${posterSize(RW(4),hw,6,56)}cqmin;line-height:${inkLeading(ph,hw,1.25,.25)};margin-bottom:3cqmin;text-wrap:balance">${esc(RW(4).join(' '))}</div>
    <div style="height:4cqmin;border:.3cqmin solid;border-color:#555 #fff #fff #555;background:#fff;padding:.4cqmin"><div class="pb" style="height:100%;width:100%;background:repeating-linear-gradient(90deg,#0A246A 0 2cqmin,transparent 2cqmin 2.5cqmin)"></div></div>
    <div style="font-family:${tf()};font-weight:${tfw(bw)};font-size:2.6cqmin;margin:1.6cqmin 0 2.4cqmin" class="pt">100% готово</div>
    <span style="display:inline-block;padding:.8cqmin 5cqmin;border:.4cqmin solid;border-color:#fff #555 #555 #fff;font-family:${tf()};font-weight:${tfw(bw)};font-size:2.8cqmin">Отмена</span></div></div></div>`,
@@ -2654,17 +2682,17 @@ edges(p){const w=RW(1)[0];const hw=heavyW(F),bw=baseW(F);const ws=words();const 
  <div style="position:absolute;left:4cqmin;top:4cqmin;right:4cqmin;display:flex;justify-content:space-between">${s('ЛЕКЦИЯ')}${s(String(new Date().getDate()).padStart(2,'0')+'.'+String(new Date().getMonth()+1).padStart(2,'0'))}${s('19:30')}</div>
  <div style="position:absolute;left:4cqmin;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl">${s(ws.slice(1,4).join(' ').toUpperCase())}</div>
  <div style="position:absolute;right:4cqmin;top:50%;transform:translateY(-50%);writing-mode:vertical-rl">${s(F[0].toUpperCase()+' · '+CAT[F[1]])}</div>
- <div style="position:absolute;inset:0;display:grid;place-items:center"><span style="font-family:${ff()};font-weight:${hw};font-size:${Math.min(28,125/Math.max(3,w.length))}cqmin;line-height:1;color:${p[3]}" class="fx">${esc(w)}</span></div>
- <div style="position:absolute;left:4cqmin;right:4cqmin;bottom:4cqmin;display:flex;justify-content:space-between">${s('ВХОД СВОБОДНЫЙ')}${s('БОЛЬШОЙ ЗАЛ')}</div></div>`,after(el){fitX(el,.74)}}},
+ <div style="position:absolute;inset:0;display:grid;place-items:center"><span style="translate:0 ${inkShift(w,hw).toFixed(3)}em;font-family:${ff()};font-weight:${hw};font-size:${posterSize([w],hw,56/inkLeading(w,hw,1.35),72)}cqmin;line-height:1;color:${p[3]}" class="fx">${esc(w)}</span></div>
+ <div style="position:absolute;left:4cqmin;right:4cqmin;bottom:4cqmin;display:flex;justify-content:space-between">${s('ВХОД СВОБОДНЫЙ')}${s('БОЛЬШОЙ ЗАЛ')}</div></div>`}},
 // 23. Огромное слово вертикально, поверх — подпись
 tower(p){const w=RW(1)[0].toUpperCase().replace(/[,.!?]/g,'');const hw=heavyW(F),bw=baseW(F);
  return {html:`<div style="position:absolute;inset:0;background:${p[1]};overflow:hidden">
- <div style="position:absolute;right:${F[1]==="Рукописный"?16:9}cqmin;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:${ff()};font-weight:${hw};font-size:${Math.min(40,150/Math.max(3,w.length))}cqh;line-height:1.1;color:${p[2]};white-space:nowrap" class="fx" data-v="1" data-f=".94">${esc(w)}</div>
+ <div style="position:absolute;right:${F[1]==="Рукописный"?16:9}cqmin;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;font-family:${ff()};font-weight:${hw};font-size:${Math.min(40,150/Math.max(3,w.length))}cqh;line-height:1.1;color:${p[2]};white-space:nowrap" class="fx" data-v="1" data-f=".84">${esc(w)}</div>
  <div style="position:absolute;left:6cqmin;bottom:6cqmin;max-width:45%;font-family:${tf()};font-weight:${tfw(bw)};font-size:${posterSize(words().slice(1,8),bw,3.4,42)}cqmin;line-height:1.25;color:${p[3]}">${esc(words().slice(1,8).join(' '))}</div>
  <div style="position:absolute;left:6cqmin;top:6cqmin;font:600 2cqmin 'JetBrains Mono',monospace;color:${p[2]};opacity:.7">${esc(F[0])}<br>3 НОМИНАЦИИ</div></div>`,after(el){fitX(el,.88,F[1]==="Рукописный"?.24:.36)}}},
 // 24. Ризография: два прогона краской со сдвигом
 riso(p){const ws=posterWords(4);const hw=heavyW(F);const a='#FF4E9B',b='#1E5BFF';const txt=ws.map(esc).join('<br>');
- const layer=(c,dx,dy)=>`<div style="position:absolute;inset:0;display:grid;place-items:center;transform:translate(${dx}cqmin,${dy}cqmin)"><div class="sw" style="font-family:${ff()};font-weight:${hw};font-size:13cqmin;line-height:.92;text-align:center;color:${c};mix-blend-mode:multiply;text-transform:uppercase;width:max-content">${txt}</div></div>`;
+ const layer=(c,dx,dy)=>`<div style="position:absolute;inset:0;display:grid;place-items:center;transform:translate(${dx}cqmin,${dy}cqmin)"><div class="sw" style="font-family:${ff()};font-weight:${hw};font-size:${posterSize(ws.map(x=>x.toUpperCase()),hw,13,80)}cqmin;line-height:${inkLeading(ws.join("").toUpperCase(),hw,1.14,.2)};text-align:center;color:${c};mix-blend-mode:multiply;text-transform:uppercase;width:max-content">${txt}</div></div>`;
  return {html:`<div style="position:absolute;inset:0;background:#F4EFE3;overflow:hidden">${layer(b,-.6,-.4)}${layer(a,.7,.5)}
  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.16) .5px,transparent .6px);background-size:1.2cqmin 1.2cqmin;mix-blend-mode:multiply"></div></div>`,after(el){shrinkW(el,.88)}}},
 // 25. Письмо с маркером
