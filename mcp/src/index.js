@@ -4,15 +4,20 @@
 const SITE = 'https://fonts.perasperadastra.ru';
 const ZIP = 'https://raw.githubusercontent.com/perasperadastranew/fonts/files/';
 const VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
-const TTL = 60 * 60 * 1000;
+const TTL = 10 * 60 * 1000;
 
 let DB = null, DB_AT = 0;
 async function db(env) {
   if (DB && Date.now() - DB_AT < TTL) return DB;
   const url = (env && env.DATA_URL) || SITE + '/mcp/fonts.json';
-  const r = await fetch(url, { cf: { cacheTtl: 3600, cacheEverything: true } });
+  const r = await fetch(url + (url.includes('?') ? '&' : '?') + 'review=2', { cf: { cacheTtl: 600, cacheEverything: true } });
   if (!r.ok) { if (DB) return DB; throw new Error('Каталог недоступен: ' + r.status); }
   const d = await r.json();
+  if (!Array.isArray(d.restricted)) throw Error('Каталог без правил выдачи. Повторите запрос позже.');
+  for(const f of d.restricted) {
+    if(!blocked(f) && !f.author_download) throw Error('Проверьте правила выдачи для '+f.slug);
+    d.fonts.push(f);
+  }
   const meta = d.meta;
   const uName = Object.fromEntries(meta.uses.map(u => [u.id, u])), mName = Object.fromEntries(meta.moods.map(m => [m.id, m])), cName = Object.fromEntries(meta.collections.map(c => [c.id, c]));
   for (const f of d.fonts) {
@@ -31,9 +36,11 @@ const TR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з:
 const lat = s => s.replace(/[а-я]/g, c => TR[c] ?? c);
 const skel = s => lat(s).replace(/[^a-z0-9]/g, '').replace(/(.)\1+/g, '$1').replace(/[aeiouy]/g, '');
 const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const blocked = f => reviewSlugs.has(f.slug) || ['no','conflict'].includes(f.review?.share);
+const status = f => f.review ? ({open:'открытая лицензия',commercial:'коммерческий дизайн разрешён',conditions:'особые условия',unknown:'условия не подтверждены',paid:'для коммерции нужна покупка',personal:'только личное использование'})[f.review.use] : STATUS[f.license_status];
 const STATUS = {
   open: 'открытая лицензия — можно в коммерции и для клиентов',
-  author: 'бесплатно на условиях автора — прочитай условия (get_font) перед коммерцией',
+  author: 'индивидуальные условия — проверь get_font перед использованием',
   unclear: 'условия уточняются — для клиентских и коммерческих проектов лучше не брать',
 };
 const pageUrl = f => `${SITE}/#/font/${f.slug}`;
@@ -74,7 +81,7 @@ function notFound(d, q) {
 }
 
 function line(f) {
-  return `- **${f.name}** (slug: ${f.slug}) — ${f.class.toLowerCase()}, ${f.styles} ${plural(f.styles)}, вес ${weightsText(f)}${f.italic ? ', есть курсив' : ''}. Лицензия: ${f.license} [${f.license_status}]. ${pageUrl(f)}`;
+  return `- **${f.name}** (slug: ${f.slug}) — ${f.class.toLowerCase()}, ${f.styles} ${plural(f.styles)}, вес ${weightsText(f)}${f.italic ? ', есть курсив' : ''}. Лицензия: ${f.license} [${f.license_status}]. ${blocked(f)?'Выдача ZIP отключена. ':''} ${pageUrl(f)}`;
 }
 function plural(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'начертание' : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 'начертания' : 'начертаний'; }
 
@@ -201,13 +208,17 @@ async function callTool(name, a, env) {
       f.moods.length ? `Настроение: ${f.moods.map(M).join(', ')}.` : '',
       f.readability != null ? `Читаемость в мелком размере: ${f.readability}/100.` : '',
       f.collections.length ? `В подборках: ${f.collections.map(C).join(', ')}.` : '',
-      `\n**Лицензия:** ${f.license} — ${STATUS[f.license_status]}.`,
-      f.terms ? `\nУсловия (из архива):\n> ${f.terms.replace(/\n/g, '\n> ')}` : '',
+      `\n**Лицензия:** ${f.license} — ${status(f)}.`,
+      f.terms ? `\nУсловия и пояснения:\n> ${f.terms.replace(/\n/g, '\n> ')}` : '',
       f.license_status === 'open' && /BY/.test(f.license) ? 'Условие: указать автора шрифта.' : '',
-      `\nСтраница: ${pageUrl(f)}\nСкачивание: ${f.author_download || (reviewSlugs.has(f.slug) ? 'архив недоступен' : zipUrl(f))}\nИсточник автора: ${f.source || '—'}`,
+      `\nСтраница: ${pageUrl(f)}\nСкачивание: ${f.author_download || (blocked(f) ? 'архив недоступен' : zipUrl(f))}\nИсточник условий: ${f.source || '—'}`,
       f.similar && f.similar.length ? `\nПохожие: ${f.similar.join(', ')}` : '',
     ];
     return out.filter(Boolean).join('\n');
+  }
+  if (f.review && (name === 'get_download' && blocked(f) || name === 'get_font_css' && (blocked(f) || !f.review.web))) {
+    const reason = name === 'get_download' ? 'Выдача архива приостановлена.' : 'Готовый код подключения не выдаётся. Сверьте права на веб-версию.';
+    return [f.name,reason,status(f),f.terms,f.source,pageUrl(f)].filter(Boolean).join('\n');
   }
   if (reviewSlugs.has(f.slug) && ['get_font_css','get_download'].includes(name)) return 'Выдача файлов приостановлена. Проверьте условия лицензии. ' + (f.slug==='belozersk-font' ? pageUrl(f) : f.source);
   if (name === 'get_font_css') {
@@ -221,14 +232,15 @@ async function callTool(name, a, env) {
     const fam = f.name.replace(/'/g, "\\'");
     const css = faces.map(x => `@font-face {\n  font-family: '${fam}';\n  src: url("${woff2Url(f, x)}") format("woff2");\n  font-weight: ${x.weight[0] === x.weight[1] ? x.weight[0] : x.weight.join(' ')};\n  font-style: ${x.italic ? 'italic' : 'normal'};\n  font-display: swap;\n}`).join('\n');
     const fb = /Антиква/.test(f.class) ? 'serif' : /Моно/.test(f.class) ? 'monospace' : /Рукопис/.test(f.class) ? 'cursive' : 'sans-serif';
-    return `\`\`\`css\n${css}\n\n.text { font-family: '${fam}', ${fb}; }\n\`\`\`\n\nЛицензия: ${f.license} — ${STATUS[f.license_status]}.\nФайлы отдаются с ${SITE} — для прототипов и учебных проектов ок. Для продакшна скачай архив и положи woff2 к себе: ${zipUrl(f)}`;
+    return `\`\`\`css\n${css}\n\n.text { font-family: '${fam}', ${fb}; }\n\`\`\`\n\nЛицензия: ${f.license} — ${status(f)}.\n${f.review?f.terms:'Файлы отдаются с '+SITE+'.'} Для продакшна скачай архив и положи woff2 к себе: ${zipUrl(f)}`;
   }
   if (name === 'get_download') {
     if (f.author_download) return `«${f.name}» скачивается только у автора: ${f.author_download}. Лицензия: ${f.license} — коммерция разрешена, менять, переименовывать и продавать файл нельзя. Страница шрифта: ${pageUrl(f)}`;
+    if (f.review) return [f.name, status(f), f.terms, f.source, 'Архив: '+zipUrl(f)].filter(Boolean).join('\n');
     const z = zipUrl(f), dir = `pada-${f.slug}`;
     return [
       `Архив «${f.name}»: ${z}`,
-      `Внутри: оригинальные файлы шрифта, лицензия/условия и SOURCE.txt. Лицензия: ${f.license} — ${STATUS[f.license_status]}.`,
+      `Внутри: оригинальные файлы шрифта, лицензия/условия и SOURCE.txt. Лицензия: ${f.license} — ${status(f)}.`,
       `\n**macOS** (ставит для текущего пользователя):\n\`\`\`sh\ncd /tmp && curl -fsSL -o ${dir}.zip "${z}" && rm -rf ${dir} && unzip -q ${dir}.zip -d ${dir} && find ${dir} \\( -iname '*.ttf' -o -iname '*.otf' \\) -exec cp {} ~/Library/Fonts/ \\; && echo "Готово"\n\`\`\``,
       `\n**Windows (PowerShell)**, ставит для текущего пользователя:\n\`\`\`powershell\n$z="$env:TEMP\\${dir}.zip"; $d="$env:TEMP\\${dir}"; Invoke-WebRequest "${z}" -OutFile $z; Expand-Archive $z $d -Force; $fd="$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts"; New-Item -ItemType Directory -Force $fd | Out-Null; Get-ChildItem $d -Recurse -Include *.ttf,*.otf | ForEach-Object { Copy-Item $_.FullName $fd; New-ItemProperty -Path "HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts" -Name "$($_.BaseName) (TrueType)" -Value (Join-Path $fd $_.Name) -Force | Out-Null }\n\`\`\``,
       `\n**Linux:**\n\`\`\`sh\ncd /tmp && curl -fsSL -o ${dir}.zip "${z}" && unzip -qo ${dir}.zip -d ${dir} && mkdir -p ~/.local/share/fonts && find ${dir} \\( -iname '*.ttf' -o -iname '*.otf' \\) -exec cp {} ~/.local/share/fonts/ \\; && fc-cache -f\n\`\`\``,

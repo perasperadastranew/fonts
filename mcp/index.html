@@ -113,7 +113,7 @@ ol.steps p b{color:var(--ink);font-weight:500}
       <div class="url"><code id="mcpUrl">https://pada-fonts-mcp.perasperagram.workers.dev/mcp</code><button class="btn" data-copy="#mcpUrl">Копировать</button></div>
       <div class="nums">
         <div><b id="nAll">982</b><span>шрифтов с кириллицей</span></div>
-        <div><b id="nOpen">556</b><span>из них с SIL OFL 1.1</span></div>
+        <div><b id="nOpen">567</b><span>из них с SIL OFL 1.1</span></div>
         <div><b>5</b><span>инструментов</span></div>
         <div><b>1 мин</b><span>на подключение</span></div>
       </div>
@@ -195,7 +195,7 @@ url = "https://pada-fonts-mcp.perasperagram.workers.dev/mcp"</pre><button class=
     <div class="list">
       <div class="row"><h3><span class="dot" style="background:#1E7B45"></span>Открытая</h3><p>В эту группу входят OFL, CC0, Apache, MIT и другие открытые лицензии. Условия использования указаны в карточке шрифта.</p></div>
       <div class="row"><h3><span class="dot" style="background:#D9822B"></span>Условия автора</h3><p>Бесплатно, но на условиях конкретного автора. Перед использованием сверьте условия с первоисточником.</p></div>
-      <div class="row"><h3><span class="dot" style="background:#B4B4B4"></span>Уточняются</h3><p>Для учёбы и экспериментов. В клиентских проектах лучше выбрать другой шрифт.</p></div>
+      <div class="row"><h3><span class="dot" style="background:#B4B4B4"></span>Уточняются</h3><p>Разрешение автора не подтверждено. Перед использованием уточните условия у правообладателя.</p></div>
     </div>
   </section>
 
@@ -217,7 +217,7 @@ document.querySelectorAll('.pr').forEach(b=>b.onclick=()=>copy(b,b.dataset.text)
 const tabs=[...document.querySelectorAll('.tab')];
 const show=id=>{tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.t===id?'true':'false'));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+id))};
 tabs.forEach(t=>t.onclick=()=>{show(t.dataset.t);history.replaceState(null,'','#'+t.dataset.t)});
-fetch('fonts.json').then(r=>r.json()).then(d=>{document.getElementById('nAll').textContent=d.fonts.length;document.getElementById('nOpen').textContent=d.fonts.filter(f=>f.license==='SIL OFL 1.1').length}).catch(()=>{});
+fetch('fonts.json').then(r=>r.json()).then(d=>{const all=d.fonts.concat(d.restricted||[]);document.getElementById('nAll').textContent=all.length;document.getElementById('nOpen').textContent=all.filter(f=>f.license==='SIL OFL 1.1').length}).catch(()=>{});
 const h=location.hash.slice(1);if(tabs.some(t=>t.dataset.t===h))show(h);
 </script>
 </body></html>

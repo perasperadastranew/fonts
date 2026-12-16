@@ -1,0 +1,1397 @@
+{
+  "129-kosmos": {
+    "license": "Personal License",
+    "use": "personal",
+    "share": "conflict",
+    "evidence": "Лицензия вложения на Behance.",
+    "url": "https://www.behance.net/gallery/227491285/KOSMOS-129-FONT",
+    "note": "В публикации автора указано личное использование. Для коммерческой работы нужно другое разрешение.",
+    "web": false
+  },
+  "aa-lumos": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "ac-line": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "activistka": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "adana-script": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "airfool": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Авторская пометка в метаданных файла.",
+    "url": "",
+    "note": "Разрешено личное и коммерческое использование.",
+    "web": false
+  },
+  "akony": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/177741095/AKONY-Free-display-font",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "amagro": {
+    "license": "Авторская лицензия Fabio Servolo",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Поле лицензии в шрифте.",
+    "url": "https://www.behance.net/gallery/85669199/Amagro-typeface",
+    "note": "Разрешение на использование персональное и непередаваемое.",
+    "web": false
+  },
+  "angst": {
+    "license": "Бесплатная загрузка",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Сайт дизайнера.",
+    "url": "https://mishaivanov.com/angst",
+    "note": "Бесплатное скачивание не подтверждает права на коммерцию и раздачу.",
+    "web": false
+  },
+  "anjhay": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/104451055/Anjhay-Script-font-free-for-commercial-use",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "antarctic": {
+    "license": "Нужна коммерческая лицензия",
+    "use": "paid",
+    "share": "conflict",
+    "evidence": "Публикация автора противоречит посту канала.",
+    "url": "https://www.behance.net/gallery/65079351/Antarctic-font",
+    "note": "Для коммерческой работы обратитесь к автору.",
+    "web": false
+  },
+  "architectural": {
+    "license": "ISFF EULA 1.0",
+    "use": "commercial",
+    "share": "no",
+    "evidence": "Licence.pdf, Igor Stepanchenko.",
+    "url": "",
+    "note": "Допустимы дизайн и веб-встраивание. Передача файла и производных запрещена.",
+    "web": true
+  },
+  "aventura": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/19109931/AVENTURA-Free-Typeface",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "babayka-font": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "balkara-free-condensed-npoekmu-me": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Файл лицензии в архиве.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните сведения об авторских правах и текст лицензии. Учитывайте ограничения на зарезервированные названия.",
+    "web": true
+  },
+  "belozersk-font": {
+    "license": "Конфликт в EULA",
+    "use": "unknown",
+    "share": "conflict",
+    "evidence": "В licence.txt указаны Belozersk и Misto.",
+    "url": "",
+    "note": "Есть запрет на раздачу. Неясно, к какому шрифту относится текст.",
+    "web": false
+  },
+  "besom-2": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "bim": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Авторская пометка в метаданных файла.",
+    "url": "",
+    "note": "Разрешено личное и коммерческое использование.",
+    "web": false
+  },
+  "blob-spongey-lowercase": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "blue-curve": {
+    "license": "Blue Curve",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Каталог студии.",
+    "url": "https://bluecurve.ru/fonts",
+    "note": "Коммерческое использование разрешено. Проверьте пометку CC и требование об авторстве.",
+    "web": false
+  },
+  "bounded": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле лицензии в шрифте.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните уведомление об авторских правах и лицензию. Проверьте комплектность архива.",
+    "web": true
+  },
+  "brahms-gotisch-cyr": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле лицензии в шрифте.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните уведомление об авторских правах и лицензию. Проверьте комплектность архива.",
+    "web": true
+  },
+  "bro": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "bryndan-write": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "bups": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/240360687/Font-BUPS",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "cakra": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Файл лицензии в архиве.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните сведения об авторских правах и текст лицензии. Учитывайте ограничения на зарезервированные названия.",
+    "web": true
+  },
+  "calama": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "calypso": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/122648391/Calypso-Free-Elegant-Serif-Font",
+    "note": "Коммерческое использование разрешено.",
+    "web": false
+  },
+  "capitellum": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Файл лицензии в архиве.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните сведения об авторских правах и текст лицензии. Учитывайте ограничения на зарезервированные названия.",
+    "web": true
+  },
+  "charming": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "chava": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "chekhovskoy": {
+    "license": "CC BY 3.0",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле лицензии в файле.",
+    "url": "https://creativecommons.org/licenses/by/3.0/",
+    "note": "Укажите автора, ссылку на лицензию и изменения.",
+    "web": true
+  },
+  "cheshirskiy-cat": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "christopher": {
+    "license": "Нужна коммерческая лицензия",
+    "use": "paid",
+    "share": "conflict",
+    "evidence": "Публикация автора противоречит посту канала.",
+    "url": "https://www.behance.net/gallery/94724389/Font-Christopher-Calligraphic-Typeface",
+    "note": "Для коммерческой работы обратитесь к автору.",
+    "web": false
+  },
+  "comic-cat": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/119157709/Comic-CAT-Free-Font-Cyrillic-and-Latin",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "cornerita": {
+    "license": "SIL OFL",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле лицензии в шрифте.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче приложите лицензию и сведения об авторских правах. Уточните версию OFL.",
+    "web": true
+  },
+  "curely": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "czizh": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Файл лицензии в архиве.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните сведения об авторских правах и текст лицензии. Учитывайте ограничения на зарезервированные названия.",
+    "web": true
+  },
+  "dd-font": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "debby": {
+    "license": "Personal License",
+    "use": "personal",
+    "share": "conflict",
+    "evidence": "Лицензия вложения на Behance.",
+    "url": "https://www.behance.net/gallery/30300095/Debby-%28Free-Font%29",
+    "note": "В публикации автора указано личное использование. Для коммерческой работы нужно другое разрешение.",
+    "web": false
+  },
+  "desyatiy": {
+    "license": "Blue Curve",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Каталог студии.",
+    "url": "https://bluecurve.ru/fonts",
+    "note": "Коммерческое использование разрешено. Проверьте пометку CC и требование об авторстве.",
+    "web": false
+  },
+  "deutsch-gothic": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "dudka": {
+    "license": "SIL OFL",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Публикация дизайнера.",
+    "url": "https://www.behance.net/gallery/191026255/DUDKA-Font",
+    "note": "При передаче необходимы лицензия и указание правообладателя.",
+    "web": true
+  },
+  "ebenya": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "ekaterina-velikaya-one": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "ekran": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "eternallent": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "evolventa": {
+    "license": "GPLv2 или LPPL 1.3c+",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле copyright и сайт проекта.",
+    "url": "https://evolventa.github.io/",
+    "note": "Выберите одну из двух лицензий и соблюдайте её требования при передаче файлов.",
+    "web": false
+  },
+  "farabee-straight": {
+    "license": "CC BY 4.0",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Файл readme.txt и метаданные.",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Укажите авторство по readme, ссылку на лицензию и изменения.",
+    "web": true
+  },
+  "feral": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "fet": {
+    "license": "CC BY 4.0",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Файл readme.txt и метаданные.",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "Укажите авторство по readme, ссылку на лицензию и изменения.",
+    "web": true
+  },
+  "florisel-script": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "flow": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "ft-anchor-yard": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "furore": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "galaktika": {
+    "license": "Лицензия М. Панфилова",
+    "use": "conditions",
+    "share": "no",
+    "evidence": "Free licence.pdf от 26.06.2018.",
+    "url": "https://mishapanfilov.ru/fonts_en.html",
+    "note": "Коммерческий дизайн разрешён. Для ТВ и анимационных студий нужен платный договор. Запрещены копии для распространения.",
+    "web": false
+  },
+  "gehaks": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/215039589/GEHAKS-%28free-font%29",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "gergel": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "glina-script-em": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/221558065/Glina-Script-Free-handwritten-typeface",
+    "note": "Коммерческое использование разрешено.",
+    "web": false
+  },
+  "gloria-script": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "gogol": {
+    "license": "ParaType Free Font EULA",
+    "use": "conditions",
+    "share": "no",
+    "evidence": "Поле лицензии в оригинальном файле.",
+    "url": "https://www.paratype.ru/catalog/font/pt/gogol",
+    "note": "Разрешена установка. Передача оригинала и конвертированных файлов без отдельного разрешения ограничена.",
+    "web": false
+  },
+  "good-vibes-pro": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "gorod": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/183440333/Cyrillic-Font-Gorod",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "gropled": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/122650059/GROPLED-FREE-FONT",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "halo-grotesk": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/212981353/Halo-Grotesk-Free-font",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "handwriting": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "hellas-dust-cyrillic": {
+    "license": "CC0",
+    "use": "open",
+    "share": "yes",
+    "evidence": "В файле указан CC0.",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "note": "Отметка относится к проверенному файлу.",
+    "web": true
+  },
+  "horovod": {
+    "license": "Авторская лицензия Horovod",
+    "use": "conditions",
+    "share": "yes",
+    "evidence": "LICENSE RU.txt, пункты 2–4.",
+    "url": "https://www.behance.net/gallery/231758123/Horovod-Download-free-font",
+    "note": "Обязательно укажите Наталию Мавромати (Nata Georgiadi). При передаче приложите неизменённое соглашение. Продажа файла запрещена.",
+    "web": true
+  },
+  "iglets": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "readme.txt в архиве.",
+    "url": "https://www.behance.net/gallery/133637445/Iglets-font",
+    "note": "Разрешено личное и коммерческое использование.",
+    "web": false
+  },
+  "igra-sans": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "ikra-slab": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "izuver": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "junky": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "karton2": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "kintsugi-lvrg": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "kirpich": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Файл лицензии в архиве.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните сведения об авторских правах и текст лицензии. Учитывайте ограничения на зарезервированные названия.",
+    "web": true
+  },
+  "klyakson": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "kontrabanda": {
+    "license": "Behance Standard Commercial",
+    "use": "conditions",
+    "share": "no",
+    "evidence": "Лицензия файла на странице проекта.",
+    "url": "https://www.behance.net/gallery/211819687/FREE-FONT-KONTRABANDA-%28ENGRUS%29",
+    "note": "Условия Behance исключают самостоятельную раздачу ресурса. Проверьте ограничения для конкретного носителя.",
+    "web": false
+  },
+  "kosko-bold": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/79118377/Kosko-Script-Font",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "kosolapa-script": {
+    "license": "Незаполненный шаблон MIT",
+    "use": "unknown",
+    "share": "conflict",
+    "evidence": "В LICENSE.txt остались [year] и [fullname].",
+    "url": "",
+    "note": "Нужно подтверждение от автора.",
+    "web": false
+  },
+  "kot-leopold": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "krivulya": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "ks-bistra": {
+    "license": "Open Licence без текста",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Сайт студии отмечает шрифт как бесплатный.",
+    "url": "https://korakstudio.com/type",
+    "note": "Нужно получить текст лицензии для данной версии.",
+    "web": false
+  },
+  "kurochka-lapkoi": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "kurut": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "labor-union": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/69499969/LABOR-UNION-FREE-VINTAGE-SERIF-FONT",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "legend": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "letov": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "lighthaus": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "mathison": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле лицензии в шрифте.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните уведомление об авторских правах и лицензию. Проверьте комплектность архива.",
+    "web": true
+  },
+  "mesy": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "metrika": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "minipax": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле лицензии в шрифте.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните уведомление об авторских правах и лицензию. Проверьте комплектность архива.",
+    "web": true
+  },
+  "miratrix": {
+    "license": "Чужая лицензия в архиве",
+    "use": "unknown",
+    "share": "conflict",
+    "evidence": "В OFL.txt указан проект Gayathri.",
+    "url": "",
+    "note": "Связь этой лицензии с Miratrix не подтверждена.",
+    "web": false
+  },
+  "mirra-auriolic": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "molot": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "mono-biletik-1-0": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Авторская пометка в метаданных файла.",
+    "url": "",
+    "note": "Разрешено личное и коммерческое использование.",
+    "web": false
+  },
+  "morfinsans": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "moscow2024": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "nauryzredkeds": {
+    "license": "Behance Standard Commercial",
+    "use": "conditions",
+    "share": "no",
+    "evidence": "Лицензия файла на странице проекта.",
+    "url": "https://www.behance.net/gallery/196325487/FREE-FONT-NAURYZREDKEDS",
+    "note": "Условия Behance исключают самостоятельную раздачу ресурса. Проверьте ограничения для конкретного носителя.",
+    "web": false
+  },
+  "neutral-face": {
+    "license": "Neutral Face EULA",
+    "use": "commercial",
+    "share": "no",
+    "evidence": "Neutral face licence.pdf.",
+    "url": "",
+    "note": "Для изменений или передачи файла нужно согласие автора.",
+    "web": false
+  },
+  "new-font": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "next-art": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/51239783/NEXT-ART-40-%28Cyr%29-free-typeface",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "noise": {
+    "license": "Personal License",
+    "use": "personal",
+    "share": "conflict",
+    "evidence": "Лицензия вложения на Behance.",
+    "url": "https://www.behance.net/gallery/212129461/NoiseDisplay-fontfree",
+    "note": "В публикации автора указано личное использование. Для коммерческой работы нужно другое разрешение.",
+    "web": false
+  },
+  "nozhik": {
+    "license": "Designgsta Free License",
+    "use": "commercial",
+    "share": "no",
+    "evidence": "Публичная оферта студии, раздел Free License.",
+    "url": "https://designgsta.ru/offer",
+    "note": "Разрешено использование в дизайне и на сайте. Публиковать исходный файл нельзя.",
+    "web": true
+  },
+  "npv-gunny-rewritten": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "nuqun": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "nyasha-sans": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/78895781/shrift-Nyasha-Sans-Font",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "oktyabrina-script": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "old-horror-films": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Авторская пометка в метаданных файла.",
+    "url": "",
+    "note": "Разрешено личное и коммерческое использование.",
+    "web": false
+  },
+  "oldbastards": {
+    "license": "Behance Standard Commercial",
+    "use": "conditions",
+    "share": "no",
+    "evidence": "Лицензия файла на странице проекта.",
+    "url": "https://www.behance.net/gallery/227258545/FREE-Oldbastards-font",
+    "note": "Условия Behance исключают самостоятельную раздачу ресурса. Проверьте ограничения для конкретного носителя.",
+    "web": false
+  },
+  "onder": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "pastry-chef-cyrillic": {
+    "license": "Требует сверки редакции",
+    "use": "unknown",
+    "share": "conflict",
+    "evidence": "В каталоге ParaType есть коммерческая редакция.",
+    "url": "https://www.paratype.com/fonts/id/pastry-chef",
+    "note": "В архиве отсутствует подтверждение для бесплатной кириллизации. Нужно установить, какая редакция перед нами.",
+    "web": false
+  },
+  "pershotravneva55": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Авторская пометка в метаданных файла.",
+    "url": "",
+    "note": "Разрешено личное и коммерческое использование.",
+    "web": false
+  },
+  "pisalo": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://justreyb.gumroad.com/l/pisalo",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "politburo": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "polonium": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/116720461/Polonium-Free-Font-%28Latin-and-Cyrillic%29",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "practice-font": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "pudelinka": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "rimma-sans": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "riviera": {
+    "license": "По согласованию",
+    "use": "conditions",
+    "share": "conflict",
+    "evidence": "Проект Полины Солдатовой.",
+    "url": "https://www.behance.net/gallery/181520675/Riviera-font",
+    "note": "Автор просит согласовать как личное, так и коммерческое использование.",
+    "web": false
+  },
+  "roscha": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "sagrada": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Авторская пометка в метаданных файла.",
+    "url": "",
+    "note": "Разрешено личное и коммерческое использование.",
+    "web": false
+  },
+  "sanek": {
+    "license": "Проверить кириллизацию",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "У оригинала заявлены латиница и греческий.",
+    "url": "https://ipassas.com/product/sanek/",
+    "note": "Условия Iordanis Passas не подтверждают права на добавленную кириллицу.",
+    "web": false
+  },
+  "santello": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле лицензии в шрифте.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните уведомление об авторских правах и лицензию. Проверьте комплектность архива.",
+    "web": true
+  },
+  "serpantin": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "shihan": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://www.behance.net/gallery/24989815/Shihan-Free-font",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "shnobel": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Авторская пометка в метаданных файла.",
+    "url": "",
+    "note": "Разрешено личное и коммерческое использование.",
+    "web": false
+  },
+  "sol-kol": {
+    "license": "SIL OFL 1.1",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Файл лицензии в архиве.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче сохраните сведения об авторских правах и текст лицензии. Учитывайте ограничения на зарезервированные названия.",
+    "web": true
+  },
+  "soyuz-grotesk": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "sprite-graffiti": {
+    "license": "Fontfabric Free EULA 2.2",
+    "use": "commercial",
+    "share": "no",
+    "evidence": "FF EULA License ver2.2.pdf.",
+    "url": "https://www.fontfabric.com/fonts/sprite-graffiti/",
+    "note": "Разрешено встраивание в сайт. Повторная раздача требует письменного согласия.",
+    "web": true
+  },
+  "st-cherty": {
+    "license": "Shimanov Free",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Шрифты отмечены как бесплатные в каталоге автора.",
+    "url": "https://shimanov.pro/historic_fonts",
+    "note": "Разрешены коммерческие работы и веб. Нельзя продавать и изменять шрифт.",
+    "web": true
+  },
+  "st-nizhegorodsky": {
+    "license": "Shimanov Free",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Шрифты отмечены как бесплатные в каталоге автора.",
+    "url": "https://shimanov.pro/historic_fonts",
+    "note": "Разрешены коммерческие работы и веб. Нельзя продавать и изменять шрифт.",
+    "web": true
+  },
+  "stezhok": {
+    "license": "Personal License",
+    "use": "personal",
+    "share": "conflict",
+    "evidence": "Лицензия вложения на Behance.",
+    "url": "https://www.behance.net/gallery/178881347/shrift-stezhok",
+    "note": "В публикации автора указано личное использование. Для коммерческой работы нужно другое разрешение.",
+    "web": false
+  },
+  "tablon": {
+    "license": "Условия Cristian Tournier",
+    "use": "conditions",
+    "share": "unknown",
+    "evidence": "Встроенный текст EULA.",
+    "url": "",
+    "note": "Коммерческий дизайн разрешён. Для изменения или распространения с целью прибыли запросите разрешение.",
+    "web": false
+  },
+  "terminator-gen": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "topor": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "tovari-sans": {
+    "license": "Условия кириллизации",
+    "use": "conditions",
+    "share": "conflict",
+    "evidence": "В файле указана OFL.",
+    "url": "https://mutno.me/fonts/",
+    "note": "Автор кириллицы вводит дополнительные ограничения на тематику работ. Уточните, какая редакция условий применима.",
+    "web": false
+  },
+  "tt-limes-slab": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "tupik": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "ura-bum-bum-sp": {
+    "license": "Условия автора",
+    "use": "commercial",
+    "share": "unknown",
+    "evidence": "Публикация создателя гарнитуры.",
+    "url": "https://pavljenko.ru/product/shrift-ura-bum-bum-sp",
+    "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
+    "web": false
+  },
+  "urbanslavic": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "ustroke": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "vasek": {
+    "license": "Designgsta Free License",
+    "use": "commercial",
+    "share": "no",
+    "evidence": "Публичная оферта студии, раздел Free License.",
+    "url": "https://designgsta.ru/offer",
+    "note": "Разрешено использование в дизайне и на сайте. Публиковать исходный файл нельзя.",
+    "web": true
+  },
+  "versus": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "vertiger": {
+    "license": "Designgsta Free License",
+    "use": "commercial",
+    "share": "no",
+    "evidence": "Публичная оферта студии, раздел Free License.",
+    "url": "https://designgsta.ru/offer",
+    "note": "Разрешено использование в дизайне и на сайте. Публиковать исходный файл нельзя.",
+    "web": true
+  },
+  "vf-reznovic": {
+    "license": "Разные условия начертаний",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Пометка о коммерции есть только в одном файле.",
+    "url": "",
+    "note": "Для Reznovich Dirty разрешение не подтверждено.",
+    "web": false
+  },
+  "vivl-rail": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "wadik": {
+    "license": "SIL OFL",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле лицензии в шрифте.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче приложите лицензию и сведения об авторских правах. Уточните версию OFL.",
+    "web": true
+  },
+  "warm-pixel": {
+    "license": "SIL OFL",
+    "use": "open",
+    "share": "yes",
+    "evidence": "Поле лицензии в шрифте.",
+    "url": "https://openfontlicense.org/open-font-license-official-text/",
+    "note": "При передаче приложите лицензию и сведения об авторских правах. Уточните версию OFL.",
+    "web": true
+  },
+  "westerlandc": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "yauza-tygra": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "zabava": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "zametka-parletter": {
+    "license": "Условия уточняются",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "Проверены файлы архива и метаданные.",
+    "url": "",
+    "note": "Подтверждения от автора для этой кириллической версии нет. Пост канала не заменяет лицензию.",
+    "web": false
+  },
+  "zt-neue-ralewe": {
+    "license": "Проверить версию",
+    "use": "unknown",
+    "share": "unknown",
+    "evidence": "В архиве 10 начертаний.",
+    "url": "https://zelowtype.com/zt-neue-ralewe/",
+    "note": "В продаже есть полная семья из 90 начертаний. Применимость условий к бесплатному набору не установлена.",
+    "web": false
+  }
+}

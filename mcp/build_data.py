@@ -42,7 +42,7 @@ def main():
     for f in d['fonts']:
         lic=f['lic'] or 'SIL OFL 1.1'
         st='open' if OPEN.search(lic) else ('unclear' if 'уточняются' in lic else 'author')
-        if lic=='CC BY-ND' or 'BY-ND' in lic: st='open'
+        if 'BY-ND' in lic: st='unclear'
         o={'name':f['n'],'slug':f['s'],'class':f['c'],'variable':bool(CAT.get(f['s'],{}).get('variable')),'italic':bool(f['it']),'styles':f['st'],
            'weight_range':f['w'],'faces':[{'file':x[0],'weight':[x[1],x[2]],'italic':bool(x[3]),'woff2':bool(x[4]) if len(x)>4 else False} for x in f['fa']],
            'license':lic,'license_status':st,'author':f['a'],'source':f['src'],'uses':f['scen'],'moods':f['mood'],
@@ -52,5 +52,7 @@ def main():
         out.append(o)
     meta={'collections':d['sets'],'uses':d['scen'],'moods':d['moods'],'count':len(out)}
     json.dump({'meta':meta,'fonts':out},open(os.path.join(ROOT,'mcp','fonts.json'),'w'),ensure_ascii=False,separators=(',',':'))
-    print('fonts.json:',len(out),'шрифтов;', sum(1 for o in out if o['license_status']=='open'),'открытые лицензии')
+    from apply_audit import sync
+    sync()
+    print('fonts.json:',len(out),'шрифтов')
 if __name__=='__main__': main()

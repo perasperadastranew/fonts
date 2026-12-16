@@ -292,7 +292,13 @@ def main():
             E(f'cat-extra:{n}', f'«{n}» есть в catalog.json, но нет на сайте')
     mp = os.path.join(ROOT, 'mcp', 'fonts.json')
     if os.path.exists(mp):
-        mn = {x['name']: x for x in json.load(open(mp))['fonts']}
+        feed = json.load(open(mp))
+        entries = feed['fonts'] + feed.get('restricted', [])
+        mn = {x['name']: x for x in entries}
+        if len(entries) != len(mn): E('mcp-duplicate','Повтор между доступными и ограниченными записями MCP')
+        for x in feed['fonts']:
+            if x.get('review',{}).get('share') in ('no','conflict') or x.get('author_download'):
+                E('mcp-zip:'+x['slug'],'Шрифт с ограничениями попал в выдачу ZIP')
         diff = set(mn) ^ set(names) or {n for n in names if n in mn and mn[n]['class'] != names[n][1]}
         if diff:
             E('mcp-stale', f'mcp/fonts.json устарел ({len(diff)} расхождений, например «{sorted(diff)[0]}») — запусти python3 mcp/build_data.py')
