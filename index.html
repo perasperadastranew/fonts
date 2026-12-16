@@ -472,7 +472,20 @@ body.v-b .lic2 .a{color:var(--ink)}
 .ptabs{display:inline-flex;gap:4px;background:var(--wh);border-radius:999px;padding:4px;margin:22px 0 4px}.ptabs a{padding:9px 18px;border-radius:999px;font-size:15px;color:var(--ink);text-decoration:none}.ptabs a.on{background:var(--ink);color:var(--pap)}.ptabs a:not(.on):hover{background:var(--soft)}
 .ctb{background:var(--wh);border-radius:calc(var(--rk,1)*24px);padding:10px;margin:18px 0 14px;display:flex;flex-direction:column;gap:2px}
 .ctf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;grid-template-areas:'s t o';gap:8px}.ctf .csearch{grid-area:s}.ctf .csort{grid-area:o}.ctf .phr{grid-area:t}
-.csort{padding:0 6px;max-width:200px}.csort select{background:transparent!important;border:0!important;font-size:16px}
+.ctf .csort{position:relative;width:228px;min-width:0}
+#so{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;height:100%;min-height:58px;background:var(--soft);border:0;border-radius:calc(var(--rk,1)*16px);padding:0 16px;text-align:left;font-size:16px;color:var(--ink)}
+#so svg{flex:none;transition:transform .15s}
+#so[aria-expanded=true] svg{transform:rotate(180deg)}
+#so[aria-expanded=true],#so:focus-visible{outline:none;background:var(--wh);box-shadow:inset 0 0 0 2px var(--ink)}
+#sort-options{position:absolute;inset:calc(100% + 6px) 0 auto;z-index:12;background:var(--wh);color:var(--ink);border-radius:calc(var(--rk,1)*19px);box-shadow:0 8px 32px #15111b1a,0 0 0 1px #15111b0d;overflow-y:auto;overscroll-behavior:contain;padding:6px}
+#sort-options.above{top:auto;bottom:calc(100% + 6px)}
+#sort-options [role=option]{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 11px;border-radius:calc(var(--rk,1)*13px);min-height:44px;font-size:15px;cursor:pointer}
+#sort-options .pointed{background:var(--soft)}
+#sort-options [aria-selected=true]{font-weight:500}
+#sort-options [aria-selected=true]::after{content:'';width:7px;height:13px;border:solid currentColor;border-width:0 2px 2px 0;transform:translate(-3px,-2px) rotate(45deg);flex:none}
+#sort-options .pointed[aria-selected=true]{color:var(--wh);background:var(--ink)}
+@media(max-width:700px){.ctf .csort{width:100%}}
+
 .cimg{flex:none;font-size:14px;color:var(--ink);text-decoration:none;background:var(--wh);border-radius:999px;padding:8px 14px;white-space:nowrap}.cimg:hover{background:var(--ink);color:var(--pap)}
 .cfield{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:calc(var(--rk,1)*16px);padding:0 10px 0 16px;min-height:58px;min-width:0;cursor:text;border:1.5px solid transparent;transition:border-color .15s}
 .cfield:focus-within{border-color:var(--ink);background:var(--wh)}
@@ -3379,6 +3392,70 @@ function csideInit(){
  const links=[...document.querySelectorAll('#cSec a')],ids=links.map(a=>a.dataset.go).filter(x=>x!=='top');
  const upd=()=>{if(!$('#cSec')){removeEventListener('scroll',upd);return}let cur='top';ids.forEach(id=>{const el=$('#'+id);if(el&&el.getBoundingClientRect().top<200)cur=id});links.forEach(l=>l.classList.toggle('on',l.dataset.go===cur))};
  addEventListener('scroll',upd,{passive:true});upd()}
+const sortOptions=[['best','Для вас'],['editor','Выбор редакции'],['fresh','Сначала необычные'],['az','А–Я'],['w','Больше начертаний'],['cat','По типу']];
+function initCatalogSort(){
+ const trigger=$('#so'),menu=$('#sort-options'),root=trigger.parentElement;
+ let selected=Math.max(0,sortOptions.findIndex(([id])=>id===SORT)),cursor=selected;
+ SORT=sortOptions[selected][0];
+ menu.innerHTML=sortOptions.map(([,text],i)=>`<div id="sort-option-${i}" role="option">${text}</div>`).join('');
+ const rows=[...menu.children];
+ function sync(){
+  trigger.querySelector('span').textContent=sortOptions[selected][1];
+  rows.forEach((row,i)=>row.setAttribute('aria-selected',i===selected?'true':'false'));
+ }
+ function focusRow(i){
+  cursor=(i+rows.length)%rows.length;
+  rows.forEach((row,j)=>row.classList.toggle('pointed',j===cursor));
+  const row=rows[cursor];
+  trigger.setAttribute('aria-activedescendant',row.id);
+  if(row.offsetTop<menu.scrollTop)menu.scrollTop=row.offsetTop;
+  if(row.offsetTop+row.offsetHeight>menu.scrollTop+menu.clientHeight)menu.scrollTop=row.offsetTop+row.offsetHeight-menu.clientHeight;
+ }
+ function close(){
+  menu.hidden=true;trigger.setAttribute('aria-expanded','false');
+  trigger.removeAttribute('aria-activedescendant');
+  document.removeEventListener('pointerdown',outside,true);
+  window.removeEventListener('resize',position);
+  window.removeEventListener('hashchange',close);
+ }
+ function outside(e){if(!root.contains(e.target))close()}
+ function position(){
+  const r=trigger.getBoundingClientRect(),below=innerHeight-r.bottom-14;
+  const above=r.top-(document.querySelector('.hd')?.offsetHeight||0)-16;
+  const up=below<menu.scrollHeight&&above>below;
+  menu.classList.toggle('above',up);
+  menu.style.maxHeight=Math.max(96,up?above:below)+'px';
+ }
+ function open(){
+  menu.hidden=false;trigger.setAttribute('aria-expanded','true');
+  position();focusRow(selected);
+  document.addEventListener('pointerdown',outside,true);
+  window.addEventListener('resize',position);
+  window.addEventListener('hashchange',close);
+ }
+ function choose(i){
+  close();trigger.focus({preventScroll:true});
+  if(selected===i)return;
+  selected=i;SORT=sortOptions[i][0];sync();renderGrid();catSync();
+ }
+ sync();
+ trigger.onclick=()=>{trigger.focus({preventScroll:true});menu.hidden?open():close()};
+ trigger.onblur=close;
+ menu.onmousedown=e=>e.preventDefault();
+ menu.onclick=e=>{const i=rows.indexOf(e.target);if(i>=0)choose(i)};
+ menu.onpointermove=e=>{const i=rows.indexOf(e.target);if(e.pointerType==='mouse'&&i>=0&&i!==cursor)focusRow(i)};
+ trigger.onkeydown=e=>{
+  if(e.ctrlKey||e.metaKey)return;
+  const key=e.key;
+  if(key==='Tab'){close();return}
+  if(!['ArrowDown','ArrowUp','Home','End','Escape','Enter',' '].includes(key))return;
+  e.preventDefault();
+  if(key==='Escape'){close();return}
+  if(key==='Enter'||key===' '){if(!e.repeat)menu.hidden?open():choose(cursor);return}
+  if(menu.hidden)open();
+  focusRow(key==='Home'?0:key==='End'?rows.length-1:cursor+(key==='ArrowDown'?1:-1));
+ };
+}
 function catalog(){
  const df=dayFont();
  const cats=['Гротеск','Антиква','Акцидентный','Моно','Рукописный'];
@@ -3387,13 +3464,13 @@ function catalog(){
  <div class="ctb">
   <div class="ctf">
    <label class="cfield csearch" for="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="cfl"><input id="q" type="search" placeholder="Найти шрифт" title="Поиск по названию или автору" value="${esc(Q)}" autocomplete="off"></span><a class="cimg" href="#/find" title="Найти шрифт по картинке">По картинке</a></label>
-   <label class="cfield csort" title="Порядок"><select class="sel" id="so" aria-label="Порядок"><option value="best">Для вас</option><option value="editor">Выбор редакции</option><option value="fresh">Сначала необычные</option><option value="az">А–Я</option><option value="w">Больше начертаний</option><option value="cat">По типу</option></select></label>
+   <div class="csort"><button type="button" id="so" role="combobox" aria-label="Сортировка шрифтов" aria-expanded="false" aria-controls="sort-options" aria-haspopup="listbox"><span></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="sort-options" role="listbox" aria-label="Порядок шрифтов" hidden></div></div>
    <div class="cfield phr"><span class="cfi" aria-hidden="true">Аа</span><label class="cfl" for="ph"><input id="ph" type="text" value="${esc(PHRASE)}" placeholder="Свой текст для карточек"></label>
     <div class="cfx"><button type="button" class="cib" id="crnd" title="Случайная фраза" aria-label="Случайная фраза">🎲</button><label class="sz" title="Размер образцов"><span aria-hidden="true">A</span><input id="csz" type="range" min="24" max="96" value="${lsGet('pada_csz',40)}" aria-label="Размер образцов"><span aria-hidden="true" style="font-size:17px">A</span></label></div></div>
   </div>
  </div>
  <div class="grid" id="grid"></div></div></div></div>`;
- $('#so').value=SORT;document.documentElement.style.setProperty('--csz',lsGet('pada_csz',40)+'px');
+ initCatalogSort();document.documentElement.style.setProperty('--csz',lsGet('pada_csz',40)+'px');
  document.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{const c=$('#c-sets');c&&c.scrollBy({left:+b.dataset.sn*480,behavior:'smooth'})});
  baysInit();
  $('#pairAstra').onclick=()=>$('#askAstra').click();
@@ -3409,7 +3486,7 @@ function catalog(){
  document.querySelectorAll('[data-pu]').forEach(b=>b.onclick=()=>{PUR=PUR===b.dataset.pu?'':b.dataset.pu;SCV=true;refreshCat(b.closest('.cnav'))});
  document.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{FMOOD=FMOOD===b.dataset.mo?'':b.dataset.mo;refreshCat(b.closest('.cnav'))});
  viewInit();csideInit();setsInit();
- $('#q').oninput=e=>{Q=e.target.value;rememberSearch(Q);renderGrid();cCount();catSync()};$('#so').onchange=e=>{SORT=e.target.value;renderGrid();catSync()};
+ $('#q').oninput=e=>{Q=e.target.value;rememberSearch(Q);renderGrid();cCount();catSync()};
  document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{const r=ROUTES[+b.dataset.route];CATSEL=r[2];FLT={vf:r[2]==='Гротеск',it:false};refreshCat(true)});
 
 }
