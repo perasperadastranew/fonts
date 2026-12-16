@@ -18,9 +18,9 @@ function draw(canvas,i,seconds,opt={}){
  const gazeX=opt.x||0,gazeY=opt.y||0
  const reaction=opt.react||0
  const t=time-i*.17
- const a=Math.max(hold(t,.68,1.3,2.38,3.01),reaction)
- const rebound=hold(t,1.26,1.48,1.49,1.82)-.57*hold(t,2.82,3.08,3.09,3.42)
- const prepare=hold(t,.35,.64,.65,.95)
+ const a=Math.max(opt.idle?0:hold(t,.68,1.3,2.38,3.01),reaction)
+ const rebound=opt.idle?0:hold(t,1.26,1.48,1.49,1.82)-.57*hold(t,2.82,3.08,3.09,3.42)
+ const prepare=opt.idle?0:hold(t,.35,.64,.65,.95)
  const jump=hold(t,.64,1.14,1.15,1.6)+.54*hold(t,1.52,1.86,1.88,2.33)
  const glance=hold(t,3.62,3.92,4.52,4.96)
  const blink=hold(time,4.84-i*.31,4.93-i*.31,4.96-i*.31,5.09-i*.31)
