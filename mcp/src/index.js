@@ -16,6 +16,8 @@ async function db(env) {
   const meta = d.meta;
   const uName = Object.fromEntries(meta.uses.map(u => [u.id, u])), mName = Object.fromEntries(meta.moods.map(m => [m.id, m])), cName = Object.fromEntries(meta.collections.map(c => [c.id, c]));
   for (const f of d.fonts) {
+    f.source=safeSource(f.source);
+    if (['gogoia','avdira','zvezda-nhzdn','belozersk-font'].includes(f.slug)) f.license_status='unclear';
     f._hay = norm([f.name, f.author, f.class, ...f.uses.map(u => uName[u] ? uName[u].name + ' ' + uName[u].about : ''), ...f.moods.map(m => mName[m] ? mName[m].name + ' ' + mName[m].about : ''), ...f.collections.map(c => cName[c] ? cName[c].name + ' ' + cName[c].about : '')].join(' '));
     f._name = norm(f.name);
     f._skel = skel(f._name);
@@ -35,6 +37,20 @@ const STATUS = {
   unclear: 'условия уточняются — для клиентских и коммерческих проектов лучше не брать',
 };
 const pageUrl = f => `${SITE}/#/font/${f.slug}`;
+const reviewSlugs=new Set(["galiver-sans", "kroftsmann", "library-3-am", "mirror-82", "no-name-37", "oddval", "retron2000", "slimamif", "steam", "thorn-valley", "belozersk-font"]);
+function safeSource(raw){
+ try{
+  const u=new URL(raw);
+  if(u.protocol==='http:')u.protocol='https:';
+  if(u.protocol!=='https:'||u.username||u.password||['drive.google.com','disk.yandex.ru','dcmpx.remotevs.com','hn.jakechampion.name','packages-pkgmirror-csail.debian.org','localfonts.eu','bjh21.me.uk'].includes(u.hostname.replace(/^www[.]/,'')))return '';
+  if(u.hostname==='fonts.google.com'){
+   const key=u.pathname.split('/')[2],repo={Batang:'googlefonts/batang',Gungsuh:'googlefonts/batang',Gulim:'googlefonts/gulim',Dotum:'googlefonts/gulim',Nevermind:'xmindltd/nevermind','Rubik+One':'googlefonts/rubik'}[key];
+   if(key==='Strong')return '';
+   if(repo)return 'https://github.com/'+repo;
+  }
+  return u.href
+ }catch{return ''}
+}
 const zipUrl = f => `${ZIP}${encodeURIComponent(f.slug)}.zip`;
 const woff2Url = (f, x) => `${SITE}/web/${f.slug}/${encodeURIComponent(x.file.replace(/\.(ttf|otf)$/i, '.woff2'))}`;
 const weightsText = f => {
@@ -188,11 +204,12 @@ async function callTool(name, a, env) {
       `\n**Лицензия:** ${f.license} — ${STATUS[f.license_status]}.`,
       f.terms ? `\nУсловия (из архива):\n> ${f.terms.replace(/\n/g, '\n> ')}` : '',
       f.license_status === 'open' && /BY/.test(f.license) ? 'Условие: указать автора шрифта.' : '',
-      `\nСтраница: ${pageUrl(f)}\nАрхив: ${zipUrl(f)}\nИсточник автора: ${f.source || '—'}`,
+      `\nСтраница: ${pageUrl(f)}\nСкачивание: ${f.author_download || (reviewSlugs.has(f.slug) ? 'архив недоступен' : zipUrl(f))}\nИсточник автора: ${f.source || '—'}`,
       f.similar && f.similar.length ? `\nПохожие: ${f.similar.join(', ')}` : '',
     ];
     return out.filter(Boolean).join('\n');
   }
+  if (reviewSlugs.has(f.slug) && ['get_font_css','get_download'].includes(name)) return 'Выдача файлов приостановлена. Проверьте условия лицензии. ' + (f.slug==='belozersk-font' ? pageUrl(f) : f.source);
   if (name === 'get_font_css') {
     if (f.author_download) return `«${f.name}» отдаём только со страницы автора: ${f.author_download}. Лицензия автора разрешает @font-face на своём сайте, но не раздачу файлов с чужого сервера — скачай шрифт у автора и подключи у себя. Страница шрифта: ${pageUrl(f)}`;
     const want = Array.isArray(a.weights) && a.weights.length ? a.weights.map(Number) : null;
