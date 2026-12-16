@@ -814,6 +814,23 @@ body.tg .mbtn{display:none!important}
 @media(max-width:360px){.hd .wrap>.logo{font-size:17px}.hd .wrap{gap:4px;grid-template-columns:1fr auto auto}}
 
 #astraPanel header{flex-wrap:nowrap;font-size:14px}#astraPanel .astraClose{flex:none;padding:0;line-height:1}#astraPanel footer{font-size:14px}#astraPanel .atest{overflow-wrap:anywhere}
+.fp .sec>.sh{align-items:center;gap:8px 14px;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:14px;margin-bottom:22px}
+.fp .sec>.sh h2{display:flex;align-items:center;gap:9px;font:500 16px/1.3 "Golos Text",sans-serif;letter-spacing:0}
+.fp .sec>.sh h2 span{margin:0;font:500 11px/1 'JetBrains Mono',monospace;letter-spacing:0;background:var(--ink);color:var(--pap);padding:6px 7px;border-radius:8px}
+.fp .sec.stars>.sh h2 span{background:var(--pap);color:var(--ink)}
+.fp .sec>.sh>div{flex-wrap:wrap;max-width:100%}
+.fp .sec>.sh small{font:13px/1.35 "Golos Text",sans-serif;letter-spacing:0}
+.fp #s01 .typing{display:block;width:auto;animation:none;border:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;text-wrap:balance}
+.section-jump{display:none}
+@media(max-width:900px){
+ .section-jump{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:60px;z-index:16;background:var(--pap);padding:6px 0;border-bottom:1px solid var(--ln)}
+ .section-jump #af-sectionJump span{display:none}
+ .section-jump #af-sectionJump::before{content:"Разделы"}
+ .section-jump strong{font:500 14px "Golos Text",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+ .section-jump button.af-trigger{flex:none;max-width:64%;min-height:44px;font-size:13px;padding:0 12px;gap:6px;background:white;border-radius:14px}
+ .fp .sec,.fp #cover{scroll-margin-top:46px}
+ .fp .sec>.sh{margin-bottom:16px;border-top:0;padding-top:0}
+}
 </style><link rel="stylesheet" href="dropdown.css"><script src="dropdown.js"></script></head><body>
 <header class="hd"><div class="wrap">
  <div class="logo"><button id="askAstra" aria-label="Подобрать пару с Астрой" title="Астра подберёт шрифтовую пару" aria-haspopup="dialog" aria-controls="astraPanel" aria-expanded="false"><canvas width="144" height="144"></canvas></button><a href="#/" aria-label="Астра Фонт — каталог шрифтов">Астра Фонт</a></div>
@@ -3822,7 +3839,9 @@ function mountProof(f){
  const observer=new ResizeObserver(()=>{if(!root.isConnected)observer.disconnect();else fitRows()});observer.observe(root);
  return ()=>render('type');
 }
+let stopSectionNav;
 function fontPage(f){
+ stopSectionNav?.();
  rememberFont(f);astraHints.visit(f);
  F=f;const ws=weightsOf(f),vf=isVF(f);const gl=f[7]?`${REPO}#/font/${f[7]}`:`https://fonts.google.com/specimen/${f[0].replace(/ /g,'+')}`;
  app.innerHTML=`<div class="wrap"><a class="backb" href="${BACKH||'#/'}" id="backb"><span aria-hidden="true">←</span> ${backLbl(BACKH)}</a><div class="fp">
@@ -3830,13 +3849,14 @@ function fontPage(f){
  <div class="sphr"><label for="sph">СВОЙ ТЕКСТ — МЕНЯЕТ ВСЮ СТРАНИЦУ</label><textarea id="sph" rows="2">${esc(PHRASE||DEF)}</textarea><div class="q">${phraseSelect("sps")}<button type="button" id="srnd" title="Сгенерировать случайную фразу">🎲 Сгенерировать</button></div></div>
  <nav class="toc" aria-label="Разделы страницы">${SECS.map(([n,t])=>`<a href="#s${n}" data-s="${n}"><span>${n}</span>${t}</a>`).join('')}</nav></aside>
  <div>
+ <nav class="section-jump" aria-label="Навигация по шрифту"><strong title="${esc(f[0])}">${esc(f[0])}</strong><select id="sectionJump" aria-label="Раздел страницы"><option value="" disabled>Разделы</option><option value="cover">К началу</option>${SECS.map(([n,t])=>`<option value="s${n}">${n} · ${t}</option>`).join('')}</select></nav>
  <section class="cover" id="cover"><div class="art"></div><i class="cvp" aria-hidden="true"></i>
  <div class="ov"><div class="nm crop"><h1 style="font-family:${fam(f)}">${esc(f[0])}</h1><div>${CAT[f[1]]} · ${f[5]} ${plural(f[5])}${vf?' · вариативный':''} · ${licInfo(f).b.toLowerCase()}</div></div>
  <div class="act"><button class="pill" type="button" id="cv">↻ Другая обложка</button><button class="pill ${isFav(f[0])?'dark':''}" type="button" id="fv">${isFav(f[0])?'★ В журнале':'☆ В журнал'}</button><button class="pill" type="button" data-tg="1">✈ В Telegram</button><a class="pill dark" href="${gl}" target="_blank" rel="noopener" data-dl="1">Скачать</a></div></div></section>
  ${astraAlternates[f[0]]?`<details id="astraAlt"><summary><canvas width="100" height="100" aria-hidden="true"></canvas><span><b>Астра</b>Что попробовать вместо ${esc(f[0])}?</span></summary><input type="text" aria-label="Своя фраза для сравнения" placeholder="Время перемен" maxlength="160"><div class="alt-examples"></div></details>`:''}
  <section id="proofset" aria-label="Образцы шрифта"></section>
  <section class="reveal" aria-label="Фраза шрифтом"><div class="rw" id="rw" style="font-family:${fam(f)};font-weight:${baseW(f)}"></div></section>
- <section class="sec" id="s01"><div class="sh"><h2><span>01</span>Знакомство</h2><small>печать фразы</small></div>
+ <section class="sec" id="s01"><div class="sh"><h2><span>01</span>Знакомство</h2></div>
  <div class="two"><div><div style="font-family:${fam(f)};font-weight:${baseW(f)};font-size:44px;line-height:1.15"><span class="typing${(PHRASE||DEF).length>26?' lng':''}" style="--n:${(PHRASE||DEF).length}">${esc(PHRASE||DEF)}</span></div>${(()=>{const sc=scenOf(f);return sc.length?`<div class="scen"><span class="mono">ПОДХОДИТ ДЛЯ</span>${sc.map(([k,n])=>`<a href="#/?p=${k}">${n}</a>`).join('')}</div>`:''})()}</div>
  <table class="spec"><tr><td>Тип</td><td>${f[1]}</td></tr><tr><td>Начертания</td><td>${f[5]}${vf?`, ${f[3]}–${f[4]}`:''}${vf||f[6]?' · '+[vf?'вариативный':'',f[6]?'есть курсив':''].filter(Boolean).join(', '):''}</td></tr>${f[11]?`<tr><td>Автор</td><td>${esc(f[11])}</td></tr>`:''}<tr><td>Лицензия</td><td>${esc(f[10]||'SIL OFL 1.1')}</td></tr><tr><td>Источник</td><td>${f[12]&&!/google\/fonts/.test(f[12])?`<a href="${esc(f[12])}" target="_blank" rel="noopener" style="text-decoration:underline">${esc(f[12].replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`:`<a href="${gl}" target="_blank" rel="noopener" style="text-decoration:underline">Google Fonts</a>`}</td></tr></table></div>
  ${histHTML(f)}</section>
@@ -3941,10 +3961,43 @@ function fontPage(f){
  const setP=x=>{toMine();$('#sph').value=x;setPhrase(x);applyPhrase()};
  $('#spsMobile').onchange=$('#sps').onchange=e=>{if(e.target.value){setP(e.target.value);e.target.value=''}};
  $('#srnd').onclick=()=>{let x;do{x=genPhrase()}while(x===PHRASE);setP(x)};
- // оглавление
- const links=[...document.querySelectorAll('.toc a')];const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.dataset.s===e.target.id.slice(1)))}}),{rootMargin:'-40% 0px -55% 0px'});
- SECS.forEach(([n])=>obs.observe($('#s'+n)));
- document.querySelectorAll('.toc a,.mbar a[href^="#s"]').forEach(a=>a.onclick=e=>{e.preventDefault();$(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+ // Keep interface labels distinct from specimens, even when the sidebar is hidden.
+ const sections=[...document.querySelectorAll('.fp .sec[id]')];
+ const jump=$('#sectionJump'),label=$('#af-sectionJump span');
+ const links=[...document.querySelectorAll('.toc a')];
+ function go(id){
+  const target=document.getElementById(id);
+  if(!target)return;
+  target.classList.remove('shut');
+  target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ jump.onchange=()=>go(jump.value);
+ document.querySelectorAll('.toc a,.mbar a[href^="#s"]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.hash.slice(1))});
+ let frame=0,active=null;
+ function highlight(){
+  frame=0;
+  if(!jump.isConnected)return;
+  const edge=document.querySelector('.hd').offsetHeight+jump.parentElement.offsetHeight+36;
+  let id='';
+  for(const s of sections)if(s.getClientRects().length&&s.getBoundingClientRect().top<=edge)id=s.id;
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)id=sections.at(-1).id;
+  if(id===active)return;
+  active=id;jump.value=id;
+  if(label){
+   label.textContent=jump.selectedOptions[0]?.label||'Разделы';
+   label.parentElement.setAttribute('aria-label',id?'Разделы. Сейчас '+label.textContent:'Разделы');
+  }
+  links.forEach(l=>{
+   const on=l.hash==='#'+id;l.classList.toggle('on',on);
+   if(on)l.setAttribute('aria-current','location');else l.removeAttribute('aria-current');
+  });
+ }
+ function queue(){if(!frame)frame=requestAnimationFrame(highlight)}
+ window.addEventListener('scroll',queue,{passive:true});
+ window.addEventListener('resize',queue);
+ const layout=new ResizeObserver(queue);sections.forEach(s=>layout.observe(s));queue();
+ stopSectionNav=()=>{layout.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',queue);window.removeEventListener('resize',queue)};
+
 }
 function shuffle2(what){const used=[],usedP=[];
  if(what!=='pal'){const free=tiles.map((t,i)=>i).filter(i=>i>0&&!tiles[i].lock);const tw=free.sort(()=>Math.random()-.5).slice(0,2);tiles.forEach((t,i)=>{if(!t.lock)t.tw=tw.includes(i)});
@@ -4062,7 +4115,7 @@ function plural2(n){return n===1?'шрифт':n<5?'шрифта':'шрифтов
 addEventListener('keydown',e=>{if(location.hash!=='#/swipe'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();swVote(1)}if(e.key==='ArrowLeft'){e.preventDefault();swVote(-1)}if(e.key==='ArrowDown'){e.preventDefault();swVote(0)}});
 // ---------- роутер
 let RH=null,BACKH=null;function backLbl(h){if(!h)return 'Все шрифты';if(/[?&]set=/.test(h))return 'К подборке';if(isCat(h))return /\?/.test(h)?'К поиску':'К каталогу';const m={'#/shape':'К пропорциям','#/swipe':'К свайпу','#/compare':'К сравнению','#/brief':'К подбору','#/journal':'К журналу'};return m[h.split('?')[0]]||'Назад'}
-async function route(){cardFit.reset();if(!window._tgi){window._tgi=1;tgInit();setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>pageData()),5000);/* фоном заранее — переход на шрифт без ожидания */setTimeout(logoInit,300);setTimeout(()=>{try{tourInit()}catch(e){}},600)}clearInterval(heroTimer);clearInterval(BAYT);const h=location.hash||'#/';tgRoute(h);if(RH!==null&&isCat(RH)&&!isCat(h))CATY=scrollY;const back=RH!==null&&!isCat(RH);if(/^#\/font\//.test(h)){if(RH!==null&&!/^#\/font\//.test(RH))BACKH=RH}else BACKH=null;RH=h;const qv=document.getElementById('qv');if(qv){qv.classList.remove('on');qv.innerHTML='';document.body.style.overflow=''}window.scrollTo(0,0);setTimeout(cmpTray,0);
+async function route(){stopSectionNav?.();stopSectionNav=null;cardFit.reset();if(!window._tgi){window._tgi=1;tgInit();setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>pageData()),5000);/* фоном заранее — переход на шрифт без ожидания */setTimeout(logoInit,300);setTimeout(()=>{try{tourInit()}catch(e){}},600)}clearInterval(heroTimer);clearInterval(BAYT);const h=location.hash||'#/';tgRoute(h);if(RH!==null&&isCat(RH)&&!isCat(h))CATY=scrollY;const back=RH!==null&&!isCat(RH);if(/^#\/font\//.test(h)){if(RH!==null&&!/^#\/font\//.test(RH))BACKH=RH}else BACKH=null;RH=h;const qv=document.getElementById('qv');if(qv){qv.classList.remove('on');qv.innerHTML='';document.body.style.overflow=''}window.scrollTo(0,0);setTimeout(cmpTray,0);
  $('#nCat').classList.toggle('on',isCat(h));$('#nJ').classList.toggle('on',h==='#/journal');$('#nBr').classList.toggle('on',['#/brief','#/swipe','#/shape'].includes(h));$('#nSw').classList.toggle('on',h==='#/swipe');$('#nSh').classList.toggle('on',h==='#/shape');$('#nFind').classList.toggle('on',h==='#/find');$('#nPr').classList.toggle('on',h.startsWith('#/pairs'));
  if(h.startsWith('#/font/')){const f=bySlug(h.slice(7));if(!f){location.hash='#/';return}app.innerHTML='<div class="empty">Загружаю шрифт…</div>';try{await Promise.all([Promise.race([pageData(),new Promise(r=>setTimeout(r,4000))]),Promise.race([loadFont(f),new Promise(r=>setTimeout(r,2500))])])}catch(e){}if(location.hash!==h)return;fontPage(f);tgShut();if(f[7])loadFont(f).then(()=>{if(location.hash.slice(7)===slug(f[0]))document.querySelectorAll('[style*="'+f[0]+'"]').forEach(e=>{e.style.fontFamily=e.style.fontFamily});window._redrawAll&&window._redrawAll()}).catch(()=>{});document.title=f[0]+' — библиотека шрифтов Perasperadastra';return}
  if(h==='#/journal'){journal();return}
