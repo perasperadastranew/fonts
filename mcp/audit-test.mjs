@@ -4,7 +4,7 @@ import worker from './src/index.js';
 const raw=readFileSync(new URL('./fonts.json',import.meta.url));
 const data=JSON.parse(raw);
 assert.equal(data.fonts.length+data.restricted.length,data.meta.count);
-assert.equal(data.restricted.length,53);
+assert.equal(data.restricted.length,52);
 data.fonts.push(...data.restricted);
 global.fetch=async()=>new Response(raw);
 let count=0,held=0;
@@ -21,5 +21,5 @@ for(const f of data.fonts.filter(f=>f.review || f.author_download || f.source?.s
   count++;
  }
 }
-assert.equal(data.fonts.filter(f=>f.review).length,154);
+assert.equal(data.fonts.filter(f=>f.review).length,153);
 console.log({count,held});

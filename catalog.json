@@ -2248,37 +2248,6 @@
   "copyright": ""
  },
  {
-  "name": "Antarctic",
-  "slug": "antarctic",
-  "author": "Stanislav Chiganov",
-  "class": "Рукописный",
-  "license": "Нужна коммерческая лицензия",
-  "styles": 1,
-  "faces": [
-   [
-    "356__Antarctic.otf",
-    400,
-    400,
-    false
-   ]
-  ],
-  "variable": false,
-  "italic": false,
-  "weights": [
-   400
-  ],
-  "files": [
-   "356__Antarctic.otf"
-  ],
-  "license_files": [
-   "УСЛОВИЯ.txt"
-  ],
-  "source": "https://www.behance.net/gallery/65079351/Antarctic-font",
-  "expert": null,
-  "cyrillic": "ru",
-  "copyright": ""
- },
- {
   "name": "Anticva Regular",
   "slug": "anticva-regular",
   "author": "Константин Крастев",

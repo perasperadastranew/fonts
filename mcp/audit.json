@@ -89,15 +89,6 @@
     "note": "Автор допускает коммерческий дизайн. При использовании сторонней кириллизации проверьте её отдельно.",
     "web": false
   },
-  "antarctic": {
-    "license": "Нужна коммерческая лицензия",
-    "use": "paid",
-    "share": "conflict",
-    "evidence": "Автор предлагает приобрести лицензию для коммерческого использования.",
-    "url": "https://www.behance.net/gallery/65079351/Antarctic-font",
-    "note": "Стоимость и условия уточните у автора.",
-    "web": false
-  },
   "architectural": {
     "license": "ISFF EULA 1.0",
     "use": "commercial",

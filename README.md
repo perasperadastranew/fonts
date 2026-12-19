@@ -2,7 +2,7 @@
 
 Бесплатные шрифты с полной кириллицей для студентов школы Perasperadastra: для мини-приложения «Подготовка экипажа» и сайта школы.
 
-- 981 шрифт. В каждом проверены полный русский алфавит (с Ё, Й, Ъ), «», — и №.
+- 980 шрифтов. В каждом проверены полный русский алфавит (с Ё, Й, Ъ), «», — и №.
 - Файлы взяты у авторов: со страниц на GitHub, GitLab, itch.io и авторских сайтов. Ссылка на источник лежит в `fonts/<шрифт>/SOURCE.txt`.
 - Для части гарнитур действуют условия автора. Перед использованием проверьте лицензию в карточке шрифта.
 
@@ -82,7 +82,6 @@ https://perasperadastranew.github.io/fonts/fonts/<slug>/<file>
 | Angst | Misha Ivanov | Бесплатно (условия автора) | 1 | [t.me](https://t.me/fontdisk/282) |
 | Anjhay | syaf rizal | Бесплатно (условия автора) | 1 | [t.me](https://t.me/fontdisk/221) |
 | Anonymous Pro | Mark Simonson | SIL OFL 1.1 | 4 | [github.com](https://github.com/google/fonts/tree/main/ofl/anonymouspro) |
-| Antarctic | Stanislav Chiganov | Для коммерции нужна покупка | 1 | [Behance](https://www.behance.net/gallery/65079351/Antarctic-font) |
 | Anticva Regular | Константин Крастев | SIL OFL 1.1 | 1 | [github.com](https://github.com/KonstatinKrastev/Anticva-Font) |
 | Antract | Екатерина Кирлан (Школа дизайна НИУ ВШЭ) | CC BY (HSE Fonts) | 1 | [design.hse.ru](https://design.hse.ru/lab/hsefonts) |
 | Aoudax | William Zhang | SIL OFL 1.1 | 1 | [mutno.me](https://mutno.me/fonts/files/aoudax-cyrillic.otf) |
