@@ -5,7 +5,13 @@ const raw=readFileSync(new URL('./fonts.json',import.meta.url));
 const data=JSON.parse(raw);
 assert.equal(data.fonts.length+data.restricted.length,data.meta.count);
 const rules=JSON.parse(readFileSync(new URL('./audit.json',import.meta.url)));
-assert.equal(data.restricted.length,60);
+assert.equal(data.restricted.length,61);
+assert.equal(rules.versus.share,'conflict');
+assert.equal(rules.topor.use,'open');
+for(const slug of ['gogol','pastry-chef-cyrillic','tovari-sans']) {
+  assert.equal(rules[slug].use,'commercial');
+  assert.ok(['no','conflict'].includes(rules[slug].share));
+}
 assert.deepEqual(new Set(data.restricted.map(f=>f.slug)),new Set([...data.fonts,...data.restricted]
   .filter(f=>f.author_download || ['no','conflict'].includes(rules[f.slug]?.share)).map(f=>f.slug)));
 data.fonts.push(...data.restricted);
