@@ -75,3 +75,27 @@
  .lib-actions .pill{padding-inline:6px;font-size:clamp(12px,3.55vw,14px)}
  #libCopy{grid-column:span 2}
 }
+
+.lib-navigation{margin-bottom:28px}
+.lib-navigation .backb,.lib-intro p{margin:0}
+.lib-navigation .lib-link,.lib-intro .lib-link{color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.library .lib-notice{margin:0;font-size:14px}
+.lib-access{border:0;border-radius:22px;background:var(--wh);color:var(--ink);width:min(440px,100% - 32px);max-width:100%;padding:24px}
+.lib-access::backdrop{background:#0c0b0d73}
+.lib-access h2{margin:6px 32px 16px 0;font-size:28px}
+#libClose{background:var(--soft);border:0;border-radius:50%;font-size:21px;width:40px;height:40px;position:absolute;right:16px;top:16px}
+#libCode{background:var(--soft);margin-bottom:10px}
+.lib-access .pill,#libConflict>*{width:100%}
+#libMsg{margin:10px 0 0}
+#libMsg:empty{display:none}
+#libDelete{color:#ae3e24;margin-top:18px}
+#libOffline{color:var(--ink);background:var(--wh);padding:12px 16px;border-radius:14px}
+@media(max-width:540px){
+ .lib-navigation{margin-bottom:22px}
+ .lib-navigation .lib-link{font-size:13px}
+ .lib-actions:has(#libEdit) #libCopy{grid-column:span 1}
+ .lib-actions #libClone{white-space:normal}
+ .lib-access{padding:18px}
+ .lib-access h2{font-size:24px}
+ .library .lib-notice{font-size:13px}
+}

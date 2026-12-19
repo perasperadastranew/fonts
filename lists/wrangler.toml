@@ -1,0 +1,28 @@
+name = "pada-fonts-lists"
+main = "worker.mjs"
+compatibility_date = "2026-11-24"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pada-fonts-lists"
+database_id = "8717cff6-3df8-498c-8bdd-18bd2854e034"
+
+[[ratelimits]]
+name = "CREATE"
+namespace_id = "192613"
+simple = { limit = 12, period = 60 }
+
+[[ratelimits]]
+name = "WRITE"
+namespace_id = "192614"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "READ"
+namespace_id = "192615"
+simple = { limit = 240, period = 60 }
