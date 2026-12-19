@@ -98,6 +98,109 @@ const sharedFonts=(function collections() {
  }
  const back='<a class="backb" href="#/journal">← В журнал</a>';
  const create='<a class="pill dark" href="#/collect">＋ Создать подборку</a>';
+
+ // Count only public readers. Dated flags never leave the browser as dates or identifiers.
+ const visits=new Map();
+ const canMeasure=id=>validId(id)&&location.origin===site.slice(0,-1)&&!hasAccess(id)&&
+   !navigator.globalPrivacyControl&&navigator.doNotTrack!=='1';
+ function record(id,event,item){
+   if(!canMeasure(id))return;
+   fetch(api+'/'+id+'/events',{method:'POST',body:JSON.stringify([event,item]),credentials:'omit',
+     referrerPolicy:'no-referrer',redirect:'error',keepalive:true}).catch(()=>{});
+ }
+ function opened(id){
+   if(!canMeasure(id))return;
+   const day=new Date(Date.now()+10800000).toISOString().slice(0,10);
+   const name='astra_list_seen_'+id;
+   const prior=lsGet(name,visits.get(id));
+   const first=typeof prior!=='string'?'ever':prior===day?'repeat':prior.slice(0,7)===day.slice(0,7)?'day':'month';
+   lsSet(name,day);visits.set(id,day);
+   record(id,'open',first);
+ }
+ // Carry the source through a card link (including a new tab), then keep it only in that history entry.
+ function fontRef(){
+   const match=/^(#\/font\/[^?]+)\?from=([0-9a-f]{32})$/.exec(location.hash);
+   if(match)history.replaceState({...history.state,astraList:match[2],astraFont:match[1]},'',match[1]);
+   const state=history.state;
+   return state?.astraFont===location.hash&&validId(state.astraList)?state.astraList:null;
+ }
+ function tagLink(link,font){
+   const id=idFrom(location.hash);
+   // Keep the relative hash. Absolute site URLs are handled as download buttons.
+   if(id&&link&&font?.[7])link.setAttribute('href','#/font/'+font[7]+'?from='+id);
+ }
+ function download(f){
+   const id=idFrom(location.hash)||(location.hash==='#/font/'+f[7]&&fontRef());
+   if(!canMeasure(id))return;
+   return ()=>record(id,'zip',f[7]);
+ }
+
+ function statsPanel(info,signal){
+   if(!hasAccess(info.id))return;
+   const dialog=document.createElement('dialog');
+   dialog.className='lib-access lib-stats';
+   dialog.setAttribute('aria-labelledby','libStatsTitle');
+   dialog.innerHTML=`<button type="button" id="libClose" aria-label="Закрыть">×</button>
+     <small>Статистика · Только редакторам</small>
+     <h2 id="libStatsTitle" dir="auto">${esc(info.name)}</h2>
+     <div class="lib-period" role="group" aria-label="Период">
+       <button class="pill" data-period="all">Всё время</button>
+       <button class="pill" data-period="month">Этот месяц</button>
+       <button class="pill" data-period="yesterday">Вчера</button>
+       <button class="pill" data-period="today">Сегодня</button>
+     </div>
+     <div id="libReport" aria-live="polite"></div>
+     <details><summary>Как считаем</summary>
+      <p>Посетитель — один браузер за выбранный период. Учитываем открытия публичной ссылки, включая перезагрузки. Возврат из карточки, переход из журнала и автообновление страницы не добавляют открытий.</p>
+      <p>Скачивание засчитываем, когда сайт получил ZIP из быстрого просмотра или со страницы шрифта, открытой из подборки. Повторные скачивания учитываются. История сохраняется после изменения состава.</p>
+      <p>Считаем по Москве с 19 декабря 2026 года. Открытия и скачивания в браузерах с кодом редактора, Do Not Track или Global Privacy Control не учитываем. Очистка данных браузера и смена устройства влияют на точность.</p>
+     </details>`;
+   app.querySelector('.library').append(dialog);
+   let controller;
+   const cancel=()=>controller?.abort();
+   signal.addEventListener('abort',cancel,{once:true});
+   dialog.onclose=()=>{cancel();signal.removeEventListener('abort',cancel);dialog.remove()};
+   dialog.querySelector('#libClose').onclick=()=>dialog.close();
+   dialog.showModal();
+   const panel=dialog.querySelector('#libReport');
+   const controls=dialog.querySelectorAll('[data-period]');
+   const labels=new Map(FONTS.map(f=>[f[7],f[0]]));
+   const fmt=n=>n.toLocaleString('ru-RU');
+   async function load(period){
+     cancel();
+     controller=new AbortController();
+     const task=controller;
+     const timer=setTimeout(()=>task.abort(),12000);
+     for(const b of controls)b.setAttribute('aria-pressed',String(b.dataset.period===period));
+     panel.innerHTML='<p>Загружаем статистику…</p>';
+     try{
+       const r=await fetch(api+'/'+info.id+'/stats?period='+period,{
+         headers:{Authorization:'Bearer '+access(info.id)},signal:task.signal,credentials:'omit',
+         referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'
+       });
+       if(!r.ok)throw Object.assign(new Error(),{status:r.status});
+       const data=await r.json();
+       if(task!==controller||!dialog.open||signal.aborted)return;
+       const total=data.fonts.reduce((sum,f)=>sum+f.n,0);
+       panel.innerHTML=`<div class="lib-numbers">
+         <div>Посетители<strong id="libVisitors">${fmt(data.visitors)}</strong></div>
+         <div>Открытия<strong id="libOpens">${fmt(data.opens)}</strong></div>
+         <div>Скачивания<strong id="libDownloads">${fmt(total)}</strong></div></div>
+         <h3>Скачали из подборки</h3>
+         ${total?`<ol>${data.fonts.map(f=>`<li><span>${esc(labels.get(f.slug)||f.slug)}
+           <i style="width:${100*f.n/data.fonts[0].n}%"></i></span><b>${fmt(f.n)}</b></li>`).join('')}</ol>`:
+           '<p>За этот период скачиваний пока нет.</p>'}`;
+     }catch(e){
+       if(task!==controller||!dialog.open||signal.aborted)return;
+       panel.innerHTML=`<p>${failure(e)}</p><button class="pill soft">Повторить</button>`;
+       panel.querySelector('button').onclick=()=>load(period);
+     }finally{clearTimeout(timer)}
+   }
+   for(const b of controls)b.onclick=()=>load(b.dataset.period);
+   load('all');
+ }
+
+
  function journal(){
    const signal=start();
    document.title='Бортовой журнал · Астра Фонт';
@@ -109,6 +212,7 @@ const sharedFonts=(function collections() {
     <button class="lib-link" id="libRestore" type="button">Ввести код редактора</button></div>
     ${list.length?`<h2>Мои подборки</h2><div class="lib-saved">${list.map((x,i)=>`<div>
       <a href="${esc(x.hash)}"><b dir="auto">${esc(x.name)} ↗</b><small>${caption(x.id?x.count||0:x.fonts.length)} · ${label(x)}</small></a>
+      ${x.id&&hasAccess(x.id)?`<button type="button" class="lib-jstats" data-stats="${i}" aria-label="Статистика подборки «${esc(x.name)}»">Статистика</button>`:''}
       <button type="button" aria-label="Убрать из журнала «${esc(x.name)}»" data-remove="${i}">×</button></div>`).join('')}</div>`:''}
     <h2>Избранное <span>${fav.length}</span></h2>
     ${fav.length?'<div class="grid" id="grid"></div>':'<div class="lib-blank"><p>Отмечайте шрифты звёздочкой, чтобы вернуться к ним здесь.</p><a class="pill soft" href="#/">К каталогу →</a></div>'}
@@ -120,19 +224,20 @@ const sharedFonts=(function collections() {
        if(!entry.isIntersecting)continue;
        const link=entry.target;
        io.unobserve(link);
-       const x=list[+link.nextElementSibling.dataset.remove];
+       const x=list[+link.parentElement.querySelector('[data-remove]').dataset.remove];
        request(x.id,{version:x.version,signal}).then(row=>{
          if(signal.aborted||!row)return;
-         cache(row);
+         cache(row);x.name=row.name;
          link.querySelector('b').textContent=row.name+' ↗';
          link.querySelector('small').textContent=caption(row.ids.length)+' · '+label(x);
        }).catch(e=>{if(!signal.aborted&&e.status===404)link.querySelector('small').textContent='Подборка недоступна'});
      }
    });
    signal.addEventListener('abort',()=>io.disconnect(),{once:true});
+   app.querySelectorAll('[data-stats]').forEach(b=>b.onclick=()=>statsPanel(list[+b.dataset.stats],signal));
    app.querySelectorAll('[data-remove]').forEach(b=>{
      const x=list[+b.dataset.remove];
-     if(x.id)io.observe(b.previousElementSibling);
+     if(x.id)io.observe(b.parentElement.querySelector('a'));
      b.onclick=()=>{
        const hint=x.id&&hasAccess(x.id)?' Сохраните ссылку или код редактора, чтобы вернуться к ней.':'';
        if(confirm(`Убрать «${titleOf(lsGet(infoKey(x.id),{})?.name||x.name)}» из журнала? Ссылка продолжит работать.`+hint)&&remove(x))journal();
@@ -146,7 +251,7 @@ const sharedFonts=(function collections() {
    dialog.setAttribute('aria-labelledby','libAccessTitle');
    dialog.innerHTML=`<button type="button" id="libClose" aria-label="Закрыть">×</button>
      <h2 id="libAccessTitle">Код редактора</h2>
-     <p>${owner?'Для правок на другом устройстве сохраните код и введите его в журнале ★. Кто знает код, может менять или удалить подборку.':'Вставьте личный код из раздела «Код редактора» на устройстве, где вы создали подборку.'}</p>
+     <p>${owner?'Для правок на другом устройстве сохраните код и введите его в журнале ★. Кто знает код, может видеть статистику, менять или удалить подборку.':'Вставьте личный код из раздела «Код редактора» на устройстве, где вы создали подборку.'}</p>
      <form><input type="password" id="libCode" autocomplete="off" spellcheck="false" maxlength="110" ${owner?'readonly':'required placeholder="Вставьте код"'} aria-label="Код редактора">
      <button type="submit" class="pill dark">${owner?'Скопировать код':'Получить доступ'}</button></form>
      <p role="status" id="libMsg"></p>
@@ -180,7 +285,7 @@ const sharedFonts=(function collections() {
      finally{submit.disabled=false}
    };
    if(owner)$('#libDelete').onclick=async e=>{
-     if(!confirm('Удалить подборку «'+info.name+'» для всех? Ссылка перестанет работать. Вернуть подборку будет нельзя.'))return;
+     if(!confirm('Удалить подборку «'+info.name+'» и её статистику для всех? Ссылка перестанет работать. Вернуть подборку будет нельзя.'))return;
      const button=e.currentTarget;
      button.disabled=true;
      try {
@@ -371,7 +476,7 @@ const sharedFonts=(function collections() {
      if(!signal.aborted)build(row,editing,signal);
    }catch(e){if(!signal.aborted)unavailable(e)}
  }
- async function show(h){
+ async function show(h,entry=false){
    const signal=start();
    const id=idFrom(h);
    let info;
@@ -390,7 +495,8 @@ const sharedFonts=(function collections() {
    const privateMode=owner&&lsGet(privateKey(id),null)!==access(id);
    app.innerHTML=`<div class="wrap library">
     <div class="lib-line lib-navigation"><a class="backb" href="#/">← В каталог</a>
-      ${id?`<button class="lib-link" id="libAccess">${owner?'Код редактора':'Ввести код редактора'}</button>`:''}
+      ${id?`<div class="lib-admin">${owner?'<button class="lib-link" id="libStats">Статистика</button>':''}
+       <button class="lib-link" id="libAccess">${owner?'Код редактора':'Ввести код редактора'}</button></div>`:''}
     </div>
     <div class="lib-line lib-caption" id="libCaption"></div>
     <div class="lib-head"><h1 dir="auto" id="libName"></h1>
@@ -412,6 +518,7 @@ const sharedFonts=(function collections() {
      $('#libUnavailable').hidden=info.ids.length===info.fonts.length;
      if(info.fonts.length)renderGrid(info.fonts);
      else $('#grid').replaceChildren();
+     if(id)$('#grid').querySelectorAll('a.card').forEach((a,i)=>tagLink(a,info.fonts[i]));
    };
    paint();
    $('#libCopy').onclick=async()=>{
@@ -431,6 +538,8 @@ const sharedFonts=(function collections() {
    };
    $('#libClone').onclick=()=>{location.hash=id?'#/collect?copy='+id:hash.replace(prefix,'#/collect?')};
    if(!id)return;
+   if(entry)opened(id);
+   if(owner)$('#libStats').onclick=()=>statsPanel(info,signal);
    if(owner)$('#libEdit').onclick=()=>{location.hash='#/collect?edit='+id};
    $('#libAccess').onclick=()=>accessPanel(info,signal);
    let busy=false;
@@ -456,5 +565,5 @@ const sharedFonts=(function collections() {
    window.addEventListener('online',refresh,{signal});
    signal.addEventListener('abort',()=>clearInterval(timer),{once:true});
  }
- return {journal,show,editor,leave};
+ return {journal,show,editor,leave,fontRef,tagLink,download};
 })();

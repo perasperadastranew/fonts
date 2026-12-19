@@ -26,3 +26,8 @@ simple = { limit = 60, period = 60 }
 name = "READ"
 namespace_id = "192615"
 simple = { limit = 240, period = 60 }
+
+[[ratelimits]]
+name = "EVENTS"
+namespace_id = "192616"
+simple = { limit = 120, period = 60 }

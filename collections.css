@@ -99,3 +99,34 @@
  .lib-access h2{font-size:24px}
  .library .lib-notice{font-size:13px}
 }
+
+.lib-admin{display:flex;gap:16px;flex-wrap:wrap}
+.lib-navigation #libStats{font-weight:550;color:var(--ink)}
+.lib-saved button.lib-jstats{border-radius:24px;padding:0 12px;width:auto;font-size:14px;background:var(--soft);margin-left:8px}
+.lib-saved .lib-jstats:hover,.lib-stats .lib-period .pill[aria-pressed=true]{background:var(--ink);color:var(--wh)}
+.lib-access.lib-stats{width:min(560px,100% - 28px);max-height:86dvh;overscroll-behavior:contain}
+.lib-stats small{display:block;margin-right:44px}
+.lib-stats h2{margin-bottom:22px}
+.lib-period{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.lib-period .pill{font-size:14px;background:var(--soft);padding:8px 4px;color:var(--ink);white-space:nowrap}
+.lib-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:24px 0;border-bottom:1px solid var(--ln)}
+.lib-numbers div{font-size:14px;color:var(--mut);min-width:0}
+.lib-numbers strong{display:block;color:var(--ink);font-size:clamp(23px,6.6vw,36px);font-weight:550;letter-spacing:-.04em;line-height:1.2;margin-top:3px;overflow-wrap:anywhere}
+.lib-stats h3{margin:22px 0 16px;font-weight:550;letter-spacing:-.025em;font-size:19px}
+.lib-stats ol{padding:0;margin:0;list-style:none}
+.lib-stats li{display:flex;gap:16px;align-items:baseline;margin:12px 0;font-size:16px}
+.lib-stats li b{font-weight:550;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.lib-stats li span{flex:1;overflow-wrap:anywhere;border-bottom:4px solid var(--soft);padding-bottom:6px;position:relative}
+.lib-stats li i{position:absolute;height:4px;left:0;bottom:-4px;background:#ff721f;border-radius:4px}
+.lib-stats details{margin-top:24px;font-size:14px;color:var(--mut)}
+.lib-stats summary{cursor:pointer;width:fit-content;padding:6px 0}
+.lib-stats details p{font-size:14px}
+@media(max-width:460px){
+ .lib-admin{gap:12px}
+ .lib-period{grid-template-columns:repeat(2,1fr)}
+ .lib-numbers div{font-size:clamp(11px,3.1vw,14px)}
+ .lib-saved button.lib-jstats{padding:0 10px;font-size:13px}
+ .lib-saved>div{padding-inline:14px 6px}
+ .lib-saved a{font-size:17px}
+ .lib-stats small{font-size:13px}
+}

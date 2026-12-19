@@ -5,16 +5,17 @@ import worker from './worker.mjs';
 
 const db=new DatabaseSync(':memory:');
 db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
+db.exec(readFileSync(new URL('./stats.sql',import.meta.url),'utf8'));
 const burst={limit:async()=>({success:true})};
-const env={READ:burst,WRITE:burst,CREATE:burst,DB:{
-  prepare:sql=>({bind:(...args)=>({first:async()=>db.prepare(sql).get(...args)})})
+const env={EVENTS:burst,READ:burst,WRITE:burst,CREATE:burst,DB:{
+  prepare:sql=>({bind:(...args)=>({first:async()=>db.prepare(sql).get(...args),all:async()=>({results:db.prepare(sql).all(...args)})})})
 }};
 const origin='https://fonts.perasperadastra.ru';
 const good='a'.repeat(64), other='b'.repeat(64);
 async function request(method,path,status,key,body,options={}) {
   const headers={origin,...options};
   if(key)headers.Authorization='Bearer '+key;
-  if(body)Object.assign(headers,{'Content-Type':'application/json','Content-Length':String(Buffer.byteLength(JSON.stringify(body)))});
+  if(body)Object.assign(headers,{'Content-Type':path.endsWith('/events')?'text/plain':'application/json','Content-Length':String(Buffer.byteLength(JSON.stringify(body)))});
   const result=await worker.fetch(new Request('https://lists.test/lists'+path,{
     headers,method,body:body?JSON.stringify(body):undefined
   }),env);
@@ -40,6 +41,34 @@ assert.deepEqual(await request('GET',path,200),row);
 await request('GET',path+'?v=1',204);
 await request('GET',path,403,other);
 await request('GET',path,200,good);
+const record=(entry,status=204,opts={})=>request('POST',path+'/events',status,null,entry,opts);
+const stats=(period='all')=>request('GET',path+'/stats?period='+period,200,good);
+await request('GET',path+'/stats',403);
+await request('GET',path+'/stats',403,other);
+await request('GET',path+'/stats?period=bad',400,good);
+await request('POST',path+'/events',400,good,['open','ever']);
+await record(['open','ever'],403,{origin:'https://example.com'});
+await record(['open','ever'],204,{DNT:'1'});
+await record(['open','ever'],204,{'Sec-GPC':'1'});
+await record(['open','bad'],400);
+await record(['zip','xanmono'],404);
+await record(['zip','anything'],400);
+await record(['zip','inter','private'],400);
+assert.deepEqual(await stats(),{visitors:0,opens:0,fonts:[],period:'all'});
+for(const r of ['ever','repeat','ever'])await record(['open',r]);
+await record(['zip','inter']);await record(['zip','inter']);await record(['zip','prata']);
+assert.deepEqual(await stats('today'),{visitors:2,opens:3,fonts:[{slug:'inter',n:2},{slug:'prata',n:1}],period:'today'});
+assert.deepEqual(await request('GET',path,200),row);
+db.exec("UPDATE collection_totals SET day=date('now','+3 hours','-1 day')");
+await record(['open','day']);
+assert.equal((await stats('today')).visitors,1);
+assert.equal((await stats('yesterday')).visitors,2);
+assert.equal((await stats()).visitors,2);
+assert.equal((await stats()).opens,4);
+db.exec("UPDATE collection_totals SET day='2025-01-01' WHERE slug='' AND n=3");
+await record(['open','month']);
+assert.equal((await stats('month')).visitors,1);
+assert.equal((await stats()).visitors,2);
 const change={name:'Новый заголовок',ids:['xanmono','prata'],version:1};
 await request('PUT',path,403,null,change);
 await request('PUT',path,403,other,change);
@@ -49,7 +78,15 @@ await request('PUT',path,409,good,row);
 await request('DELETE',path,409,good,row);
 await request('DELETE',path,403,other,updated);
 assert.deepEqual(await request('GET',path+'?v=1',200),updated);
+await record(['zip','inter'],404);
+await record(['zip','xanmono']);
+assert.equal((await stats()).fonts[0].slug,'inter');
+assert.equal((await stats()).fonts.length,3);
 await request('DELETE',path,204,good,{version:2});
+assert.equal(db.prepare('SELECT count(*) AS n FROM collection_totals').get().n,0);
+await record(['open','ever'],404);
+await request('GET',path+'/stats',403,good);
+console.log('OK: private list metrics, periods, privacy, current membership and cascade');
 await request('GET',path,404);
 env.READ={limit:async()=>({success:false})};
 await request('GET',path,429);
