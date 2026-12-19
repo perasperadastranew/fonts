@@ -2252,7 +2252,7 @@
   "slug": "antarctic",
   "author": "Stanislav Chiganov",
   "class": "Рукописный",
-  "license": "Бесплатно (условия автора)",
+  "license": "Нужна коммерческая лицензия",
   "styles": 1,
   "faces": [
    [
@@ -2273,7 +2273,7 @@
   "license_files": [
    "УСЛОВИЯ.txt"
   ],
-  "source": "https://t.me/fontdisk/356",
+  "source": "https://www.behance.net/gallery/65079351/Antarctic-font",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""
@@ -7392,37 +7392,6 @@
    "OFL.txt"
   ],
   "source": "https://fonts.google.com/specimen/Chocolate+Classical+Sans",
-  "expert": null,
-  "cyrillic": "ru",
-  "copyright": ""
- },
- {
-  "name": "Christopher",
-  "slug": "christopher",
-  "author": "Anastasiia Vyshnevska",
-  "class": "Рукописный",
-  "license": "Бесплатно (условия автора)",
-  "styles": 1,
-  "faces": [
-   [
-    "151__Christopher.otf",
-    500,
-    500,
-    false
-   ]
-  ],
-  "variable": false,
-  "italic": false,
-  "weights": [
-   500
-  ],
-  "files": [
-   "151__Christopher.otf"
-  ],
-  "license_files": [
-   "УСЛОВИЯ.txt"
-  ],
-  "source": "https://t.me/fontdisk/151",
   "expert": null,
   "cyrillic": "ru",
   "copyright": ""

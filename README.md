@@ -2,9 +2,9 @@
 
 Бесплатные шрифты с полной кириллицей для студентов школы Perasperadastra: для мини-приложения «Подготовка экипажа» и сайта школы.
 
-- 1005 шрифтов. В каждом проверены полный русский алфавит (с Ё, Й, Ъ), «», — и №.
+- 981 шрифт. В каждом проверены полный русский алфавит (с Ё, Й, Ъ), «», — и №.
 - Файлы взяты у авторов: со страниц на GitHub, GitLab, itch.io и авторских сайтов. Ссылка на источник лежит в `fonts/<шрифт>/SOURCE.txt`.
-- Только открытые лицензии: SIL OFL 1.1, CC0 / Public Domain, Apache 2.0, MIT, CC BY-SA. Текст лицензии лежит в папке каждого шрифта.
+- Для части гарнитур действуют условия автора. Перед использованием проверьте лицензию в карточке шрифта.
 
 ## Как подключить
 
@@ -82,7 +82,7 @@ https://perasperadastranew.github.io/fonts/fonts/<slug>/<file>
 | Angst | Misha Ivanov | Бесплатно (условия автора) | 1 | [t.me](https://t.me/fontdisk/282) |
 | Anjhay | syaf rizal | Бесплатно (условия автора) | 1 | [t.me](https://t.me/fontdisk/221) |
 | Anonymous Pro | Mark Simonson | SIL OFL 1.1 | 4 | [github.com](https://github.com/google/fonts/tree/main/ofl/anonymouspro) |
-| Antarctic | Stanislav Chiganov | Бесплатно (условия автора) | 1 | [t.me](https://t.me/fontdisk/356) |
+| Antarctic | Stanislav Chiganov | Для коммерции нужна покупка | 1 | [Behance](https://www.behance.net/gallery/65079351/Antarctic-font) |
 | Anticva Regular | Константин Крастев | SIL OFL 1.1 | 1 | [github.com](https://github.com/KonstatinKrastev/Anticva-Font) |
 | Antract | Екатерина Кирлан (Школа дизайна НИУ ВШЭ) | CC BY (HSE Fonts) | 1 | [design.hse.ru](https://design.hse.ru/lab/hsefonts) |
 | Aoudax | William Zhang | SIL OFL 1.1 | 1 | [mutno.me](https://mutno.me/fonts/files/aoudax-cyrillic.otf) |
@@ -203,7 +203,6 @@ https://perasperadastranew.github.io/fonts/fonts/<slug>/<file>
 | Chekhovskoy | Marath Salychow | Бесплатно (условия автора) | 1 | [t.me](https://t.me/fontdisk/84) |
 | Cheshirskiy Cat | Alexandra Gophmann | Бесплатно (условия автора) | 1 | [t.me](https://t.me/fontdisk/582) |
 | CHETTY | Анастасия Прогацкая (Школа дизайна НИУ ВШЭ) | CC BY (HSE Fonts) | 1 | [design.hse.ru](https://design.hse.ru/lab/hsefonts) |
-| Christopher | Anastasiia Vyshnevska | Бесплатно (условия автора) | 1 | [t.me](https://t.me/fontdisk/151) |
 | ChunkFive Ex | Peter Wiegel | Бесплатно (условия автора) | 1 | [www.dafont.com](https://www.dafont.com/chunkfive-ex.font) |
 | Civil Manuscript | Цветан Цеков | SIL OFL 1.1 | 1 | [www.1001fonts.com](https://www.1001fonts.com/civil-manuscript-font.html) |
 | Classic Console Neue | DeeJayy | MIT / X11 | 1 | [github.com](https://github.com/em-777/classic-console-neue) |
