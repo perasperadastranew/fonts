@@ -37,7 +37,7 @@ footer{margin-top:40px;color:var(--mut);font-size:13px}
 .abc div{background:var(--pap);border-radius:10px;aspect-ratio:1;display:grid;place-items:center;font-size:34px}
 .lic{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lic .panel p{margin:6px 0}
 @media(max-width:820px){.fhead,.lic{grid-template-columns:1fr}.style{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="dropdown.css"><script src="dropdown.js"></script></head><body><div class="wrap" id="app"></div>
+</style><link rel="stylesheet" href="dropdown.css"><script src="dropdown.js"></script><script>function countEvent(event,item){(window.astraEvents||=[]).push([event,item])}</script><script defer src="counts.js?v=1"></script></head><body><div class="wrap" id="app"></div>
 <script>
 const $=s=>document.querySelector(s);const app=$('#app');let CAT=[],ORDER=[];
 const RAW='https://raw.githubusercontent.com/perasperadastranew/fonts/main/';
@@ -63,8 +63,8 @@ function zip(files){const enc=new TextEncoder();const parts=[],cd=[];let off=0;
 async function dlFont(c,btn){const old=btn.textContent;btn.textContent='Собираю…';try{
  const names=[...c.files,...c.license_files,'SOURCE.txt'];const out=[];
  for(const f of names){const r=await fetch(url(c,f));if(r.ok)out.push([c.slug+'/'+f,new Uint8Array(await r.arrayBuffer())])}
- const a=document.createElement('a');a.href=URL.createObjectURL(zip(out));a.download=c.slug+'.zip';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);btn.textContent='Готово ✓'}catch(e){btn.textContent='Не вышло, попробуйте ещё'}setTimeout(()=>btn.textContent=old,2500)}
-function list(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(zip(out));a.download=c.slug+'.zip';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);if(out.some(([path,bytes])=>bytes.length>0&&c.files.includes(path.slice(c.slug.length+1))))countEvent('download',c.slug);btn.textContent='Готово ✓'}catch(e){btn.textContent='Не вышло, попробуйте ещё'}setTimeout(()=>btn.textContent=old,2500)}
+function list(){countEvent('page','legacy');
  app.innerHTML=`<div class="mono">Perasperadastra · бортовая библиотека</div><h1>Бесплатные шрифты <span>с кириллицей</span></h1>
  <p style="max-width:640px;color:var(--mut)">${CAT.length} шрифтов. Файлы взяты у авторов, лицензии проверены. Все шрифты можно использовать в проектах для клиентов.</p>
  <div class="bar"><input id="ph" value="${esc(PH)}" aria-label="Свой текст"><input id="q" type="search" placeholder="Найти шрифт" aria-label="Найти шрифт"><select id="lic" aria-label="Лицензия"><option value="">Все лицензии</option>${[...new Set(CAT.map(c=>c.license))].map(x=>`<option>${esc(x)}</option>`).join('')}</select><input id="sz" type="range" min="20" max="90" value="38" aria-label="Размер"></div>
@@ -78,7 +78,7 @@ function list(){
  $('#sz').oninput=e=>document.documentElement.style.setProperty('--sz',e.target.value+'px');
  const y=+sessionStorage.getItem('pa_y')||0;if(y)setTimeout(()=>scrollTo(0,y),50);
 }
-function page(c){
+function page(c){countEvent('font',c.slug);
  const files=c.files.slice().sort((a,b)=>(/italic|oblique/i.test(a)-/italic|oblique/i.test(b))||a.localeCompare(b));
  const ABC='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя0123456789«»—–!?№₽&@'.split('');
  const sim=CAT.filter(x=>x!==c&&(c.class?x.class===c.class:x.license===c.license)).sort(()=>Math.random()-.5).slice(0,4);

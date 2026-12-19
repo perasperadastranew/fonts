@@ -1,0 +1,18 @@
+name = "pada-fonts-count"
+main = "worker.mjs"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pada-fonts-count"
+database_id = "fa1d6c4d-6bf7-4d7c-8660-eaba2c1b5bca"
+
+[[ratelimits]]
+name = "BURST"
+namespace_id = "192612"
+simple = { limit = 120, period = 60 }

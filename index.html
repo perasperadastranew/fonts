@@ -913,7 +913,7 @@ body.tg .mbtn{display:none!important}
  .cside .lic-filter{order:-1;margin:0 4px 0 0}
  .cside .lic-filter .af-trigger{font-size:14px;min-height:38px;gap:7px;padding:0 12px}
 }
-</style></head><body>
+</style><script>function countEvent(event,item){(window.astraEvents||=[]).push([event,item])}</script><script defer src="counts.js?v=1"></script></head><body>
 <header class="hd"><div class="wrap">
  <div class="logo"><button id="askAstra" aria-label="Подобрать пару с Астрой" title="Астра подберёт шрифтовую пару" aria-haspopup="dialog" aria-controls="astraPanel" aria-expanded="false"><canvas width="144" height="144"></canvas></button><a href="#/" aria-label="Астра Фонт — каталог шрифтов">Астра Фонт</a></div>
  <nav class="nav" id="mainNav" aria-label="Разделы"><a href="#/" id="nCat">Каталог</a><a href="#/brief" id="nBr" hidden>Подбор</a><a href="#/swipe" id="nSw" hidden>Свайп</a><a href="#/shape" id="nSh" hidden>Пропорции</a><a href="#/pairs" id="nPr" hidden>Пары</a><a href="#/find" id="nFind">По картинке</a><a href="#/" id="nDay">Звезда дня</a><a href="#/journal" id="nJ" hidden>Бортовой журнал</a><a href="mcp/" id="nAI">Для ИИ</a><a class="napp" href="https://t.me/perasperaschool" target="_blank" rel="noopener">В приложение</a></nav>
@@ -2117,7 +2117,7 @@ const isCat=h=>h===''||h==='#/'||h.startsWith('#/?');
 // сравнение
 let CMP=(()=>{try{return JSON.parse(localStorage.getItem('pada_cmp')||'[]')}catch(e){return []}})();
 function cmpSave(){try{localStorage.setItem('pada_cmp',JSON.stringify(CMP))}catch(e){}cmpTray()}
-function cmpToggle(n){astraHints.hideComparison();const i=CMP.indexOf(n);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=4){toast('В сравнении уже 4 шрифта — убери один');return}CMP.push(n)}cmpSave();document.querySelectorAll(`[data-cmp="${CSS.escape(n)}"]`).forEach(b=>b.classList.toggle('on',CMP.includes(n)))}
+function cmpToggle(n){astraHints.hideComparison();const i=CMP.indexOf(n);if(i>=0)CMP.splice(i,1);else{if(CMP.length>=4){toast('В сравнении уже 4 шрифта — убери один');return}CMP.push(n);countEvent('compare',FONTS.find(f=>f[0]===n)?.[7])}cmpSave();document.querySelectorAll(`[data-cmp="${CSS.escape(n)}"]`).forEach(b=>b.classList.toggle('on',CMP.includes(n)))}
 function cmpTray(){let t=document.getElementById('cmpTray');if(!CMP.length||location.hash==='#/compare'){t&&t.remove();return}
  if(!t){t=document.createElement('div');t.id='cmpTray';document.body.appendChild(t)}
  t.innerHTML=`<span class="mono">СРАВНЕНИЕ</span>${CMP.map(n=>{const f=FONTS.find(x=>x[0]===n);return `<button type="button" class="ct" data-x="${esc(n)}" title="Убрать" style="font-family:${f?fam(f):'inherit'}">${esc(n)} ×</button>`}).join('')}<a class="pill dark" href="#/compare">Сравнить${CMP.length>1?' '+CMP.length:''} →</a>`;
@@ -2242,7 +2242,7 @@ function wideQuick(d,t){
 }
 // быстрый просмотр: панель сбоку, не уходя из каталога
 function dlFont(f,btn){if(f[7]&&typeof dlRepo==='function')return dlRepo(f,btn);window.open(`https://fonts.google.com/specimen/${f[0].replace(/ /g,'+')}`,'_blank','noopener')}
-function quick(f){pageData().then(()=>{const q=document.querySelector('#qv .qhist');if(q&&!q.innerHTML.trim())q.innerHTML=histHTML(f)});let d=document.getElementById('qv');if(!d){d=document.createElement('div');d.id='qv';document.body.appendChild(d)}
+function quick(f){countEvent('quick',f[7]);pageData().then(()=>{const q=document.querySelector('#qv .qhist');if(q&&!q.innerHTML.trim())q.innerHTML=histHTML(f)});let d=document.getElementById('qv');if(!d){d=document.createElement('div');d.id='qv';document.body.appendChild(d)}
  const vf=isVF(f),ws=weightsOf(f),bb=BAYS.find(b=>b.k===f[1])||BAYS[0];const lic=licenseLabel(f);
  d.innerHTML=`<div class="qbg" data-close></div><aside class="qp" role="dialog" aria-label="${esc(f[0])}" style="--cbg:${bb.bg};--cfg:${bb.fg}">
   <div class="qh"><div><div class="mono">${f[1].toUpperCase()} · ${f[5]} ${plural(f[5]).toUpperCase()}${vf?' · VF':''}</div><div class="qn" style="font-family:${fam(f)};font-weight:${heavyW(f)}">${esc(f[0])}</div></div><button type="button" class="qx" data-close aria-label="Закрыть">×</button></div>
@@ -2540,7 +2540,7 @@ function safeSource(raw){
 function externalOnly(f){return holdZip(f)||AUTHOR_DL[f[0]]||reviewSlugs.has(f[7])}
 function downloadLabel(f){return holdZip(f)?'Лицензия':AUTHOR_DL[f[0]]?'У автора':reviewSlugs.has(f[7])?'На 1001 Fonts':'Скачать'}
 const DLBASE='https://raw.githubusercontent.com/perasperadastranew/fonts/files/';
-async function dlRepo(f,btn){if(externalOnly(f)){
+async function dlRepo(f,btn){if(btn?.disabled)return;if(externalOnly(f)){
  const url=AUTHOR_DL[f[0]]||safeSource(f[12]);
  if(holdZip(f)||!url){
  const block=document.getElementById('s10');
@@ -2550,11 +2550,13 @@ async function dlRepo(f,btn){if(externalOnly(f)){
  if(block&&F===f)block.scrollIntoView({block:'center'});
  toast(licenseReview[f[7]]?.note||'Скачивание приостановлено до проверки лицензии');return
 }
- window.open(url,'_blank','noopener,noreferrer');return
+ countEvent('author',f[7]);window.open(url,'_blank','noopener,noreferrer');return
 }const s=f[7];if(!s)return;const url=DLBASE+s+'.zip';const old=btn&&btn.textContent;if(btn){btn.textContent='Скачиваю…';btn.disabled=true}
- try{const r=await fetch(url);if(!r.ok)throw new Error(r.status);const b=await r.blob();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/zip'}));a.download=f[0].replace(/[\\/:*?"<>|]/g,'')+'.zip';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
-  if(typeof toast==='function')toast('Архив скачан')}
- catch(e){window.open(url,'_blank','noopener');if(typeof toast==='function')toast('Открыл архив в новой вкладке')}
+ try{const r=await fetch(url);if(!r.ok)throw new Error(r.status);const b=await r.blob();
+  if(b.size<22||new DataView(await b.slice(0,4).arrayBuffer()).getUint32(0)!==0x504b0304)throw Error('ZIP');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/zip'}));a.download=f[0].replace(/[\\/:*?"<>|]/g,'')+'.zip';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+  countEvent('download',s);if(typeof toast==='function')toast('Архив скачан')}
+ catch(e){countEvent('fallback',s);window.open(url,'_blank','noopener');if(typeof toast==='function')toast('Открыл архив в новой вкладке')}
  finally{if(btn){btn.textContent=old;btn.disabled=false}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b||!F)return;if(!F[7])return;e.preventDefault();dlRepo(F,b)});
 
@@ -2919,15 +2921,15 @@ function tgRoute(h){if(!TGMODE)return;const root=h===''||h==='#/'||h.startsWith(
  if(h.startsWith('#/font/'))setTimeout(()=>{document.querySelectorAll('body.tg #s03,body.tg #s06,body.tg #s07,body.tg #s08,body.tg #s09').forEach(s=>s.classList.add('shut'))},0)}
 function tgFavSync(){if(!TGMODE)return;const w=TGW();if(w&&w.CloudStorage){try{w.CloudStorage.setItem('pada_fav',JSON.stringify(FAV))}catch(e){}}tgPost({t:'favs',list:FAV})}
 // «Отправить в Telegram»: просим мини-апп/бота прислать файл; без бота — понятная подсказка
-function tgSend(f){if(externalOnly(f))return dlRepo(f);const free=/OFL|Apache|MIT|CC0|Public Domain|CC BY|условия автора|Ubuntu/i.test(f[10]||'SIL OFL 1.1');tgHaptic('medium');
+function tgSend(f){if(externalOnly(f))return dlRepo(f);countEvent('telegram',f[7]);const free=/OFL|Apache|MIT|CC0|Public Domain|CC BY|условия автора|Ubuntu/i.test(f[10]||'SIL OFL 1.1');tgHaptic('medium');
  const w=TGW();const msg={t:'send',slug:slug(f[0]),name:f[0],file:free};
  if(INFRAME){tgPost(msg);toast(free?'Бот пришлёт архив в чат':'Бот пришлёт ссылку на автора');return}
  toast('В приложении бот пришлёт архив шрифта тебе в чат')}
 // страница шрифта в мини-аппе: свёрнутые второстепенные разделы и панель действий снизу
-function tgShut(){if(!TGMODE||!F)return;['s03','s06','s07','s08','s09'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('shut')});
+function tgShut(){if(!TGMODE||!F)return;const f=F;['s03','s06','s07','s08','s09'].forEach(id=>{const e=document.getElementById(id);if(e)e.classList.add('shut')});
  let a=document.querySelector('.tgact');if(a)a.remove();a=document.createElement('div');a.className='tgact';
  a.innerHTML=`<button type="button" class="pill dl" id="tgDl">${downloadLabel(f)}</button><button type="button" class="pill" id="tgSend">✈ В бот</button><button type="button" class="pill" id="tgFav">${isFav(F[0])?'★':'☆'}</button>`;
- const box=document.querySelector('.fp')||document.getElementById('app');box.appendChild(a);const f=F;
+ const box=document.querySelector('.fp')||document.getElementById('app');box.appendChild(a);
  a.querySelector('#tgDl').onclick=e=>{tgHaptic('medium');dlFont(f,e.currentTarget)};if(externalOnly(f))a.querySelector('#tgSend').style.display='none';a.querySelector('#tgSend').onclick=()=>tgSend(f);
  a.querySelector('#tgFav').onclick=e=>{toggleFav(f[0]);e.currentTarget.textContent=isFav(f[0])?'★':'☆';tgHaptic('light')}}
 
@@ -2940,7 +2942,7 @@ let typedDefault=lsGet('pada_typed_default',false);
 function setPhrase(v){typedDefault=v===DEF;lsSet('pada_typed_default',typedDefault);PHRASE=v;lsSet('pada_phrase',v)}
 let PHM=lsGet('pada_phm','mix');
 function isFav(n){return FAV.includes(n)}
-function toggleFav(n){FAV=isFav(n)?FAV.filter(x=>x!==n):FAV.concat([n]);lsSet('pada_fav',FAV);if(typeof tgFavSync==='function')tgFavSync();$('#jCnt').textContent='★ '+FAV.length;toast(isFav(n)?'Добавлено в Бортовой журнал':'Убрано из журнала')}
+function toggleFav(n){countEvent(isFav(n)?'unfavorite':'favorite',FONTS.find(f=>f[0]===n)?.[7]);FAV=isFav(n)?FAV.filter(x=>x!==n):FAV.concat([n]);lsSet('pada_fav',FAV);if(typeof tgFavSync==='function')tgFavSync();$('#jCnt').textContent='★ '+FAV.length;toast(isFav(n)?'Добавлено в Бортовой журнал':'Убрано из журнала')}
 $('#jCnt').textContent='★ '+FAV.length;
 // звезда дня: детерминированно по дате
 function dayFont(){const d=new Date();const k=d.getFullYear()*372+d.getMonth()*31+d.getDate();const pool=FONTS.filter(f=>frontEligible(f)&&!STD.has(f[0])&&(f[5]>=4||f[1]==='Акцидентный'));return pool[k%pool.length]}
@@ -3655,12 +3657,13 @@ function findPage(){
  findLib().catch(()=>{$('#fst').textContent='Не удалось загрузить эталоны — обновите страницу'});
 }
 async function findRun(){const cv=$('#fcv');if(!cv||!FIND.img)return;const stt=$('#fst');stt.textContent='Измеряю буквы…';
- try{await findLib()}catch(e){stt.textContent='Не удалось загрузить эталоны';return}
+ try{await findLib()}catch(e){countEvent('image','error');stt.textContent='Не удалось загрузить эталоны';return}
  const ctx=cv.getContext('2d',{willReadFrequently:true});ctx.drawImage(FIND.img,0,0,cv.width,cv.height);
  const d=ctx.getImageData(0,0,cv.width,cv.height);const m=FM.measure(d.data,cv.width,cv.height,FIND.sel);
  cv.dispatchEvent(new Event('redraw'));const r=FIND.sel;if(r){ctx.save();ctx.fillStyle='rgba(12,11,13,.45)';ctx.beginPath();ctx.rect(0,0,cv.width,cv.height);ctx.rect(r.x,r.y,r.w,r.h);ctx.fill('evenodd');ctx.strokeStyle='#FF7122';ctx.lineWidth=Math.max(2,cv.width/400);ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.restore()}
- if(!m){stt.textContent='Не вижу текста. Обведите рамкой одно слово покрупнее.';$('#fres').innerHTML='';return}
+ if(!m){countEvent('image','empty');stt.textContent='Не вижу текста. Обведите рамкой одно слово покрупнее.';$('#fres').innerHTML='';return}
  const top=FM.match(m.v,FIND.M,24).map(x=>({f:FONTS.find(f=>f[0]===x.n),d:x.d})).filter(x=>x.f);
+ countEvent('image',top.length?'match':'empty');
  const d0=top.length?top[0].d:1;stt.innerHTML=`Нашли ${m.dbg.letters} ${m.dbg.letters%10===1&&m.dbg.letters%100!==11?'букву':m.dbg.letters%10>=2&&m.dbg.letters%10<=4&&(m.dbg.letters%100<10||m.dbg.letters%100>=20)?'буквы':'букв'} · ${m.dbg.slant?'наклон '+m.dbg.slant+'° · ':''}${m.dbg.serif>1.15?'похоже на засечки':'без засечек'}${!FIND.sel?'<br><b>Совет:</b> обведите рамкой одно слово — так точнее, особенно если на картинке несколько шрифтов':''}`;
  const tx=()=>esc($('#ftx').value||PHRASE||DEF);
  $('#fres').innerHTML=`<div class="sh" style="margin-top:28px"><h2><span>✦</span>Похожие шрифты</h2><small>чем выше — тем ближе по толщине, контрасту, ширине, наклону и засечкам</small></div>
@@ -3775,7 +3778,7 @@ function baysInit(){clearInterval(BAYT);const els=[...document.querySelectorAll(
   s.fn.textContent=f[0]}
  st.forEach(s=>{s.el.onmouseenter=()=>{s.hov=true};s.el.onmouseleave=()=>{s.hov=false;s.burst=0;frame(s,false)};
   s.el.onclick=()=>{const b=s.b;if(b.k==='rnd'){location.hash='#/font/'+slug(R(FONTS)[0]);return}
-   if(b.k==='vf'||b.k==='it'){FLT[b.k]=!FLT[b.k]}else{CATSEL=CATSEL===b.k?'all':b.k}
+   countEvent('filter',b.k==='vf'||b.k==='it'?'features':'class');if(b.k==='vf'||b.k==='it'){FLT[b.k]=!FLT[b.k]}else{CATSEL=CATSEL===b.k?'all':b.k}
    refreshCat(true)}});
  // общий такт 90 мс: наведённый отсек перебирает без остановки, остальные изредка дают короткий рывок
  let tick=0;BAYT=setInterval(()=>{if(!document.querySelector('.bay')){clearInterval(BAYT);return}tick++;
@@ -4420,7 +4423,7 @@ function fontPage(f){
  drawCover();const cvNext=()=>{coverT.tpl=nextLayout(f,coverSlot());coverT.pal=layoutColor(coverT.tpl);
  const cv=$('#cover');if(!cv)return;cv.classList.add('fade');setTimeout(()=>{if(!cv.isConnected)return;drawCover();cv.classList.remove('fade');cvBar()},450)};
  const cvBar=()=>{const b=$('#cover .cvp');if(!b)return;b.style.animation='none';void b.offsetWidth;b.style.animation=''};
- $('#cv').onclick=()=>{cvNext();cvT0=Date.now()};let cvT0=Date.now();clearInterval(window._cvT);
+ $('#cv').onclick=()=>{countEvent('cover',f[7]);cvNext();cvT0=Date.now()};let cvT0=Date.now();clearInterval(window._cvT);
  window._cvT=setInterval(()=>{const cv=$('#cover');if(!cv||!location.hash.startsWith('#/font/')){clearInterval(window._cvT);return}if(document.hidden||document.activeElement===$('#sph')||matchMedia('(prefers-reduced-motion: reduce)').matches||cv.matches(':hover'))return;if(Date.now()-cvT0>=8000){cvT0=Date.now();cvNext()}},500);
  const fv=()=>{toggleFav(f[0]);$('#fv').className='pill '+(isFav(f[0])?'dark':'');$('#fv').textContent=isFav(f[0])?'★ В журнале':'☆ В журнал'};$('#fv').onclick=fv;$('#mfv').onclick=fv;
  compose($('#geo'),f,'blueprint',0);
@@ -4444,7 +4447,7 @@ function fontPage(f){
  window._redrawAll=()=>{drawTiles();drawCover();drawPh();drawLife();drawRefs();compose($('#geo'),f,'blueprint',0)};
  // образцы
  tiles=SLOTS2.map(slot=>({slot,tpl:null,pal:null,lock:false}));shuffle2('all');drawTiles();
- $('#sa').onclick=()=>{shuffle2('all');drawTiles()};$('#sp').onclick=()=>{shuffle2('pal');drawTiles()};
+ $('#sa').onclick=()=>{countEvent('shuffle',f[7]);shuffle2('all');drawTiles()};$('#sp').onclick=()=>{shuffle2('pal');drawTiles()};
  // тестер
  const to=$('#tout');const bind=(id,fn)=>{const e=$('#'+id);if(e)e.oninput=()=>fn(e.value)};
  bind('ts',v=>{astraHints.size(f,v);to.style.fontSize=v+'px';$('#tsv').textContent=v});const tfv=()=>{const w=$('#tw'),d=$('#twd');to.style.fontVariationSettings=[w?`'wght' ${w.value}`:'',d?`'wdth' ${d.value}`:''].filter(Boolean).join(', ')||'normal'};
@@ -4472,6 +4475,7 @@ function fontPage(f){
  {const cy=document.querySelector('.cyr');const show=b=>{const c=b.textContent;$('#gbig').textContent=c;$('#ginf').textContent=`${c} · U+${c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')}`;const u=c.toUpperCase(),l=c.toLowerCase();$('#gpr').textContent=u!==l?u+l:c;$('#gnote').textContent=NOTES[c]||''};
  cy.onclick=e=>{const b=e.target.closest('button');if(!b)return;cy.querySelectorAll('button.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');show(b)};
  cy.onmouseover=e=>{const b=e.target.closest('button');if(b)show(b)};cy.onmouseleave=()=>{const b=cy.querySelector('button.on');if(b)show(b)}}
+ document.querySelectorAll('#s11 .sim a').forEach(a=>a.addEventListener('click',()=>countEvent('similar',bySlug(a.hash.slice(7))?.[7])));
  document.querySelectorAll('[data-tg]').forEach(b=>{b.hidden=!!externalOnly(f);if(b.hidden)b.style.display='none';b.onclick=()=>tgSend(f)});
  // своя фраза: пересобирает страницу
  const rw=$('#rw');const drawRW=()=>{rw.innerHTML=(PHRASE||DEF).split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' ');revealTick()};drawRW();
@@ -4707,7 +4711,9 @@ addEventListener('keydown',e=>{if(location.hash!=='#/swipe'||/INPUT|TEXTAREA|SEL
 let RH=null,BACKH=null;function backLbl(h){if(!h)return 'Все шрифты';if(/[?&]set=/.test(h))return 'К подборке';if(isCat(h))return /\?/.test(h)?'К поиску':'К каталогу';const m={'#/shape':'К пропорциям','#/swipe':'К свайпу','#/compare':'К сравнению','#/brief':'К подбору','#/journal':'К журналу'};return m[h.split('?')[0]]||'Назад'}
 async function route(){stopSectionNav?.();stopSectionNav=null;cardFit.reset();if(!window._tgi){window._tgi=1;tgInit();setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>pageData()),5000);/* фоном заранее — переход на шрифт без ожидания */setTimeout(logoInit,300);setTimeout(()=>{try{tourInit()}catch(e){}},600)}clearInterval(heroTimer);clearInterval(BAYT);const h=location.hash||'#/';tgRoute(h);if(RH!==null&&isCat(RH)&&!isCat(h))CATY=scrollY;const back=RH!==null&&!isCat(RH);if(/^#\/font\//.test(h)){if(RH!==null&&!/^#\/font\//.test(RH))BACKH=RH}else BACKH=null;RH=h;const qv=document.getElementById('qv');if(qv){qv.classList.remove('on');qv.innerHTML='';document.body.style.overflow=''}window.scrollTo(0,0);setTimeout(cmpTray,0);
  $('#nCat').classList.toggle('on',isCat(h));$('#nJ').classList.toggle('on',h==='#/journal');$('#nBr').classList.toggle('on',['#/brief','#/swipe','#/shape'].includes(h));$('#nSw').classList.toggle('on',h==='#/swipe');$('#nSh').classList.toggle('on',h==='#/shape');$('#nFind').classList.toggle('on',h==='#/find');$('#nPr').classList.toggle('on',h.startsWith('#/pairs'));
- if(h.startsWith('#/font/')){const f=bySlug(h.slice(7));if(!f){location.hash='#/';return}app.innerHTML='<div class="empty">Загружаю шрифт…</div>';try{await Promise.all([Promise.race([pageData(),new Promise(r=>setTimeout(r,4000))]),Promise.race([loadFont(f),new Promise(r=>setTimeout(r,2500))])])}catch(e){}if(location.hash!==h)return;fontPage(f);tgShut();if(f[7])loadFont(f).then(()=>{if(location.hash.slice(7)===slug(f[0]))document.querySelectorAll('[style*="'+f[0]+'"]').forEach(e=>{e.style.fontFamily=e.style.fontFamily});window._redrawAll&&window._redrawAll()}).catch(()=>{});document.title=f[0]+' — библиотека шрифтов Perasperadastra';return}
+ if(h.startsWith('#/font/')){const f=bySlug(h.slice(7));if(!f){location.hash='#/';return}app.innerHTML='<div class="empty">Загружаю шрифт…</div>';try{await Promise.all([Promise.race([pageData(),new Promise(r=>setTimeout(r,4000))]),Promise.race([loadFont(f),new Promise(r=>setTimeout(r,2500))])])}catch(e){}if(location.hash!==h)return;fontPage(f);countEvent('font',f[7]);tgShut();if(f[7])loadFont(f).then(()=>{if(location.hash.slice(7)===slug(f[0]))document.querySelectorAll('[style*="'+f[0]+'"]').forEach(e=>{e.style.fontFamily=e.style.fontFamily});window._redrawAll&&window._redrawAll()}).catch(()=>{});document.title=f[0]+' — библиотека шрифтов Perasperadastra';return}
+ const section=h.split('?')[0].slice(2);
+ countEvent('page',['journal','compare','shape','review','pairs','find','swipe','brief'].includes(section)?section:'catalog');
  if(h==='#/journal'){journal();return}
  if(h==='#/compare'){compare();return}
  if(h==='#/shape'){document.title='Поиск шрифта по пропорциям';shape();return}
@@ -4808,7 +4814,7 @@ route();
   const first=[...document.querySelectorAll('#grid .card')].slice(0,5).map(el=>FONTS.find(f=>f[0]===el.dataset.n)).filter(Boolean);
   const pool=current?[current]:first.length?first:['Prata','Golos Text','Unbounded','Lora','Oswald'].map(n=>FONTS.find(f=>f[0]===n)).filter(Boolean);
   let i=0;
-  box.showModal();trigger.setAttribute('aria-expanded','true');
+  box.showModal();trigger.setAttribute('aria-expanded','true');countEvent('astra','open');
   const link=box.querySelector('.alink'),next=box.querySelector('.anext'),out=box.querySelector('.aout');
   async function suggest(){
    const token=++serial,h=pool[i%pool.length];
@@ -4840,7 +4846,7 @@ route();
    }catch(e){if(token===serial){out.textContent='Не удалось показать пару. Попробуйте другое сочетание.';i++}}
    finally{if(token===serial)next.disabled=false}
   }
-  next.onclick=suggest;await suggest()
+  next.onclick=()=>{countEvent('astra','more');suggest()};await suggest()
  };
 })();
 </script></body></html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Астра Фонт · Статистика</title>
+<style>
+@font-face{font-family:Golos;src:url(data:font/woff2;base64,GOLOS_DATA);font-weight:400 900}
+:root{--ink:#121113;--paper:#f1efea;--muted:#696661;--line:#17131821;--mark:#ff7122}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1220px;padding:0 36px 64px;font:15px/1.4 Golos,system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink)}
+header,.title,.tools,li,.rank,.rail{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:1px solid var(--line);padding:21px 0}
+.brand{font-size:21px;font-weight:650;letter-spacing:-.04em;display:flex;align-items:center;gap:14px}
+img{width:38px;height:38px}
+p,small,time,summary{color:var(--muted)}
+small,time{font-size:13px}
+h1,h2,p,ul{margin:0}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.065em;font-weight:600;line-height:1.04}
+h2{font-size:22px;font-weight:600;letter-spacing:-.04em;line-height:1.15}
+.title{margin:38px 0 24px;flex-wrap:wrap}
+.tools{flex-wrap:wrap;justify-content:start;gap:6px}
+button,input,select{background:#1211130c;color:inherit;font:inherit;border:0;border-radius:20px;min-height:40px;padding:7px 14px;cursor:pointer}
+input{max-width:152px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:hover,select:hover{box-shadow:0 0 0 1px var(--line)}
+:focus-visible{outline:2px solid #ac450e;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding:20px 0 30px}
+.metrics strong{display:block;font-weight:550;font-size:clamp(32px,4.7vw,60px);letter-spacing:-.055em;line-height:1.2}
+.metrics p{font-size:14px}
+.columns{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);align-items:start;gap:16px}
+section{background:white;border-radius:22px;padding:24px}
+aside{display:grid;gap:16px}
+.rail{flex-wrap:wrap;margin-bottom:12px}
+.rank,li{border-top:1px solid var(--line);padding:12px 0}
+.rank{display:grid;grid-template-columns:24px 64px minmax(0,1fr) max-content;min-height:72px}
+.rank a{display:block;width:fit-content;color:inherit;font-size:17px;font-weight:550;text-decoration:none;overflow-wrap:anywhere}
+.rank a:hover{text-decoration:underline}
+.rank b{font-size:19px;font-weight:550}
+.glyph{font-size:32px;line-height:1.45;text-align:center;white-space:nowrap;overflow:hidden}
+i{display:block;background:var(--mark);border-radius:1em;height:4px;margin-top:8px;min-width:3px}
+.empty{padding:42px 12px;text-align:center}
+ul{list-style:none;padding:0;margin-top:18px}
+li{padding:9px 0}
+li b{font-weight:550}
+aside li:last-child{padding-bottom:0}
+details{margin-top:22px;max-width:85ch}
+summary{cursor:pointer;padding:8px 0}
+#more{width:100%;margin-top:10px}
+#dateLine{margin-top:6px;font-size:14px}
+@media(max-width:850px){.columns{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.title{margin-top:26px}}
+@media(max-width:560px){
+ body{padding:0 14px 36px;font-size:14px}
+ .title{margin:24px 2px 6px;gap:16px}.metrics{gap:16px;margin:0 2px;padding:16px 0 20px}
+ .brand{gap:10px;font-size:18px}img{width:32px;height:32px}
+ header{padding:14px 2px}time{max-width:130px;text-align:right;font-size:12px}
+ .tools{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .tools input{width:100%;max-width:none;min-width:0;text-align:center}
+ button,input,select{padding:8px 12px;min-height:42px}
+ h2{font-size:20px}section{padding:16px;border-radius:18px}.metrics p{font-size:13px}
+ .rank{gap:7px;grid-template-columns:20px 46px minmax(0,1fr) max-content}
+ .glyph{font-size:23px}.rank b{font-size:16px}.rank a{font-size:15px}
+ .columns,aside{gap:12px}
+}
+</style>
+<header><div class="brand"><img alt="" src="data:image/png;base64,ASTRA_DATA">Астра Фонт</div><time id="stamp"></time></header>
+<div class="title"><div><h1>Шрифтотека</h1><p id="dateLine"></p></div>
+<div class="tools" aria-label="Период">
+<button id="today">Сегодня</button><button id="yesterday">Вчера</button><button id="month">За месяц</button>
+<input type="date" id="day" aria-label="День отчёта">
+</div></div>
+<div class="metrics" aria-live="polite">
+<div><p>Посетители</p><strong id="visitors"></strong><small id="visits"></small></div>
+<div><p>Скачивания</p><strong id="downloads"></strong><small>Получено архивов</small></div>
+<div><p>Скачали шрифт</p><strong id="buyers"></strong><small>Хотя бы один раз</small></div>
+<div><p>Конверсия</p><strong id="rate"></strong><small>Доля посетителей</small></div>
+</div>
+<main class="columns">
+<section><div class="rail"><h2>Гарнитуры</h2>
+<select id="order" aria-label="Рейтинг по действию">
+<option value="download">Скачивания</option><option value="font">Просмотры</option><option value="quick">Быстрый просмотр</option>
+<option value="favorite">В избранное</option><option value="author">К автору</option><option value="fallback">Сбои загрузки</option>
+</select></div>
+<div id="top"></div><button id="more" hidden>Ещё 20</button></section>
+<aside>
+<section><h2>Откуда пришли</h2><ul id="refs"></ul></section>
+<section><h2>В библиотеке</h2><ul id="actions"></ul></section>
+<section><h2>Экраны</h2><ul id="devices"></ul></section>
+</aside>
+</main>
+<details><summary>Как считаем</summary>
+<p>Посетитель — один браузер за день или календарный месяц по Москве. После 30 минут без действий начинается новый визит. Очистка данных браузера, смена устройства и блокировка запросов влияют на точность. Если источник скрыт, визит попадает в прямые.</p>
+<p>Скачивание засчитывается, когда сайт получил архив и передал его браузеру. Сохранение на диск сайт не видит. Переходы к авторам, запасные ссылки и кнопка Telegram в скачивания не входят.</p>
+<p>Здесь данные за текущий и два предыдущих календарных месяца, начиная с запуска счётчика. Чтобы посмотреть другой месяц, выберите в нём день и нажмите «За месяц». За новым срезом запустите «Обновить отчёт.command».</p>
+</details>
+<script>
+const {now,fonts,rows}=REPORT_PAYLOAD;
+const $=id=>document.getElementById(id);
+const ms=Date.parse(now)+10800000;
+const dayOf=t=>new Date(t).toISOString().slice(0,10);
+const today=dayOf(ms), yesterday=dayOf(ms-86400000);
+const format=n=>n.toLocaleString('ru-RU');
+const stamp=new Date(now).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+$('stamp').textContent='Обновлено '+stamp+' МСК';
+const start=new Date(ms);
+start.setUTCDate(1);start.setUTCMonth(start.getUTCMonth()-2);
+$('day').min=dayOf(start);$('day').max=today;$('day').value=today;
+const channel={telegram:'Telegram',vk:'ВКонтакте',google:'Google',yandex:'Яндекс',instagram:'Instagram',youtube:'YouTube',other:'Другие сайты',direct:'Прямые и неизвестные'};
+const names={page:'Страницы разделов',font:'Страницы шрифтов',quick:'Быстрый просмотр',favorite:'В избранное',unfavorite:'Из избранного',compare:'К сравнению',try:'Примерка текста',search:'Поиск',filter:'Фильтры и сортировка',image:'Поиск по картинке',similar:'Похожие шрифты',astra:'Астра',cover:'Смена обложки',shuffle:'Перемешивание образцов',telegram:'Кнопка Telegram',author:'К автору',fallback:'Сбои загрузки',mcp:'Кнопка копирования MCP'};
+function node(tag,text){const el=document.createElement(tag);el.textContent=text;return el}
+function list(id,items) {
+  $(id).replaceChildren();
+  for (const [label,n] of items) {
+    const row=node('li',label);row.append(node('b',format(n)));$(id).append(row);
+  }
+  if(!items.length)$(id).append(node('p','За этот период данных нет'));
+}
+const loaded=new Map();
+function glyph(el,slug) {
+  const src=fonts[slug]?.[1];if(!src)return;
+  if(!loaded.has(slug)){
+    const face=new FontFace('preview-'+slug,'url("'+src+'")');
+    loaded.set(slug,face.load().then(f=>{document.fonts.add(f);return f.family}).catch(()=>null));
+  }
+  loaded.get(slug).then(f=>{if(f){el.style.fontFamily=f;el.textContent='Аа';while(el.isConnected&&el.scrollWidth>el.clientWidth+1&&parseFloat(getComputedStyle(el).fontSize)>12)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)-1)+'px'}});
+}
+let limit=20, monthly=false;
+function render() {
+  const day=$('day').value;
+  if(!day||!$('day').validity.valid)return;
+  const period=monthly?day.slice(0,7):day;
+  const selected=rows.filter(r=>r.day.startsWith(period));
+  const sum=(event,item)=>selected.reduce((s,r)=>s+(r.event===event&&(!item||r.item===item)?(monthly&&['browser','downloader'].includes(event)?r.first_month:r.n):0),0);
+  const visitors=sum('browser'),buyers=sum('downloader');
+  $('visitors').textContent=format(visitors);$('visits').textContent='Визиты · '+format(sum('visit'));
+  $('downloads').textContent=format(sum('download'));$('buyers').textContent=format(buyers);
+  $('rate').textContent=visitors?(100*buyers/visitors).toLocaleString('ru-RU',{maximumFractionDigits:1})+' %':'—';
+  $('dateLine').textContent=new Date(day).toLocaleDateString('ru-RU',{timeZone:'UTC',...monthly?{year:'numeric',month:'long'}:{dateStyle:'long'}})+' · МСК';
+  for(const [id,on] of [['today',!monthly&&day===today],['yesterday',!monthly&&day===yesterday],['month',monthly]]) $(id).setAttribute('aria-pressed',String(on));
+  list('refs',Object.entries(channel).map(([v,k])=>[k,sum('visit',v)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]));
+  list('actions',Object.entries(names).map(([k,v])=>[v,sum(k)]));
+  list('devices',[['До 900 px',sum('browser','small')],['Шире 900 px',sum('browser','large')]]);
+  const ranking=new Map();
+  for(const r of selected)if(r.event===$('order').value)ranking.set(r.item,(ranking.get(r.item)||0)+r.n);
+  const top=[...ranking].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const host=$('top');host.replaceChildren();
+  top.slice(0,limit).forEach(([slug,n],i)=>{
+    const row=node('div','');row.className='rank';
+    const sample=node('div','');sample.className='glyph';sample.setAttribute('aria-hidden','true');
+    const label=node('div',''),name=node('a',fonts[slug]?.[0]||slug);
+    name.href='https://fonts.perasperadastra.ru/#/font/'+encodeURIComponent(slug);
+    name.target='_blank';name.rel='noopener noreferrer';
+    const bar=node('i','');bar.style.width=100*n/top[0][1]+'%';label.append(name,bar);
+    row.append(node('small',String(i+1).padStart(2,'0')),sample,label,node('b',format(n)));
+    host.append(row);glyph(sample,slug);
+  });
+  if(!top.length){const p=node('p',$('order').value==='download'?'За этот период скачиваний пока нет':'За этот период данных нет');p.className='empty';host.append(p)}
+  $('more').hidden=limit>=top.length;
+}
+function period(day,m=false){monthly=m;$('day').value=day;limit=20;render()}
+$('today').onclick=()=>period(today);$('yesterday').onclick=()=>period(yesterday);$('month').onclick=()=>period($('day').value||today,true);
+$('day').onchange=()=>period($('day').value);$('order').onchange=()=>{limit=20;render()};$('more').onclick=()=>{limit+=20;render()};
+render();
+</script></html>
