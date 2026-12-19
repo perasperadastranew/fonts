@@ -6,11 +6,19 @@ const fontEvents = new Set([
   'font','quick','download','fallback','author','favorite','unfavorite',
   'compare','telegram','cover','shuffle','similar'
 ]);
+const sources = ['direct','telegram','vk','youtube','instagram','yandex','google','other'];
 const items = new Map([
+  ['check',['site']], // отдельная проверка записи после выпуска, скрыта в отчёте
+  ['audience',['new','return','legacy']],['week',['new','return','legacy']],['week_download',['']],
+  ['retained',['d1','d7','d30']],['stage',['view','zip']],
+  ['shared',['create','copy','save','entry','zip']],
+  ['collection_filter',['reels','pres','poster','druk','pixel','soviet','old','code','book','hand','loud','soft']],
+  ['license',['commercial','personal','check','all']],
+  ['zero',['filtered','other','druk','drukwide','suisseintl','sfpro','bebas','pragmatica','cygre','medeo','helvetica','futura','gotham','garamond']],
   ['browser',['small','large']],
   ['downloader',['']],
-  ['visit',['direct','telegram','vk','youtube','instagram','yandex','google','other']],
-  ['page',['catalog','journal','compare','shape','review','pairs','find','swipe','brief','mcp','legacy']],
+  ['visit',sources],['visit_zip',sources],
+  ['page',['collect','collection','catalog','journal','compare','shape','review','pairs','find','swipe','brief','mcp','legacy']],
   ['filter',['class','license','collection','features','shape','sort','purpose','mood']],
   ['search',['catalog','quick']],
   ['image',['match','empty','error']],
@@ -26,9 +34,12 @@ const increment = `INSERT INTO totals(day,event,item,n,first_month)
 function allowed(row) {
   if (!Array.isArray(row)) return false;
   const [event,item,first] = row;
-  if (event === 'browser' || event === 'downloader') {
+  if (['browser','downloader','audience','stage'].includes(event)) {
     if (row.length !== 3 || (first !== 0 && first !== 1)) return false;
   } else if (row.length !== 2) return false;
+  if (event === 'campaign' || event === 'campaign_zip') {
+    return typeof item==='string' && sources.includes(item.split('/')[0]) && /^[a-z]+\/af-20\d{6}-\d{2}$/.test(item);
+  }
   return fontEvents.has(event) ? fonts.has(item) : items.get(event)?.includes(item);
 }
 
@@ -48,8 +59,11 @@ export default {
     let rows;
     try { rows = await req.json() } catch { return end(400) }
     if (!Array.isArray(rows) || !rows.length || rows.length > 12 || !rows.every(allowed)) return end(400);
-    if (rows.some(([e])=>e==='downloader') && !rows.some(([e])=>e==='download')) return end(400);
-    for (const kind of ['browser','visit','downloader']) {
+    const has = event=>rows.some(([e])=>e===event);
+    if (!has('download') && rows.some(([e,i])=>['downloader','week_download','campaign_zip','visit_zip'].includes(e)||((e==='stage'||e==='shared')&&i==='zip'))) return end(400);
+    if ((has('retained') || has('week')) && !has('audience')) return end(400);
+    if (has('campaign') && !has('visit')) return end(400);
+    for (const kind of ['browser','visit','downloader','audience','week','week_download','stage','retained','campaign','campaign_zip','visit_zip']) {
       if (rows.filter(([e])=>e===kind).length > 1) return end(400);
     }
     // Ограничитель Cloudflare. Адрес не передаётся в D1.

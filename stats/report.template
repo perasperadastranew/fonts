@@ -30,7 +30,27 @@ button:hover,select:hover{box-shadow:0 0 0 1px var(--line)}
 .metrics p{font-size:14px}
 .columns{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);align-items:start;gap:16px}
 section{background:white;border-radius:22px;padding:24px}
-aside{display:grid;gap:16px}
+aside,.main-column{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+section+section p{font-size:14px}
+section>p{margin-top:8px}
+section,.columns>*{min-width:0}
+ul b{text-align:right;white-space:nowrap}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.tiers div{border-top:1px solid var(--line);padding-top:12px}
+.tiers strong{display:block;font-size:clamp(23px,3vw,34px);line-height:1.55;font-weight:550;letter-spacing:-.04em}
+.tiers small{display:block;line-height:1.3}
+#utm{margin-top:16px}
+#utm input,#utm select{min-width:0;font:inherit}
+#utmLink{width:100%;max-width:100%;margin-top:10px;background:var(--paper);cursor:text}
+#copyLink{background:var(--ink);color:white}
+#campaigns li{overflow-wrap:anywhere;flex-wrap:wrap}
+#linkStatus{margin-top:8px;display:block}
+@media(max-width:560px){
+ .main-column{gap:12px}
+ .tiers{gap:7px}.tiers small{font-size:12px}.tiers strong{font-size:clamp(18px,5.5vw,25px)}
+ .tiers div{font-size:13px}
+ #utm .tools{display:flex}#utm input[type=number]{width:70px}
+}
 .rail{flex-wrap:wrap;margin-bottom:12px}
 .rank,li{border-top:1px solid var(--line);padding:12px 0}
 .rank{display:grid;grid-template-columns:24px 64px minmax(0,1fr) max-content;min-height:72px}
@@ -48,7 +68,7 @@ details{margin-top:22px;max-width:85ch}
 summary{cursor:pointer;padding:8px 0}
 #more{width:100%;margin-top:10px}
 #dateLine{margin-top:6px;font-size:14px}
-@media(max-width:850px){.columns{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.title{margin-top:26px}}
+@media(max-width:850px){.columns{grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:1fr 1fr}.title{margin-top:26px}}
 @media(max-width:560px){
  body{padding:0 14px 36px;font-size:14px}
  .title{margin:24px 2px 6px;gap:16px}.metrics{gap:16px;margin:0 2px;padding:16px 0 20px}
@@ -76,14 +96,39 @@ summary{cursor:pointer;padding:8px 0}
 <div><p>Конверсия</p><strong id="rate"></strong><small>Доля посетителей</small></div>
 </div>
 <main class="columns">
+<div class="main-column">
 <section><div class="rail"><h2>Гарнитуры</h2>
 <select id="order" aria-label="Рейтинг по действию">
 <option value="download">Скачивания</option><option value="font">Просмотры</option><option value="quick">Быстрый просмотр</option>
 <option value="favorite">В избранное</option><option value="author">К автору</option><option value="fallback">Сбои загрузки</option>
 </select></div>
 <div id="top"></div><button id="more" hidden>Ещё 20</button></section>
+<section><h2>Возвращаемость</h2>
+<ul id="audience"></ul>
+<div class="tiers" id="retention"></div>
+<p>Какая доля новых посетителей за выбранный период вернулась ровно через 1, 7 и 30 дней. Учитываем только завершённые дни по Москве. Прочерк означает, что пока некого оценивать.</p></section>
+<section><h2>От просмотра до скачивания</h2>
+<div class="tiers" id="funnel"></div>
+<p id="funnelNote"></p></section>
+<section><h2>Анонсы</h2><p>Визиты по меткам и сколько из них привели к получению хотя бы одного архива.</p>
+<ul id="campaigns"></ul>
+<details id="utm"><summary>Сделать ссылку для анонса</summary>
+<div class="tools"><select id="utmSource" aria-label="Источник"><option value="telegram">Telegram</option><option value="vk">ВКонтакте</option><option value="youtube">YouTube</option><option value="instagram">Instagram</option><option value="other">Другое</option></select>
+<input type="date" id="utmDay" aria-label="Дата анонса">
+<label>№ <input id="utmN" type="number" min="1" max="99" value="1" aria-label="Номер анонса за день"></label>
+<button id="copyLink">Копировать</button></div>
+<input readonly id="utmLink" aria-label="Ссылка на каталог с меткой">
+<small id="linkStatus" role="status"></small></details>
+</section>
+<section><h2>Поиск без результатов</h2><p id="zeroRate"></p><ul id="zeros"></ul>
+<p>Узнаём только названия из короткого списка. Сами запросы не сохраняем.</p></section>
+<section><h2>Подборки из каталога</h2><ul id="sets"></ul></section>
+</div>
 <aside>
-<section><h2>Откуда пришли</h2><ul id="refs"></ul></section>
+<section><h2>Откуда пришли</h2><p>Визиты → визиты со скачиванием</p><ul id="refs"></ul></section>
+<section><h2>Подборки по ссылке</h2><ul id="sharing"></ul></section>
+<section><h2>Лицензии</h2><ul id="licenses"></ul></section>
+<section><h2>Для ИИ · MCP</h2><ul id="mcpCalls"></ul><p>Вызовы инструментов. Запрос ссылки на архив не означает скачивание.</p></section>
 <section><h2>В библиотеке</h2><ul id="actions"></ul></section>
 <section><h2>Экраны</h2><ul id="devices"></ul></section>
 </aside>
@@ -91,6 +136,7 @@ summary{cursor:pointer;padding:8px 0}
 <details><summary>Как считаем</summary>
 <p>Посетитель — один браузер за день или календарный месяц по Москве. После 30 минут без действий начинается новый визит. Очистка данных браузера, смена устройства и блокировка запросов влияют на точность. Если источник скрыт, визит попадает в прямые.</p>
 <p>Скачивание засчитывается, когда сайт получил архив и передал его браузеру. Сохранение на диск сайт не видит. Переходы к авторам, запасные ссылки и кнопка Telegram в скачивания не входят.</p>
+<p>Для нового раздела о возвратах отсчёт начинается с обновления счётчика. Новые и вернувшиеся разделены по первому появлению браузера за выбранный период. Возврат на конкретный день считаем только для браузеров с известной датой первого визита. Открытия подборки по ссылке включают перезагрузки. Скачивание после перехода учитывается один раз до следующего открытия по ссылке в пределах визита. Визиты и результаты анонсов группируются по дню действия, поэтому переход через полночь может сдвинуть результат на сутки.</p>
 <p>Здесь данные за текущий и два предыдущих календарных месяца, начиная с запуска счётчика. Чтобы посмотреть другой месяц, выберите в нём день и нажмите «За месяц». За новым срезом запустите «Обновить отчёт.command».</p>
 </details>
 <script>
@@ -124,20 +170,69 @@ function glyph(el,slug) {
   }
   loaded.get(slug).then(f=>{if(f){el.style.fontFamily=f;el.textContent='Аа';while(el.isConnected&&el.scrollWidth>el.clientWidth+1&&parseFloat(getComputedStyle(el).fontSize)>12)el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)-1)+'px'}});
 }
+RETENTION_FUNCTION
+const pct=(n,total)=>total?(100*n/total).toLocaleString('ru-RU',{maximumFractionDigits:1})+' %':'—';
+function tier(id,title,value,note){
+  const cell=node('div',title);
+  cell.append(node('strong',value),node('small',note));
+  $(id).append(cell);
+}
+function detailsForPeriod(day,monthly,selected,sum) {
+  const measured=sum('audience'),view=sum('stage','view'),zip=sum('stage','zip');
+  const unknown=sum('audience','legacy');
+  list('audience',measured?[['Впервые',sum('audience','new')],['Уже заходили',sum('audience','return')],...(unknown?[['Без даты первого визита',unknown]]:[]),['Доля вернувшихся',pct(sum('audience','return'),measured-unknown)]]:[]);
+  if(sum('browser')>measured) $('audience').append(node('p','За '+format(sum('browser')-measured)+' из '+format(sum('browser'))+' посетителей сохранились только данные прежнего счётчика.'));
+  const from=monthly?day.slice(0,7)+'-01':day,to=monthly?day.slice(0,7)+'-31':day;
+  $('retention').replaceChildren();
+  for (const {days,base,returned} of retention(rows,from,to,today)) {
+    tier('retention','День '+days,pct(returned,base),base?format(returned)+' из '+format(base):'Нет данных');
+  }
+  $('funnel').replaceChildren();
+  tier('funnel','Зашли',format(measured),'Браузеры');
+  tier('funnel','Посмотрели',format(view),pct(view,measured)+' от входов');
+  tier('funnel','Скачали',format(zip),pct(zip,view)+' от просмотров');
+  $('funnelNote').textContent='Учитываем страницу шрифта и быстрый просмотр, затем получение архива этого же шрифта в тот же день. Каждый браузер входит в этап один раз за период.';
+  const group=(id,key,labels,zeros=false)=>list(id,Object.entries(labels).map(([v,k])=>[k,sum(key,v)]).filter(x=>zeros||x[1]).sort((a,b)=>b[1]-a[1]));
+  group('sets','collection_filter',{reels:'Вертикальные ролики',pres:'Презентация и защита',poster:'Афиша и обложка',druk:'В духе Druk',pixel:'Пиксель и экран',soviet:'Советское и конструктивизм',old:'Старина, устав и вязь',code:'Код и терминал',book:'Длинный текст и книга',hand:'От руки и для сторис',loud:'Шум и характер',soft:'Мягкие и дружелюбные'});
+  group('licenses','license',{commercial:'Для коммерции',personal:'Только для себя',check:'Уточнить условия',all:'Все лицензии'});
+  group('zeros','zero',{filtered:'При включённых фильтрах',other:'Другие запросы',druk:'Druk',drukwide:'Druk Wide',suisseintl:'Suisse Int’l',sfpro:'SF Pro',bebas:'Bebas',pragmatica:'Pragmatica',cygre:'Cygre',medeo:'Medeo',helvetica:'Helvetica',futura:'Futura',gotham:'Gotham',garamond:'Garamond'});
+  $('zeroRate').textContent=sum('search')?format(sum('zero'))+' из '+format(sum('search'))+' поисков · '+pct(sum('zero'),sum('search')):'Пока нет поисков';
+  list('sharing',[['Создали',sum('shared','create')],['Скопировали ссылку',sum('shared','copy')],['Открыли по ссылке',sum('shared','entry')],['Сохранили себе',sum('shared','save')],['Скачали после перехода',sum('shared','zip')]]);
+  list('mcpCalls',[['Скопировали адрес',sum('mcp')],['Инициализации',sum('mcp_call','initialize')],['Поиск',sum('mcp_call','search_fonts')],['Описание',sum('mcp_call','get_font')],['CSS',sum('mcp_call','get_font_css')],['Ссылка на архив',sum('mcp_call','get_download')],['Фильтры',sum('mcp_call','list_filters')],['Ошибки вызовов',sum('mcp_error')]]);
+  const tags=[...new Set(selected.filter(r=>r.event==='campaign'||r.event==='campaign_zip').map(r=>r.item))];
+  list('campaigns',tags.sort((a,b)=>sum('campaign',b)-sum('campaign',a)).map(tag=>{
+    const [src,code]=tag.split('/');
+    return [channel[src]+' · '+code,format(sum('campaign',tag))+' → '+format(sum('campaign_zip',tag))];
+  }));
+}
+$('utmDay').value=today;
+function utm(){
+  $('linkStatus').textContent='';
+  const valid=$('utmDay').value.startsWith('20')&&$('utmN').validity.valid&&$('utmN').value;
+  $('copyLink').disabled=!valid;
+  $('utmLink').value=valid?'https://fonts.perasperadastra.ru/?utm_source='+$('utmSource').value+'&utm_campaign=af-'+$('utmDay').value.replaceAll('-','')+'-'+String(Number($('utmN').value)).padStart(2,'0'):'';
+}
+$('utm').oninput=utm;
+$('copyLink').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('utmLink').value);$('linkStatus').textContent='Ссылка скопирована'}
+  catch{$('utmLink').select();$('linkStatus').textContent='Скопируйте выделенную ссылку'}
+};
+utm();
 let limit=20, monthly=false;
 function render() {
   const day=$('day').value;
   if(!day||!$('day').validity.valid)return;
   const period=monthly?day.slice(0,7):day;
   const selected=rows.filter(r=>r.day.startsWith(period));
-  const sum=(event,item)=>selected.reduce((s,r)=>s+(r.event===event&&(!item||r.item===item)?(monthly&&['browser','downloader'].includes(event)?r.first_month:r.n):0),0);
+  const sum=(event,item)=>selected.reduce((s,r)=>s+(r.event===event&&(!item||r.item===item)?(monthly&&['browser','downloader','audience','stage'].includes(event)?r.first_month:r.n):0),0);
   const visitors=sum('browser'),buyers=sum('downloader');
   $('visitors').textContent=format(visitors);$('visits').textContent='Визиты · '+format(sum('visit'));
   $('downloads').textContent=format(sum('download'));$('buyers').textContent=format(buyers);
   $('rate').textContent=visitors?(100*buyers/visitors).toLocaleString('ru-RU',{maximumFractionDigits:1})+' %':'—';
   $('dateLine').textContent=new Date(day).toLocaleDateString('ru-RU',{timeZone:'UTC',...monthly?{year:'numeric',month:'long'}:{dateStyle:'long'}})+' · МСК';
   for(const [id,on] of [['today',!monthly&&day===today],['yesterday',!monthly&&day===yesterday],['month',monthly]]) $(id).setAttribute('aria-pressed',String(on));
-  list('refs',Object.entries(channel).map(([v,k])=>[k,sum('visit',v)]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]));
+  detailsForPeriod(day,monthly,selected,sum);
+  list('refs',Object.entries(channel).filter(([v])=>sum('visit',v)||sum('visit_zip',v)).sort(([a],[b])=>sum('visit',b)-sum('visit',a)).map(([v,k])=>[k,format(sum('visit',v))+' → '+format(sum('visit_zip',v))]));
   list('actions',Object.entries(names).map(([k,v])=>[v,sum(k)]));
   list('devices',[['До 900 px',sum('browser','small')],['Шире 900 px',sum('browser','large')]]);
   const ranking=new Map();

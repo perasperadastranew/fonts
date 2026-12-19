@@ -303,8 +303,29 @@ const LANDING = `<!doctype html><meta charset="utf-8"><title>Шрифты Perasp
 <p>В Claude: Настройки → Коннекторы → Добавить свой коннектор → вставить адрес.</p>
 <p>Библиотека: <a href="${SITE}">${SITE.replace('https://', '')}</a></p>`;
 
+// Только счётчики вызовов. Ни аргументы, ни клиент, ни текст ответа в D1 не попадают.
+async function countTools(db, messages, replies, check) {
+  const sums = new Map();
+  messages.forEach((m,i)=>{
+    const result = replies[i]?.result;
+    if (!result) return;
+    let item;
+    if (m.method==='initialize') item='initialize';
+    else if (m.method==='tools/call' && TOOLS.some(t=>t.name===m.params?.name)) item=m.params.name;
+    else return;
+    const event = check ? 'check' : result.isError ? 'mcp_error' : 'mcp_call';
+    const key = event+'/'+item;
+    sums.set(key,(sums.get(key)||0)+1);
+  });
+  if (!sums.size) return;
+  const day = new Date(Date.now()+10800000).toISOString().slice(0,10);
+  const statement = db.prepare(`INSERT INTO totals(day,event,item,n,first_month)
+    VALUES(?,?,?,?,0) ON CONFLICT(day,event,item) DO UPDATE SET n=n+excluded.n`);
+  await db.batch([...sums].map(([key,n])=>statement.bind(day,...key.split('/'),n)));
+}
+
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     if (url.pathname === '/' || url.pathname === '') {
@@ -316,11 +337,13 @@ export default {
     if (req.method !== 'POST') return new Response(null, { status: 405, headers: CORS });
     let body;
     try { body = await req.json(); } catch { return json({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } }, 400); }
-    if (Array.isArray(body)) {
-      const out = (await Promise.all(body.map(m => rpc(m, env)))).filter(Boolean);
-      return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
+    const batch = Array.isArray(body);
+    const messages = batch ? body : [body];
+    const replies = await Promise.all(messages.map(m => rpc(m || {}, env)));
+    if (env?.STATS && ctx && req.headers.get('DNT')!=='1' && req.headers.get('Sec-GPC')!=='1') {
+      ctx.waitUntil(countTools(env.STATS,messages,replies,url.searchParams.get('check')==='1').catch(()=>{}));
     }
-    const out = await rpc(body, env);
-    return out ? json(out) : new Response(null, { status: 202, headers: CORS });
+    const out = replies.filter(Boolean);
+    return out.length ? json(batch ? out : out[0]) : new Response(null, { status: 202, headers: CORS });
   },
 };
