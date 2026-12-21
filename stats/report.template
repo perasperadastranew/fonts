@@ -84,7 +84,7 @@ summary{cursor:pointer;padding:8px 0}
 }
 </style>
 <header><div class="brand"><img alt="" src="data:image/png;base64,ASTRA_DATA">Астра Фонт</div><time id="stamp"></time></header>
-<div class="title"><div><h1>Шрифтотека</h1><p id="dateLine"></p></div>
+<div class="title"><div><h1>Библиотека шрифтов</h1><p id="dateLine"></p></div>
 <div class="tools" aria-label="Период">
 <button id="today">Сегодня</button><button id="yesterday">Вчера</button><button id="month">За месяц</button>
 <input type="date" id="day" aria-label="День отчёта">
