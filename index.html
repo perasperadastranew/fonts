@@ -3103,15 +3103,51 @@ const Posters=(()=>{
  // В меню «Приёмы с афиш» можно посмотреть всю серию. В каталоге
  // выбираем для рукописных рисунков варианты без разрезания росчерков.
  const editable=['radio','slit','zoom'];
+ // Вырезы плохо сочетаются с мелким узором, росчерками и тонкими контурами.
+ const filigree=new Set('alumni-sans-pinstripe atonic content ekaterina-velikaya-one first-time-writing florisel-script gergel ghostsigns gnezdo iglets kosolapa-script melt miama-nueva mirra-auriolic poiret-one rubik-puddles rubik-scribble slimamif steedle stezhok topor yomogi znikomit znikomitno25 tonky vasek medeo-pixel'.split(' '));
+ const delicate=f=>filigree.has(f[7])||f[1]==='Рукописный';
+ const detailed=f=>delicate(f)||/^(rubik-|team$|cat-dyfa$|cyrabika$|architectural$|3d-isometric$)/.test(f[7]);
  function available(f,personal){
+  if(STUB.has(f[0]))return [];
   if(personal)return editable;
-  if(f[1]==='Рукописный')return ['album','radio','slit','zoom','daily','midnight'];
+  if(delicate(f))return ['album','radio','slit','daily','midnight','zoom'];
+  if(detailed(f))return keys.filter(k=>!masks.includes(k)&&k!=='lens'&&k!=='swell');
   return keys
+ }
+ // Одинаковый вес может обозначать несколько рисунков. Загружаем один
+ // конкретный файл для афиши, независимо от порядка загрузки остальных.
+ const preferredFiles={snowstorm:'Snowstorm.otf',postbus:'PostBusPro.ttf','cat-dyfa':'CAT_DyFa.ttf','medeo-pixel':'MedeoPixel-Circle.ttf'};
+ const isolated=new Map();
+ function posterFace(f,weight,style){
+  const files=f[8]||[],regular=files.filter(a=>!a[3]);
+  const upright=regular.length?regular:files;
+  const pool=style==='italic'&&files.some(a=>a[3])?files.filter(a=>a[3]):upright;
+  const dist=a=>Math.max(0,a[1]-weight,weight-a[2]);
+  const file=pool.find(a=>a[0]===preferredFiles[f[7]])||pool.slice().sort((a,b)=>dist(a)-dist(b)||b[1]-a[1])[0];
+  const normal=style+' '+weight+' 180px '+fam(f);
+  if(!file||pool.length===1)return loadFont(f).then(()=>normal);
+  const [name,lo,hi,,web]=file,id=f[7]+'/'+name;
+  if(!isolated.has(id)){
+   const alias='PosterFace'+files.indexOf(file)+'_'+f[7];
+   const url=REPO+(web?'web/':'fonts/')+f[7]+'/'+encodeURIComponent(web?name.replace(/\.(otf|ttf)$/i,'.woff2'):name);
+   const fc=new FontFace(alias,'url("'+url+'")',{weight:lo===hi?String(lo):Math.max(1,lo)+' '+hi});
+   isolated.set(id,fc.load().then(font=>{document.fonts.add(font);return alias}).catch(e=>{isolated.delete(id);throw e}))
+  }
+  return isolated.get(id).then(alias=>Math.min(hi,Math.max(lo,weight))+' 180px "'+alias+'"')
  }
  const cache=new Map();
  function photo(id){
   if(!cache.has(id))cache.set(id,new Promise(resolve=>{
-   const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src='scenes/'+id+'.jpg'
+   const im=new Image();
+   im.onload=()=>{
+    // CanvasFilter отсутствует в части WebKit. Готовим один монохромный снимок для всех размеров.
+    const photo=document.createElement('canvas'),ctx=photo.getContext('2d');
+    photo.width=im.width;photo.height=im.height;ctx.drawImage(im,0,0);
+    const pixels=ctx.getImageData(0,0,im.width,im.height),a=pixels.data;
+    for(let i=0;i<a.length;i+=4)a[i]=a[i+1]=a[i+2]=(.213*a[i]+.715*a[i+1]+.072*a[i+2]-128)*1.16+128;
+    ctx.putImageData(pixels,0,0);resolve(photo)
+   };
+   im.onerror=()=>resolve(null);im.src='scenes/'+id+'.jpg'
   }));
   return cache.get(id)
  }
@@ -3129,19 +3165,19 @@ const Posters=(()=>{
   const brush=key==='midnight'&&FONTS.find(a=>a[7]==='caveat');
   const weight=WOV?.s===f[7]?WOV.w:Math.min(800,f[4]);
   const style=getComputedStyle(el).fontStyle;
-  const face=style+' '+weight+' 180px '+fam(f);
-  Promise.all([loadFont(f),brush&&loadFont(brush,700).catch(()=>false),...files.map(photo)]).then(([,pen,...photos])=>{
+  Promise.all([posterFace(f,weight,style),brush&&loadFont(brush,700).catch(()=>false),...files.map(photo)]).then(([face,pen,...photos])=>{
    if(!c.isConnected)return;
    const paint=()=>{
     if(!c.clientWidth||!c.clientHeight)return;
     const d=Math.min(2,Math.max(1.5,devicePixelRatio),1550/Math.max(c.clientWidth,c.clientHeight));
     c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);
-    draw(c,key,face,text,custom,bg,fg,pen,photos)
+    draw(c,key,face,text,custom,bg,fg,pen,photos,f)
    };
    new ResizeObserver(paint).observe(c)
   }).catch(()=>{if(c.isConnected)art.textContent='Не удалось загрузить шрифт'})
  }
- function draw(c,key,face,text,custom,bg,fg,pen,photos){
+ function draw(c,key,face,text,custom,bg,fg,pen,photos,f){
+  const busy=detailed(f),script=f[1]==='Рукописный';
   const W=c.width,H=c.height,x=c.getContext('2d'),wide=W/H>1.3;
   x.scale(W/1000,H/1000);
   function rect(l,t,w,h,color){x.fillStyle=color;x.fillRect(l,t,w,h)}
@@ -3159,6 +3195,11 @@ const Posters=(()=>{
     let sx=w/width,sy=h/height;
     if(fit){const k=Math.min(sx*W,sy*H);sx=k/W;sy=k/H}
     ctx.translate(l+(w-width*sx)/2,t+(h-height*sy)/2);ctx.scale(sx,sy);
+    if(font===face&&filigree.has(f[7])&&typeof color==='string'){
+     ctx.strokeStyle=color;ctx.lineJoin='round';
+     ctx.lineWidth=Math.min(height*.036,script?2.3:3.1);
+     ctx.strokeText(str,m.actualBoundingBoxLeft,m.actualBoundingBoxAscent)
+    }
     ctx.fillStyle=color;ctx.fillText(str,m.actualBoundingBoxLeft,m.actualBoundingBoxAscent)
    }
    ctx.restore()
@@ -3181,7 +3222,7 @@ const Posters=(()=>{
    if(layer){
     x.save();
     if('filter' in x){
-     x.filter='blur('+Math.max(1,W*.006)+'px)';
+     x.filter='blur('+Math.max(1,W*.005)+'px)';
      x.drawImage(layer,0,0,1000,1000)
     }else{
      // WebKit без CanvasFilter.
@@ -3197,7 +3238,7 @@ const Posters=(()=>{
     const k=Math.max(w*W/im.width,h*H/im.height);
     rect(-w/2-10,-h/2-9,w+20,h+18,'#fffaf0');
     x.beginPath();x.rect(-w/2,-h/2,w,h);x.clip();
-    x.filter='grayscale(1) contrast(1.16)';x.drawImage(im,-im.width*k/W/2,-im.height*k/H/2,im.width*k/W,im.height*k/H)
+    x.drawImage(im,-im.width*k/W/2,-im.height*k/H/2,im.width*k/W,im.height*k/H)
    })
   }
   const cap=text.toUpperCase();
@@ -3209,8 +3250,8 @@ const Posters=(()=>{
   rect(0,0,1000,1000,bg);
   if(key==='lamp'){
    const glow=x.createRadialGradient(500,305,0,500,305,550);
-   glow.addColorStop(0,'#ffecb3ac');glow.addColorStop(1,'#ffedcd00');rect(0,0,1000,1000,glow);
-   const a=wide?Math.max(240,450*H/W):440;
+   glow.addColorStop(0,busy?'#ffecb33d':'#ffecb38c');glow.addColorStop(1,'#ffedcd00');rect(0,0,1000,1000,glow);
+   const a=wide?Math.max(310,490*H/W):440;
    poly([[380,285],[620,285],[500+a,960],[500-a,960]],'#fff4cf29');
    rect(496,0,8,122,'#1b1829');rect(465,109,70,72,'#daa050');
    poly([[465,169],[535,169],[714,292],[286,292]],'#edba61');
@@ -3230,48 +3271,64 @@ const Posters=(()=>{
     x.restore()
    })
   }else if(key==='midnight'){
-   word('ПОЛУНОЧИ',24,105,952,790,fg);
+   if(busy){
+    word(script?'Полуночи':'ПОЛУНОЧИ',42,395,916,524,fg==='#ea402a'?'#ff6647':fg)
+   }else word('ПОЛУНОЧИ',24,105,952,790,fg);
    const v=x.createRadialGradient(500,500,190,500,500,645);
-   v.addColorStop(0,'#08050b00');v.addColorStop(1,'#08050bf5');rect(0,0,1000,1000,v);
-   at(467,495,-.16,()=>word('ПОСЛЕ',-278,-115,556,230,'#fff8e9',pen?'700 180px "Caveat"':'italic 900 180px sans-serif'));
-   const r=Math.min(115,130*H/W);
-   poly(Array.from({length:32},(_,i)=>{const a=i*Math.PI/16,b=i%2?r*.7:r;return [854+b*Math.cos(a),812+b*W/H*Math.sin(a)]}),'#fff8e9');
-   label('00:01',854-r*.56,774,r*1.12,76,'#15141c')
+   v.addColorStop(0,'#08050b00');v.addColorStop(1,busy?'#08050b38':'#08050bf5');rect(0,0,1000,1000,v);
+   at(busy?436:467,busy?195:495,busy?-.105:-.16,()=>word('ПОСЛЕ',-278,-115,556,230,'#fff8e9',pen?'700 180px "Caveat"':'italic 900 180px sans-serif'));
+   const r=busy?Math.min(92,112*H/W):Math.min(115,130*H/W);
+   poly(Array.from({length:32},(_,i)=>{const a=i*Math.PI/16,b=i%2?r*.7:r;return [854+b*Math.cos(a),(busy?195:812)+b*W/H*Math.sin(a)]}),'#fff8e9');
+   label('00:01',854-r*.56,busy?157:774,r*1.12,76,'#15141c')
   }else if(key==='radio'){
    const g=x.createLinearGradient(0,0,660,1000);g.addColorStop(0,'#8861dd');g.addColorStop(.5,'#c182e8');g.addColorStop(1,'#6546b5');
-   x.globalAlpha=custom ? .32 : .68;at(500,500,-.21,()=>word(custom?[...text].slice(0,2).join(''):'Вол',-800,-950,1830,1810,g));x.globalAlpha=1;
+   x.globalAlpha=busy?.19:custom?.32:.68;at(500,500,-.21,()=>word(custom?[...text].slice(0,2).join(''):'Вол',-800,-950,1830,1810,g));x.globalAlpha=1;
    label('РАДИО',40,36,117,32,fg);label('98.4 FM',823,36,140,32,fg);
    label('ПРЯМОЙ ЭФИР',40,933,230,30,fg);label('МОСКВА',816,933,148,30,fg);
    x.shadowColor='#241138a6';x.shadowBlur=W*.036;
    const rows=custom?wrapCopy(text,face,W/H):[text];
    const step=Math.min(450,755/rows.length);
-   rows.forEach((s,i)=>word(s,47,500+step*(i-rows.length/2),906,step*.87,fg,face,true))
+   if(custom)rows.forEach((s,i)=>word(s,47,500+step*(i-rows.length/2),906,step*.87,fg,face,true));
+   else{
+    x.font=face;const m=x.measureText(text);
+    const ratio=(m.actualBoundingBoxLeft+m.actualBoundingBoxRight)/(m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)*H/W;
+    const h=Math.max(212,Math.min(558,906/ratio)),w=Math.max(495,Math.min(906,h*ratio));
+    word(text,500-w/2,500-h/2,w,h,fg)
+   }
   }else if(key==='album'){
-   print(photos[0],185,262,627,467,.07);print(photos[1],55,482,280,213,-.19);print(photos[2],680,344,258,283,.21);
-   at(480,174,-.10*Math.min(1,H/W),()=>word('Снова',-414,-105,828,210,fg));
-   at(504,808,-.075*Math.min(1,H/W),()=>word('вместе',-438,-105,876,210,fg));
+   print(photos[0],185,308,627,351,.05);print(photos[1],55,456,280,183,-.14);print(photos[2],680,343,258,252,.16);
+   at(480,146,-.075*Math.min(1,H/W),()=>word('Снова',-414,-105,828,210,fg));
+   at(504,811,-.048*Math.min(1,H/W),()=>word('вместе',-438,-105,876,210,fg));
    label('ИЗ ЛИЧНОГО АРХИВА',37,946,320,26,fg);label('ЛЕТО  /  2007',775,946,186,26,fg)
   }else if(key==='daily'){
    word('Вечерняя почта',60,28,880,96,fg,'bold 180px Georgia,serif');
    rect(34,143,932,4,fg);rect(34,186,932,2,fg);
-   label('№ 24   /   СУББОТА',40,155,204,21,fg);label('СПЕЦВЫПУСК',807,155,151,21,fg);
+   label('№ 24   /   СУББОТА',40,155,204,21,fg);
    const copy=['Когда в городе зажигают фонари,','в окнах отражаются огни машин.','Пустые улицы ведут к набережной.','Ночь начинается с первой песни.'];
    for(let i=0;i<4;i++)for(let j=0;j<13;j++)word(copy[(i+j)%4],35+i*235,762+j*16,220,12,fg,'100px Georgia,serif');
    print(photos[0],38,758,450,207,0);
    at(490,345,-.035*Math.min(1,H/W),()=>word('ГОРОД',-426,-122,852,248,fg));
    at(500,613,.025*Math.min(1,H/W),()=>{rect(-467,-119,934,242,fg);word('НЕ СПИТ',-449,-101,898,200,bg)});
-   at(760,495,-.13,()=>{rect(-174,-33,348,66,'#bd3621');label('НОЧНАЯ СМЕНА',-153,-22,306,44,'#fff4dc')})
+   at(751,167,0,()=>{rect(-167,-26,334,52,'#bd3621');label('НОЧНАЯ СМЕНА',-151,-19,302,38,'#fff4dc')})
   }else if(shapes.includes(key)||key==='lens'){
    const edge=(i,u)=>{
     const curve=Math.sin(Math.PI*u),wave=Math.sin(2*Math.PI*u),peak=1-Math.abs(2*u-1);
+    if(key==='swell'){
+     const amp=(busy?30:wide?39:51)*wave;
+     return [125,375+amp,625-amp,875][i]
+    }
     if(key==='dome')return [218-160*curve,439-66*curve,680,939][i];
     if(key==='diamond')return [269-225*peak,414-76*peak,586+76*peak,731+225*peak][i];
-    if(key==='lens')return [245-108*curve,357,643,755+108*curve][i];
-    return 125+250*i+(key==='flag'?78*wave:[0,93,-93,0][i]*wave)
+    if(key==='lens')return busy?[155-78*curve,354,646,845+78*curve][i]:[245-108*curve,357,643,755+108*curve][i];
+    return 125+250*i+(busy?42:78)*wave
    };
-   ['СВЕТ','МЕНЯЕТ','ФОРМУ'].forEach((s,i)=>warp(s,u=>edge(i,u)+10,u=>edge(i+1,u)-10,54,946,key==='lens'&&i!==1))
+   const lines=f[7]==='gergel'?['свет','меняет','форму']:script?['Свет','меняет','форму']:['СВЕТ','МЕНЯЕТ','ФОРМУ'];
+   lines.forEach((s,i)=>warp(s,u=>edge(i,u)+10,u=>edge(i+1,u)-10,54,946,key==='lens'&&!busy&&i!==1))
   }else if(masks.includes(key)){
-   const field=()=>{for(let i=-1;i<6;i++)word('РИТМ',37,234*i+38,926,218,fg)};
+   const field=()=>{
+    if(busy){for(let i=-1;i<4;i++)word('РИТМ',52,342*i+22,896,280,fg)}
+    else for(let i=-1;i<6;i++)word('РИТМ',37,234*i+38,926,218,fg)
+   };
    x.save();x.beginPath();x.rect(44,40,912,920);x.clip();field();
    const cut=(radius,ang)=>{
     x.save();x.beginPath();
@@ -3283,17 +3340,31 @@ const Posters=(()=>{
     at(500,500,ang,()=>{x.translate(-500,-500);field()});x.restore()
    };
    cut(412,key==='band'?-.39:.52);
-   if(key==='rings'){cut(308,-.46);cut(205,.29);cut(105,0)}
-   x.restore()
+   if(key==='rings'){cut(308,-.46);if(!busy){cut(205,.29);cut(105,0)}}
+   x.restore();
+   if(busy){
+    x.save();x.globalAlpha=.57;rect(0,0,1000,1000,bg);x.restore();
+    rect(0,304,1000,392,bg);
+    word(script?'Ритм':'РИТМ',55,345,890,310,fg)
+   }
   }else if(key==='slope'){
-   warp('ФОКУС',()=>54,u=>673-365*u);
-   warp('РИТМ',u=>710-365*u,()=>946)
+   if(f[7]==='cyrabika'){
+    // Держим тонкие соединения параллельно разрезу, без растяжения крайних букв.
+    const inset=wide?77:153;
+    warp('ФОКУС',u=>inset+156*(1-u),u=>541-156*u);
+    warp('РИТМ',u=>615-156*u,u=>1000-inset-156*u);
+    return
+   }
+   const delta=busy?184:365;
+   warp('ФОКУС',()=>54,u=>490+delta*(.5-u));
+   warp('РИТМ',u=>527+delta*(.5-u),()=>946)
   }else if(key==='zoom'){
-   x.save();x.transform(1,0,-.32,1,109,0);word(custom?cap.split(/\s+/)[0]:cap,-150,-45,1300,795,fg);x.restore();
-   if(custom)caption(770,215,fg);else word(cap,43,796,914,164,fg)
+   x.save();x.transform(1,0,-.32,1,109,0);word(custom?cap.split(/\s+/)[0]:cap,-150,-45,1300,busy&&!custom?650:795,fg);x.restore();
+   if(custom)caption(770,215,fg);else if(busy)word(script?'Ритм':cap,43,654,914,292,fg);else word(cap,43,796,914,164,fg)
   }else if(key==='slit'){
    at(500,500,-.18*Math.min(1,H/W),()=>word(custom?[...cap][0]:'Я',-302,-394,604,788,'#e75431'));
    if(custom){rect(0,330,1000,340,bg);caption(351,305,fg)}
+   else if(busy){rect(0,316,1000,368,bg);word(script?'Фокус':cap,45,351,910,298,fg)}
    else {rect(0,383,1000,234,bg);word(cap,45,410,910,180,fg)}
   }
  }
@@ -4465,7 +4536,10 @@ function renderGrid(list){
  if(VIEW==='phrase'&&!PUR&&!list){
   const deck=Posters.deck(),recent=[];
   for(let n=0;n<Math.floor(a.length/3);n++){
-   const index=3*n+[1,2,0][n%3],card=g.children[index];
+   const preferred=[1,2,0][n%3];
+   const index=[0,1,2].map(j=>3*n+(j+preferred)%3).find(i=>!STUB.has(a[i][0]));
+   if(index===undefined)continue;
+   const card=g.children[index];
    const options=Posters.available(a[index],false);
    const key=deck.find(k=>options.includes(k)&&!recent.includes(Posters.family(k)))||deck.find(k=>options.includes(k));
    deck.push(deck.splice(deck.indexOf(key),1)[0]);
@@ -4726,7 +4800,7 @@ function fontPage(f){
  $('#vp').onclick=()=>{videoTheme=(videoTheme+1)%4;drawPh()};
  $('#subch').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;SUBSEL=b.dataset.sub;lsSet('pada_sub',SUBSEL);document.querySelectorAll('[data-sub]').forEach(x=>x.classList.toggle('on',x===b));const ph=$('#vph0');ph.dataset.t=SUBSEL;$('#vpc0').textContent='Титры · '+b.textContent.toLowerCase();specimenScene(ph,f,SUBSEL,videoTheme)};
  $('#phm').onclick=()=>{PHM=PHM==='mix'?'mine':'mix';lsSet('pada_phm',PHM);syncScenes();$('#phm').textContent=PHM==='mix'?'Фразы: разные':'Фразы: мои';drawTiles();drawPh();drawLife()};
- const seriesOrder=Posters.deck(),suitable=Posters.available(f,false);
+ const seriesOrder=STUB.has(f[0])?[]:Posters.deck(),suitable=Posters.available(f,false);
  const refPool=[...seriesOrder.filter(k=>suitable.includes(k)),...seriesOrder.filter(k=>!suitable.includes(k)),...Posters.shuffled([...new Set([...(posterSets[f[1]]||[]),...(REF_FIT[f[1]]||[]),...REFS])].filter(k=>T[k]&&!TPL_BAN.has(k)))];
  let refIndex=0;
  const refPick=()=>Array.from({length:4},()=>refPool[refIndex++%refPool.length]);
