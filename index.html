@@ -487,6 +487,10 @@ body.v-b .lic2 .a{color:var(--ink)}
 .card .cg{position:absolute;right:16px;top:30px;font-size:64px;line-height:1;opacity:0;pointer-events:none}
 .card.hot{background:var(--cbg);color:var(--cfg);box-shadow:none}.card.hot .cmeta,.card.hot .ft small{color:var(--cfg);opacity:.75}.card.hot .ft{border-color:currentColor}
 .card.hot .cg{opacity:1;color:var(--cfg)}.card.hot .pv{padding-right:60px}.card.hot .star{color:var(--cfg)}
+#grid .catalog-art{display:none}
+#grid.show-art .card:has(.catalog-art):not(.font-error)>:is(.cmeta,.cg,.pv){display:none}
+#grid.show-art .card:not(.font-error) .catalog-art{display:block;flex:1;min-height:160px;margin:-12px -12px -8px;border-radius:calc(var(--rk,1)*16px)}
+@media(max-width:600px){#grid.show-art .card:not(.font-error) .catalog-art{min-height:235px}}
 .card .hvm{position:absolute;left:8px;right:8px;top:8px;border-radius:calc(var(--rk,1)*16px);opacity:0;pointer-events:none;transition:opacity .2s;z-index:2}.card.hm .hvm{opacity:1}.card .hvm .bar{display:none}.cv-poster.hm .hvm{display:none}
 .qs{position:fixed;inset:0;z-index:300;background:rgba(12,11,13,.35);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:10vh 16px 16px}.qs.on{display:flex}
 .qsb{width:min(640px,100%);background:var(--wh);border-radius:calc(var(--rk,1)*22px);box-shadow:0 30px 80px rgba(12,11,13,.25);overflow:hidden}
@@ -2942,7 +2946,7 @@ const OLDSLUG={'waterway-(demo)':'waterway'}; // старые ссылки по�
 const bySlug=s=>FONTS.find(f=>slug(f[0])===(OLDSLUG[s]||s))||FONTS.find(f=>f[7]===s);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
 let typedDefault=lsGet('pada_typed_default',false);
-function setPhrase(v){typedDefault=v===DEF;lsSet('pada_typed_default',typedDefault);PHRASE=v;lsSet('pada_phrase',v)}
+function setPhrase(v){document.querySelector('#grid')?.classList.toggle('show-art',!v.trim());typedDefault=v===DEF;lsSet('pada_typed_default',typedDefault);PHRASE=v;lsSet('pada_phrase',v)}
 let PHM=lsGet('pada_phm','mix');
 function isFav(n){return FAV.includes(n)}
 function toggleFav(n){countEvent(isFav(n)?'unfavorite':'favorite',FONTS.find(f=>f[0]===n)?.[7]);FAV=isFav(n)?FAV.filter(x=>x!==n):FAV.concat([n]);lsSet('pada_fav',FAV);if(typeof tgFavSync==='function')tgFavSync();$('#jCnt').textContent='★ '+FAV.length;toast(isFav(n)?'Добавлено в Бортовой журнал':'Убрано из журнала')}
@@ -3061,8 +3065,261 @@ function specimenScene(el,f,k,theme){
  }else if(tokens.length){tokens[0].classList.add('now','spoken');cues.forEach((c,i)=>c.hidden=i>0)}
 }
 
+// Афиши из серии 32–81. Текст рисуется из загруженного файла текущей гарнитуры.
+// Первый цвет — бумага, второй — краска. У каждой серии своя базовая палитра.
+const Posters=(()=>{
+ const series={
+  lamp:['Буквы в луче лампы','Свет не дай ему погаснуть','#283969','#fff4d6'],
+  midnight:['После полуночи','После полуночи','#110f16','#ea402a'],
+  radio:['Волна','Волна','#291251','#fff1be'],
+  album:['Снова вместе','Снова вместе','#f3e8d5','#233da3'],
+  daily:['Город не спит','Город не спит','#ede6d7','#1b171c'],
+  flag:['Флаг','Свет меняет форму','#153631','#daedb1'],
+  dome:['Купол','Свет меняет форму','#522736','#ffd9be'],
+  swell:['Изгиб','Свет меняет форму','#38346b','#ffdfb1'],
+  diamond:['Ромб','Свет меняет форму','#212225','#d4e5ef'],
+  rings:['Кольца','Ритм','#f1c754','#281930'],
+  eclipse:['Затмение','Ритм','#f0b5ac','#382239'],
+  square:['Квадрат','Ритм','#b9cecc','#172b41'],
+  band:['Лента','Ритм','#eee4ce','#9e3828'],
+  slope:['Фокус и ритм','Фокус ритм','#e96746','#221829'],
+  lens:['Перевод резкости','Свет меняет форму','#231833','#ffc685'],
+  zoom:['Два масштаба','Ритм','#503caa','#f1eafd'],
+  slit:['Буква и просвет','Фокус','#bdd6ef','#223987']
+ };
+ const keys=Object.keys(series),shapes=['flag','dome','swell','diamond'],masks=['rings','eclipse','square','band'];
+ const family=k=>shapes.includes(k)?'shape':masks.includes(k)?'mask':k;
+ function shuffled(items){
+  const a=items.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a
+ }
+ // Разнести близкие варианты по разным четвёркам.
+ function deck(){
+  const s=shuffled(shapes),m=shuffled(masks),a=shuffled(keys.filter(k=>family(k)===k&&k!=='lens'));
+  a.unshift('lens');
+  return [...s.flatMap((k,i)=>shuffled([k,m[i],a.pop(),a.pop()])),a[0]]
+ }
+ // В меню «Приёмы с афиш» можно посмотреть всю серию. В каталоге
+ // выбираем для рукописных рисунков варианты без разрезания росчерков.
+ const editable=['radio','slit','zoom'];
+ function available(f,personal){
+  if(personal)return editable;
+  if(f[1]==='Рукописный')return ['album','radio','slit','zoom','daily','midnight'];
+  return keys
+ }
+ const cache=new Map();
+ function photo(id){
+  if(!cache.has(id))cache.set(id,new Promise(resolve=>{
+   const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>resolve(null);im.src='scenes/'+id+'.jpg'
+  }));
+  return cache.get(id)
+ }
+ function mount(el,f,key,pal,copy){
+  const art=el.querySelector('.art'),c=document.createElement('canvas');
+  const [name,original,paper,ink]=series[key],custom=!!copy;
+  const text=custom?copy:original;
+  const reversed=pal&&['midnight','lamp','radio','lens'].includes(key)&&lum(pal[1])>.4;
+  const [bg,fg]=!pal?[paper,ink]:reversed?[pal[2],pal[1]]:[pal[1],pal[2]];
+  c.setAttribute('role','img');c.setAttribute('aria-label',name+' · '+f[0]+' · '+text);
+  c.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:'+bg;
+  el.dataset.layout=key;art.replaceChildren(c);
+  if(el.id==='cover')el.style.background=bg;
+  const files=key==='album'?[19960865,37210787,7086293]:key==='daily'?[38780313]:[];
+  const brush=key==='midnight'&&FONTS.find(a=>a[7]==='caveat');
+  const weight=WOV?.s===f[7]?WOV.w:Math.min(800,f[4]);
+  const style=getComputedStyle(el).fontStyle;
+  const face=style+' '+weight+' 180px '+fam(f);
+  Promise.all([loadFont(f),brush&&loadFont(brush,700).catch(()=>false),...files.map(photo)]).then(([,pen,...photos])=>{
+   if(!c.isConnected)return;
+   const paint=()=>{
+    if(!c.clientWidth||!c.clientHeight)return;
+    const d=Math.min(2,Math.max(1.5,devicePixelRatio),1550/Math.max(c.clientWidth,c.clientHeight));
+    c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);
+    draw(c,key,face,text,custom,bg,fg,pen,photos)
+   };
+   new ResizeObserver(paint).observe(c)
+  }).catch(()=>{if(c.isConnected)art.textContent='Не удалось загрузить шрифт'})
+ }
+ function draw(c,key,face,text,custom,bg,fg,pen,photos){
+  const W=c.width,H=c.height,x=c.getContext('2d'),wide=W/H>1.3;
+  x.scale(W/1000,H/1000);
+  function rect(l,t,w,h,color){x.fillStyle=color;x.fillRect(l,t,w,h)}
+  function at(cx,cy,angle,fn){
+   x.save();x.translate(cx,cy);x.scale(1,W/H);x.rotate(angle);x.scale(1,H/W);fn();x.restore()
+  }
+  function poly(points,color){
+   x.beginPath();for(const [a,b] of points)x.lineTo(a,b);x.closePath();x.fillStyle=color;x.fill()
+  }
+  // Нормируем по границам краски, включая выносы рукописных и акцентные знаки.
+  function line(ctx,str,l,t,w,h,color,font=face,fit=false){
+   ctx.save();ctx.font=font;const m=ctx.measureText(str);
+   const width=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,height=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+   if(width>0&&height>0){
+    let sx=w/width,sy=h/height;
+    if(fit){const k=Math.min(sx*W,sy*H);sx=k/W;sy=k/H}
+    ctx.translate(l+(w-width*sx)/2,t+(h-height*sy)/2);ctx.scale(sx,sy);
+    ctx.fillStyle=color;ctx.fillText(str,m.actualBoundingBoxLeft,m.actualBoundingBoxAscent)
+   }
+   ctx.restore()
+  }
+  const word=(...a)=>line(x,...a);
+  const label=(s,l,t,w,h,color)=>word(s,l,t,w,h,color,'bold 100px Arial',true);
+  // Границы соседних строк вычисляются одной функцией. Режем растр, не строки текста.
+  function warp(str,top,bottom,left=40,right=960,blur=false){
+   const src=document.createElement('canvas');src.width=W;src.height=Math.ceil(H*.55);
+   line(src.getContext('2d'),str,0,0,W,src.height,fg);
+   const layer=blur?document.createElement('canvas'):null;
+   if(layer){layer.width=W;layer.height=H}
+   const target=layer?layer.getContext('2d'):x;
+   if(layer)target.scale(W/1000,H/1000);
+   const strips=Math.min(W,480);
+   for(let i=0;i<strips;i++){
+    const u=(i+.5)/strips,a=top(u),b=bottom(u);
+    target.drawImage(src,i*W/strips,0,W/strips,src.height,left+(right-left)*i/strips,a,(right-left)/strips+350/W,b-a)
+   }
+   if(layer){
+    x.save();
+    if('filter' in x){
+     x.filter='blur('+Math.max(1,W*.006)+'px)';
+     x.drawImage(layer,0,0,1000,1000)
+    }else{
+     // WebKit без CanvasFilter.
+     x.globalAlpha=.12;
+     for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)x.drawImage(layer,i*5,j*5,1000,1000)
+    }
+    x.restore()
+   }
+  }
+  function print(im,l,t,w,h,ang){
+   if(!im)return;
+   at(l+w/2,t+h/2,ang,()=>{
+    const k=Math.max(w*W/im.width,h*H/im.height);
+    rect(-w/2-10,-h/2-9,w+20,h+18,'#fffaf0');
+    x.beginPath();x.rect(-w/2,-h/2,w,h);x.clip();
+    x.filter='grayscale(1) contrast(1.16)';x.drawImage(im,-im.width*k/W/2,-im.height*k/H/2,im.width*k/W,im.height*k/H)
+   })
+  }
+  const cap=text.toUpperCase();
+  function caption(t,h,color){
+   const rows=wrapCopy(text,face,W/H*500/h);
+   const step=h/rows.length;
+   rows.forEach((s,i)=>word(s,45,t+i*step,910,step*.86,color,face,true))
+  }
+  rect(0,0,1000,1000,bg);
+  if(key==='lamp'){
+   const glow=x.createRadialGradient(500,305,0,500,305,550);
+   glow.addColorStop(0,'#ffecb3ac');glow.addColorStop(1,'#ffedcd00');rect(0,0,1000,1000,glow);
+   const a=wide?Math.max(240,450*H/W):440;
+   poly([[380,285],[620,285],[500+a,960],[500-a,960]],'#fff4cf29');
+   rect(496,0,8,122,'#1b1829');rect(465,109,70,72,'#daa050');
+   poly([[465,169],[535,169],[714,292],[286,292]],'#edba61');
+   word('СВЕТ',417,215,166,60,'#2b3153');
+   x.beginPath();x.ellipse(500,295,214,17,0,0,Math.PI*2);x.fillStyle='#956537';x.fill();
+   x.beginPath();x.ellipse(500,294,179,11,0,0,Math.PI*2);x.fillStyle='#fff9dc';x.fill();
+   const words=['НЕ','ДАЙ','ЕМУ','ПОГАСНУТЬ'];
+   words.forEach((s,i)=>{
+    const y=320+i*161,w=126+(a-126)*i/4;
+    x.save();x.translate(500,y);
+    const src=document.createElement('canvas');src.width=W;src.height=Math.ceil(H*.17);
+    line(src.getContext('2d'),s,0,0,W,src.height,fg);
+    for(let j=0;j<90;j++){
+     const half=w+(a-126)*j/360;
+     x.drawImage(src,0,j*src.height/90,W,src.height/90,-half,j*150/90,2*half,150/90+420/H)
+    }
+    x.restore()
+   })
+  }else if(key==='midnight'){
+   word('ПОЛУНОЧИ',24,105,952,790,fg);
+   const v=x.createRadialGradient(500,500,190,500,500,645);
+   v.addColorStop(0,'#08050b00');v.addColorStop(1,'#08050bf5');rect(0,0,1000,1000,v);
+   at(467,495,-.16,()=>word('ПОСЛЕ',-278,-115,556,230,'#fff8e9',pen?'700 180px "Caveat"':'italic 900 180px sans-serif'));
+   const r=Math.min(115,130*H/W);
+   poly(Array.from({length:32},(_,i)=>{const a=i*Math.PI/16,b=i%2?r*.7:r;return [854+b*Math.cos(a),812+b*W/H*Math.sin(a)]}),'#fff8e9');
+   label('00:01',854-r*.56,774,r*1.12,76,'#15141c')
+  }else if(key==='radio'){
+   const g=x.createLinearGradient(0,0,660,1000);g.addColorStop(0,'#8861dd');g.addColorStop(.5,'#c182e8');g.addColorStop(1,'#6546b5');
+   x.globalAlpha=custom ? .32 : .68;at(500,500,-.21,()=>word(custom?[...text].slice(0,2).join(''):'Вол',-800,-950,1830,1810,g));x.globalAlpha=1;
+   label('РАДИО',40,36,117,32,fg);label('98.4 FM',823,36,140,32,fg);
+   label('ПРЯМОЙ ЭФИР',40,933,230,30,fg);label('МОСКВА',816,933,148,30,fg);
+   x.shadowColor='#241138a6';x.shadowBlur=W*.036;
+   const rows=custom?wrapCopy(text,face,W/H):[text];
+   const step=Math.min(450,755/rows.length);
+   rows.forEach((s,i)=>word(s,47,500+step*(i-rows.length/2),906,step*.87,fg,face,true))
+  }else if(key==='album'){
+   print(photos[0],185,262,627,467,.07);print(photos[1],55,482,280,213,-.19);print(photos[2],680,344,258,283,.21);
+   at(480,174,-.10*Math.min(1,H/W),()=>word('Снова',-414,-105,828,210,fg));
+   at(504,808,-.075*Math.min(1,H/W),()=>word('вместе',-438,-105,876,210,fg));
+   label('ИЗ ЛИЧНОГО АРХИВА',37,946,320,26,fg);label('ЛЕТО  /  2007',775,946,186,26,fg)
+  }else if(key==='daily'){
+   word('Вечерняя почта',60,28,880,96,fg,'bold 180px Georgia,serif');
+   rect(34,143,932,4,fg);rect(34,186,932,2,fg);
+   label('№ 24   /   СУББОТА',40,155,204,21,fg);label('СПЕЦВЫПУСК',807,155,151,21,fg);
+   const copy=['Когда в городе зажигают фонари,','в окнах отражаются огни машин.','Пустые улицы ведут к набережной.','Ночь начинается с первой песни.'];
+   for(let i=0;i<4;i++)for(let j=0;j<13;j++)word(copy[(i+j)%4],35+i*235,762+j*16,220,12,fg,'100px Georgia,serif');
+   print(photos[0],38,758,450,207,0);
+   at(490,345,-.035*Math.min(1,H/W),()=>word('ГОРОД',-426,-122,852,248,fg));
+   at(500,613,.025*Math.min(1,H/W),()=>{rect(-467,-119,934,242,fg);word('НЕ СПИТ',-449,-101,898,200,bg)});
+   at(760,495,-.13,()=>{rect(-174,-33,348,66,'#bd3621');label('НОЧНАЯ СМЕНА',-153,-22,306,44,'#fff4dc')})
+  }else if(shapes.includes(key)||key==='lens'){
+   const edge=(i,u)=>{
+    const curve=Math.sin(Math.PI*u),wave=Math.sin(2*Math.PI*u),peak=1-Math.abs(2*u-1);
+    if(key==='dome')return [218-160*curve,439-66*curve,680,939][i];
+    if(key==='diamond')return [269-225*peak,414-76*peak,586+76*peak,731+225*peak][i];
+    if(key==='lens')return [245-108*curve,357,643,755+108*curve][i];
+    return 125+250*i+(key==='flag'?78*wave:[0,93,-93,0][i]*wave)
+   };
+   ['СВЕТ','МЕНЯЕТ','ФОРМУ'].forEach((s,i)=>warp(s,u=>edge(i,u)+10,u=>edge(i+1,u)-10,54,946,key==='lens'&&i!==1))
+  }else if(masks.includes(key)){
+   const field=()=>{for(let i=-1;i<6;i++)word('РИТМ',37,234*i+38,926,218,fg)};
+   x.save();x.beginPath();x.rect(44,40,912,920);x.clip();field();
+   const cut=(radius,ang)=>{
+    x.save();x.beginPath();
+    if(key==='band'){
+     x.moveTo(0,545);x.lineTo(1000,175);x.lineTo(1000,455);x.lineTo(0,825)
+    }else if(key==='square')x.rect(182,200,636,600);
+    else x.ellipse(500,500,radius,radius*Math.min(1.1,W/H),0,0,Math.PI*2);
+    x.clip();rect(0,0,1000,1000,bg);
+    at(500,500,ang,()=>{x.translate(-500,-500);field()});x.restore()
+   };
+   cut(412,key==='band'?-.39:.52);
+   if(key==='rings'){cut(308,-.46);cut(205,.29);cut(105,0)}
+   x.restore()
+  }else if(key==='slope'){
+   warp('ФОКУС',()=>54,u=>673-365*u);
+   warp('РИТМ',u=>710-365*u,()=>946)
+  }else if(key==='zoom'){
+   x.save();x.transform(1,0,-.32,1,109,0);word(custom?cap.split(/\s+/)[0]:cap,-150,-45,1300,795,fg);x.restore();
+   if(custom)caption(770,215,fg);else word(cap,43,796,914,164,fg)
+  }else if(key==='slit'){
+   at(500,500,-.18*Math.min(1,H/W),()=>word(custom?[...cap][0]:'Я',-302,-394,604,788,'#e75431'));
+   if(custom){rect(0,330,1000,340,bg);caption(351,305,fg)}
+   else {rect(0,383,1000,234,bg);word(cap,45,410,910,180,fg)}
+  }
+ }
+ function wrapCopy(text,face,ratio){
+  const ctx=document.createElement('canvas').getContext('2d');ctx.font=face;
+  const words=text.split(/\s+/),rows=[];
+  const max=Math.sqrt(ctx.measureText(text).width*160*ratio);
+  for(const s of words){
+   const i=rows.length-1;
+   if(i>=0&&ctx.measureText(rows[i]+' '+s).width<=max)rows[i]+=' '+s;
+   else rows.push(s)
+  }
+  return rows
+ }
+ return {keys,deck,family,shuffled,mount,series,available,editable}
+})();
+
+for(const k of Posters.keys)TPL_NAME[k]=Posters.series[k][0];
+const ownCopy=()=>!!PHRASE.trim()&&(typedDefault||PHRASE!==DEF);
 function compose(el,font,tpl,pi,after=true){
  if(!el)return;
+ if(Posters.keys.includes(tpl)){
+  const personal=ownCopy()&&!el.closest('#refs')&&!(el.closest('#smp')&&PHM==='mix');
+  if(personal&&!Posters.editable.includes(tpl))tpl='radio';
+  return Posters.mount(el,font,tpl,el.dataset.recolor?PAL[pi]:null,personal?PHRASE.trim():'')
+ }
  if(el.id==='cover'){
   el.style.background='';
   if(tpl==='print'||tpl.startsWith('print:')){
@@ -3918,10 +4175,10 @@ function coverColor(avoid=[]){
  lastColors=[pick,...lastColors.slice(0,3)];return pick
 }
 function coverOptions(f,slot){
- const len=(PHRASE||DEF).length,wide=wideFaces.has(f[0]),custom=PHRASE&&PHRASE!==DEF;
+ const len=(PHRASE||DEF).length,wide=wideFaces.has(f[0]),custom=ownCopy();
  const prints=custom||WOV?.s===f[7]?[]:printsFor(f).map((_,i)=>'print:'+i);
  const keys=[...new Set([...(catalogueLayouts[f[1]]||'').split(' '),...dirOf(f).cover,'scale2','quiet','waterfall'])];
- return [...prints,...keys.filter(t=>T[t]&&!TPL_BAN.has(t)&&ruleOk(t,len)
+ return [...Posters.available(f,custom),...prints,...keys.filter(t=>T[t]&&!TPL_BAN.has(t)&&ruleOk(t,len)
   &&(t!=='weights'||famWeights(f).length>=3)
   &&(!wide||['scale2','rCard','rTaste','waterfall','hardletters','quiet','rXray','editorial','stamps'].includes(t))
   &&(slot!=='r169'||!['rVert','rLineup','rXray','wall','rArch','rMerch','rCoffee','letter','stamps','tunnel','rSplit','rRaw'].includes(t))
@@ -3935,12 +4192,15 @@ function nextLayout(f,slot){
  const visual=t=>t.startsWith('print:')?'art:'+printsFor(f)[+t.slice(6)]:t;
  const fresh=options.filter(t=>!prev.includes(t)),diff=fresh.filter(t=>!recentVisuals.includes(visual(t)));
  const choices=diff.length?diff:fresh.length?fresh:options.filter(t=>t!==prev[0]);
- const art=choices.find(t=>t.startsWith('print:'));
- const live=choices.filter(t=>!t.startsWith('print:'));
- const leadWithLayout=!prev.length&&art&&printsFor(f)[+art.slice(6)]===coverChoice[key]&&prnd(key+'-layout')<.55;
- const selected=(art&&(!live.length||(!leadWithLayout&&!prev[0]?.startsWith('print:')))?art:R(live))||R(choices)||options[0];
+ // Чередуем афиши, набор и готовые обложки, не повторяя одно семейство эффектов подряд.
+ const creative=choices.filter(t=>Posters.keys.includes(t));
+ const standard=choices.filter(t=>!Posters.keys.includes(t));
+ const featured=creative.filter(t=>!recentVisuals.some(k=>Posters.family(k)===Posters.family(t)));
+ const art=standard.find(t=>t.startsWith('print:'));
+ const selected=(!Posters.keys.includes(prev[0])&&R(featured.length?featured:creative))||
+  (art&&!prev.slice(0,4).some(t=>t.startsWith('print:'))&&art)||R(standard)||R(choices)||options[0];
  coverHistory.delete(key);
- coverHistory.set(key,[selected,...prev.filter(t=>t!==selected)].slice(0,Math.min(options.length-1,8)));
+ coverHistory.set(key,[selected,...prev.filter(t=>t!==selected)].slice(0,Math.max(0,options.length-1)));
  if(coverHistory.size>120)coverHistory.delete(coverHistory.keys().next().value);
  clearTimeout(nextLayout.save);nextLayout.save=setTimeout(()=>{try{sessionStorage.setItem('astra_covers_v1',JSON.stringify([...coverHistory]))}catch{}},120);
  recentVisuals=[visual(selected),...recentVisuals.slice(0,4)];return selected
@@ -3950,7 +4210,7 @@ function showLayout(el,f,slot){
  if(t.startsWith('print:'))return showPrint(el,f,printsFor(f)[+t.slice(6)]);
  compose(el,f,t,layoutColor(t))
 }
-function cardHover(g){if(g._ch)return;g._ch=1;let cur=null,t=null,d=null;
+function cardHover(g){if(g._ch||matchMedia('(hover:none)').matches)return;g._ch=1;let cur=null,t=null,d=null;
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const stop=()=>{clearTimeout(d);clearInterval(t);t=d=null;if(cur){cur.classList.remove('hm')}cur=null};
  const show=(c,f)=>{let o=c.querySelector('.hvm');const ft=c.querySelector('.ft');
@@ -4201,6 +4461,32 @@ function renderGrid(list){
  if(!list)astraHints.catalogHint(a);
  const g=$('#grid');if(!a.length){const on=[CATSEL!=='all'&&CAT[CATSEL],SET&&(SETS.find(x=>x[0]===SET)||[])[1],PUR&&(PURS.find(x=>x[0]===PUR)||[])[1],FMOOD&&(FMOODS.find(x=>x[0]===FMOOD)||[])[1],Object.keys(CSH).length&&'пропорции',FLT.vf&&'VF',FLT.it&&'курсив',FLT.license&&licenseOptions.get(FLT.license),Q&&'«'+esc(Q)+'»'].filter(Boolean);g.className='grid';g.innerHTML=`<div class="empty">На этом участке неба пока пусто${on.length?`<small>Одновременно включено: ${on.join(' + ')}. Таких шрифтов нет.</small><button type="button" class="pill dark" id="eRst">Сбросить фильтры</button>`:''}</div>`;const r=$('#eRst');if(r)r.onclick=()=>{CATSEL='all';SET='';PUR='';FMOOD='';FLT={vf:false,it:false};Q='';const qi=$('#q');if(qi)qi.value='';const cx=$('#cshx');if(Object.keys(CSH).length&&cx)cx.click();CSH={};refreshCat(true)};return}
  g.className='grid v-'+VIEW;g.innerHTML=a.map(cardHTML).join('');cardHover(g);
+ // Одна афиша на три карточки. Смещаем колонку от ряда к ряду.
+ if(VIEW==='phrase'&&!PUR&&!list){
+  const deck=Posters.deck(),recent=[];
+  for(let n=0;n<Math.floor(a.length/3);n++){
+   const index=3*n+[1,2,0][n%3],card=g.children[index];
+   const options=Posters.available(a[index],false);
+   const key=deck.find(k=>options.includes(k)&&!recent.includes(Posters.family(k)))||deck.find(k=>options.includes(k));
+   deck.push(deck.splice(deck.indexOf(key),1)[0]);
+   recent.unshift(Posters.family(key));recent.length=Math.min(4,recent.length);
+   const poster=document.createElement('div');
+   poster.className='catalog-art tile';poster.dataset.key=key;
+   poster.innerHTML='<div class="art"></div>';
+   card.querySelector('.ft').before(poster)
+  }
+ }
+ g.classList.toggle('show-art',!ownCopy());
+ // В длинном списке освобождаем растры за пределами ближайших экранов.
+ const previews=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   const el=entry.target;
+   if(!entry.isIntersecting){el.querySelector('canvas')?.remove();continue}
+   const f=FONTS.find(f=>f[0]===el.parentElement?.dataset.n);
+   if(el.isConnected&&f&&!el.querySelector('canvas'))Posters.mount(el,f,el.dataset.key)
+  }
+ },{rootMargin:'500px'});
+ g.querySelectorAll('.catalog-art').forEach(el=>previews.observe(el));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const f=FONTS.find(x=>x[0]===e.target.dataset.n);const poster=()=>{const t=e.target.closest('.card')?.querySelector('.ctile');if(t&&!t._d){t._d=1;showLayout(t,f,'r45')}};const pv=e.target.querySelector('.pv');loadFont(f).then(()=>{pv&&pv.classList.add('ld');cardFit.observe(pv);poster()}).catch(()=>{pv&&pv.classList.add('ld');cardFit.observe(pv);poster()})}),{rootMargin:'300px'});
  g.querySelectorAll('.card').forEach(x=>io.observe(x));
  g.onclick=e=>{
@@ -4440,8 +4726,9 @@ function fontPage(f){
  $('#vp').onclick=()=>{videoTheme=(videoTheme+1)%4;drawPh()};
  $('#subch').onclick=e=>{const b=e.target.closest('[data-sub]');if(!b)return;SUBSEL=b.dataset.sub;lsSet('pada_sub',SUBSEL);document.querySelectorAll('[data-sub]').forEach(x=>x.classList.toggle('on',x===b));const ph=$('#vph0');ph.dataset.t=SUBSEL;$('#vpc0').textContent='Титры · '+b.textContent.toLowerCase();specimenScene(ph,f,SUBSEL,videoTheme)};
  $('#phm').onclick=()=>{PHM=PHM==='mix'?'mine':'mix';lsSet('pada_phm',PHM);syncScenes();$('#phm').textContent=PHM==='mix'?'Фразы: разные':'Фразы: мои';drawTiles();drawPh();drawLife()};
- const refPool=[...new Set([...(posterSets[f[1]]||[]),...(REF_FIT[f[1]]||[]),...REFS])].filter(k=>T[k]&&!TPL_BAN.has(k));
- let refIndex=Math.floor(Math.random()*refPool.length);
+ const seriesOrder=Posters.deck(),suitable=Posters.available(f,false);
+ const refPool=[...seriesOrder.filter(k=>suitable.includes(k)),...seriesOrder.filter(k=>!suitable.includes(k)),...Posters.shuffled([...new Set([...(posterSets[f[1]]||[]),...(REF_FIT[f[1]]||[]),...REFS])].filter(k=>T[k]&&!TPL_BAN.has(k)))];
+ let refIndex=0;
  const refPick=()=>Array.from({length:4},()=>refPool[refIndex++%refPool.length]);
  let RKS=null,RPS=null;const drawRefs=(nw)=>{const box=$('#refs');if(!box)return;if(nw||!RKS){RKS=refPick();RPS=RKS.map(k=>layoutColor(k))}const ks=RKS;box.innerHTML=ks.map((k,i)=>`<figure><div class="reft tile" id="rf${i}" data-t="${k}"><div class="art"></div></div><figcaption>${TPL_NAME[k]||k}</figcaption></figure>`).join('');ks.forEach((k,i)=>{try{const el=$('#rf'+i);compose(el,f,k,RPS[i]);const fallback=el.querySelector('[data-edition]');if(fallback)el.nextElementSibling.textContent=fallback.dataset.edition}catch(e){console.warn(k,e)}})};drawRefs();if($('#rfn'))$('#rfn').onclick=()=>drawRefs(true);
  window._redrawAll=()=>{drawTiles();drawCover();drawPh();drawLife();drawRefs();compose($('#geo'),f,'blueprint',0)};
@@ -4462,9 +4749,9 @@ function fontPage(f){
    /* примеры и обложка — тем же начертанием */
    WOV=(SW===W0&&!SI)?null:{s:f[7],w:SW};
    if(WOV)for(const t of tiles)if(samplePrint(t.tpl)&&!t.lock)t.tpl=chooseSample(t,new Set(tiles.map(x=>x.tpl)),new Set(),sampleHistory.get(f[7])||[],false);
-   ['#cover','#smp','.vph','.lfw'].forEach(q=>document.querySelectorAll(q).forEach(e=>e.style.fontStyle=st));
+   ['#cover','#smp','#refs','.vph','.lfw'].forEach(q=>document.querySelectorAll(q).forEach(e=>e.style.fontStyle=st));
    document.querySelectorAll('#vtalk,[id^=vph],[id^=lf]').forEach(e=>e.style.fontStyle=st);
-   drawTiles();compose($('#cover'),f,coverT.tpl,coverT.pal);try{drawPh();drawLife()}catch(e){}};
+   drawTiles();compose($('#cover'),f,coverT.tpl,coverT.pal);try{drawPh();drawLife();drawRefs()}catch(e){}};
   sw.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.si)SI=!SI;else SW=+b.dataset.sw;apply()}}}bind('twd',v=>{tfv();$('#twdv').textContent=v});
  bind('tt',v=>{to.style.letterSpacing=(v/1000)+'em';$('#ttv').textContent=v});bind('tl',v=>{to.style.lineHeight=v/100;$('#tlv').textContent=(v/100).toFixed(2)});
  for(const id of ['tt','tl'])$('#'+id).addEventListener('input',()=>astraHints.spacing(f,id));
@@ -4481,7 +4768,7 @@ function fontPage(f){
  const rw=$('#rw');const drawRW=()=>{rw.innerHTML=(PHRASE||DEF).split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(' ');revealTick()};drawRW();
  const syncScenes=()=>document.querySelectorAll('.scene-entry').forEach(el=>{if(el!==document.activeElement)el.value=PHM==='mine'?PHRASE:''});
  document.querySelectorAll('.scene-entry').forEach(el=>el.oninput=()=>{$('#sph').value=el.value;$('#sph').dispatchEvent(new Event('input'))});
- const applyPhrase=()=>{cvT0=Date.now();if(coverT.tpl.startsWith('print'))coverT.tpl='waterfall';astraHints.clear();updateAlt?.();syncScenes();updateProof();const P=PHRASE||DEF;drawRW();document.querySelectorAll('.typing').forEach(e=>{e.textContent=P;e.style.setProperty('--n',P.length);e.classList.toggle('lng',P.length>26)});document.querySelectorAll('.wl div,.pair .h,.sim .pv').forEach(e=>e.textContent=P);$('#tout').textContent=P;drawTiles();compose($('#cover'),f,coverT.tpl,coverT.pal);compose($('#geo'),f,'blueprint',0);drawPh();drawLife();drawRefs()};
+ const applyPhrase=()=>{cvT0=Date.now();if(coverT.tpl.startsWith('print')||Posters.keys.includes(coverT.tpl))coverT.tpl='radio';astraHints.clear();updateAlt?.();syncScenes();updateProof();const P=PHRASE||DEF;drawRW();document.querySelectorAll('.typing').forEach(e=>{e.textContent=P;e.style.setProperty('--n',P.length);e.classList.toggle('lng',P.length>26)});document.querySelectorAll('.wl div,.pair .h,.sim .pv').forEach(e=>e.textContent=P);$('#tout').textContent=P;drawTiles();compose($('#cover'),f,coverT.tpl,coverT.pal);compose($('#geo'),f,'blueprint',0);drawPh();drawLife();drawRefs()};
  const toMine=()=>{if(PHM!=='mine'){PHM='mine';lsSet('pada_phm',PHM);const b=$('#phm');if(b)b.textContent='Фразы: мои'}};let pt;$('#sph').oninput=e=>{toMine();setPhrase(e.target.value);clearTimeout(pt);pt=setTimeout(applyPhrase,200)};
  const setP=x=>{toMine();$('#sph').value=x;setPhrase(x);applyPhrase()};
  $('#spsMobile').onchange=$('#sps').onchange=e=>{if(e.target.value){setP(e.target.value);e.target.value=''}};
@@ -4538,15 +4825,20 @@ function samplePool(f,poster,len){
  const allowed=t=>T[t]&&!TPL_BAN.has(t)&&ruleOk(t,len)
   &&(t!=='weights'||famWeights(f).length>=3)
   &&(!broad||!['rKnob','rRow','rUI','rOffice','rRaw','rGhost','rInertia','rMerch','rCoffee','rVert','rLineup','rArch','letter','archive','editorial','corners','stack'].includes(t));
- return poster?[...prints,...new Set(graphics.filter(allowed))]:type.filter(allowed)
+ if(!poster)return type.filter(allowed);
+ const personal=PHM==='mine'&&ownCopy();
+ return [...Posters.available(f,personal),...(personal?[]:prints),...new Set(graphics.filter(allowed))]
 }
 function chooseSample(t,used,last,history,first){
  const pool=samplePool(F,t.slot[1]==='r45',(PHM==='mix'?t.ph:PHRASE||DEF).length);
  const free=pool.filter(k=>!used.has(k)&&k!==t.tpl);
  const fresh=free.filter(k=>!last.has(k));
  const options=fresh.length?fresh:free;
+ const posters=options.filter(k=>Posters.keys.includes(k));
+ const families=new Set([...used].map(Posters.family));
+ const distinct=posters.filter(k=>!families.has(Posters.family(k)));
  const art=options.filter(samplePrint);
- const group=first&&art.length?art:options.filter(k=>!samplePrint(k));
+ const group=first?(art.length&&!history.slice(0,14).some(samplePrint)?art:options.filter(k=>!Posters.keys.includes(k)&&!samplePrint(k))):distinct;
  const candidates=group.length?group:options;
  const unseen=candidates.filter(k=>!history.includes(k));
  return R(unseen)||candidates.sort((a,b)=>history.indexOf(b)-history.indexOf(a))[0]||t.tpl
@@ -4564,7 +4856,7 @@ function shuffle2(what){
  const cats=tiles.filter(t=>t.lock).map(t=>t.cat);
  const samplePrevious=sampleHistory.get(F[7])||[];
  const last=new Set(samplePrevious.slice(0,tiles.length));
- const first=R(tiles.filter(t=>t.slot[1]==='r45'&&!t.lock));
+ const first=R(tiles.slice(1).filter(t=>t.slot[1]==='r45'&&!t.lock));
  for(const t of tiles){
   if(t.lock)continue;
   if(what!=='pal'){
@@ -4572,7 +4864,9 @@ function shuffle2(what){
    t.tpl=chooseSample(t,used,last,samplePrevious,t===first&&!Array.from(used).some(samplePrint));
    used.add(t.tpl)
   }
-  t.pal=layoutColor(t.tpl)
+  t.recolor=what==='pal';
+  const next=layoutColor(t.tpl);
+  t.pal=t.recolor&&next===t.pal?coverColor([t.pal]):next
  }
  if(what!=='pal')rememberSamples()
 }
@@ -4581,7 +4875,10 @@ function drawTiles(only){
  const existing=[...g.children];
  tiles.forEach((t,i)=>{
   if(existing[i]&&(only!=null?only!==i:t.lock))return;
-  const fixed=samplePrint(t.tpl);const d=document.createElement('div');d.className=`tile ${t.slot[0]} ${t.slot[1]}`;d.dataset.ti=i;if(t.ph)d.dataset.ph=t.ph;d.dataset.layout=t.tpl;d.innerHTML=`<div class="art"></div><div class="bar"><span>${fixed?'Обложка':TPL_NAME[t.tpl]} · ${PHM==='mix'&&t.cat?t.cat:PAL[t.pal][0]}</span><span style="background:none;padding:0;display:flex;gap:4px">${!fixed&&PHM==='mix'?`<button type="button" data-i="${i}" data-a2="ph" aria-label="Другая фраза" title="Другая фраза">Аа</button>`:''}<button type="button" data-i="${i}" data-a2="re" aria-label="Другая композиция" title="Другая композиция"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.5v3h-3"/></svg></button>${fixed?'':`<button type="button" data-i="${i}" data-a2="pal" aria-label="Другие цвета" title="Другие цвета"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2z" fill="currentColor"/></svg></button>`}<button type="button" data-i="${i}" data-a2="lock" aria-label="${t.lock?'Открепить':'Закрепить'}" aria-pressed="${t.lock}" title="${t.lock?'Открепить':'Закрепить, чтобы не менялась'}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0${t.lock?'V7':''}"/></svg>${t.lock?'Закреплено':'Закрепить'}</button></span></div>`;if(existing[i])existing[i].replaceWith(d);else g.appendChild(d);
+  if(PHM==='mine'&&ownCopy()&&!t.lock&&(samplePrint(t.tpl)||Posters.keys.includes(t.tpl)&&!Posters.editable.includes(t.tpl))){
+   t.tpl=chooseSample(t,new Set(tiles.map(x=>x.tpl)),new Set(),[],false)
+  }
+  const fixed=samplePrint(t.tpl);const d=document.createElement('div');d.className=`tile ${t.slot[0]} ${t.slot[1]}`;d.dataset.ti=i;if(t.recolor)d.dataset.recolor='1';if(t.ph)d.dataset.ph=t.ph;d.dataset.layout=t.tpl;d.innerHTML=`<div class="art"></div><div class="bar"><span>${fixed?'Обложка':TPL_NAME[t.tpl]} · ${Posters.keys.includes(t.tpl)?(t.recolor?PAL[t.pal][0]:F[0]):PHM==='mix'&&t.cat?t.cat:PAL[t.pal][0]}</span><span style="background:none;padding:0;display:flex;gap:4px">${!fixed&&!Posters.keys.includes(t.tpl)&&PHM==='mix'?`<button type="button" data-i="${i}" data-a2="ph" aria-label="Другая фраза" title="Другая фраза">Аа</button>`:''}<button type="button" data-i="${i}" data-a2="re" aria-label="Другая композиция" title="Другая композиция"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.5v3h-3"/></svg></button>${fixed?'':`<button type="button" data-i="${i}" data-a2="pal" aria-label="Другие цвета" title="Другие цвета"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2z" fill="currentColor"/></svg></button>`}<button type="button" data-i="${i}" data-a2="lock" aria-label="${t.lock?'Открепить':'Закрепить'}" aria-pressed="${t.lock}" title="${t.lock?'Открепить':'Закрепить, чтобы не менялась'}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0${t.lock?'V7':''}"/></svg>${t.lock?'Закреплено':'Закрепить'}</button></span></div>`;if(existing[i])existing[i].replaceWith(d);else g.appendChild(d);
   if(fixed)showPrint(d,F,printsFor(F)[+t.tpl.slice(6)]);else {compose(d,F,t.tpl,t.pal);const alt=d.querySelector('[data-edition]');if(alt)d.querySelector('.bar>span').textContent=alt.dataset.edition+' · '+PAL[t.pal][0]}});
  g.onclick=e=>{
   const b=e.target.closest('button[data-a2]');if(!b)return;
@@ -4594,10 +4891,10 @@ function drawTiles(only){
   if(a==='ph')[t.cat,t.ph]=mixPick(t.slot[1],tiles.filter(x=>x!==t).map(x=>x.cat));
   if(a==='re'){
    const recent=sampleHistory.get(F[7])||[];
-   t.tpl=chooseSample(t,new Set(tiles.map(x=>x.tpl)),new Set(),recent,true);
+   t.tpl=chooseSample(t,new Set(tiles.map(x=>x.tpl)),new Set(),recent,false);
    rememberSamples()
   }
-  if(a==='re'||a==='pal'){const old=t.pal;t.pal=layoutColor(t.tpl);if(t.pal===old)t.pal=layoutColor(t.tpl)}
+  if(a==='re'||a==='pal'){t.recolor=a==='pal';const old=t.pal;t.pal=layoutColor(t.tpl);if(t.pal===old)t.pal=layoutColor(t.tpl)}
   drawTiles(i);
   g.querySelector('[data-ti="'+i+'"] [data-a2="'+a+'"]')?.focus({preventScroll:true})
  }
